@@ -4,9 +4,9 @@ Hello PythonDebugger
 ***
 
 ### Files changed (3)
-* +4 -0 [**docker-compose.yml**](#file-docker-composeyml-modified)
-* +1 -1 [**web/entrypoint.sh**](#file-webentrypointsh-modified)
-* +14 -1 [**web/flaskapp.py**](#file-webflaskapppy-modified)
+* +4 -0 **[M]** [**docker-compose.yml**](#file-docker-composeyml-modified)
+* +1 -1 **[M]** [**web/entrypoint.sh**](#file-webentrypointsh-modified)
+* +14 -1 **[M]** [**web/flaskapp.py**](#file-webflaskapppy-modified)
 
 ### File docker-compose.yml MODIFIED
 * **stdin_open** : Open STDIN for debugger (--interactive , -i)
