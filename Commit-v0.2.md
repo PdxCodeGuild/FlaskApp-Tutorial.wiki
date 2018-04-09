@@ -4,16 +4,16 @@ start.sh, stop.sh, entrypoint.sh, gunicorn-access.log, gunicorn-errors.log, volu
 ***
 
 ### Files changed (10)
-* +4 -0 **.gitignore**
-* +7 -6 **README.md**
-* +4 -0 **bin/start.sh**
-* +4 -0 **bin/stop.sh**
-* +3 -1 **docker-compose.yml**
-* +4 -0 **web/.dockerignore**
-* +4 -2 **web/Dockerfile**
-* +13 -0 **web/entrypoint.sh**
-* +7 -0 **web/flaskapp.py**
-* +2 -2 **web/requirements.txt**
+* +4 -0 [**.gitignore**](#file-gitignore-added)
+* +7 -6 [**README.md**](#file-readmemd-modified)
+* +4 -0 [**bin/start.sh**](#file-binstartsh-added)
+* +4 -0 [**bin/stop.sh**](#file-binstopsh-added)
+* +3 -1 [**docker-compose.yml**](#file-docker-composeyml-modified)
+* +4 -0 [**web/.dockerignore**](#file-webdockerignore-added)
+* +4 -2 [**web/Dockerfile**](#file-webdockerfile-added)
+* +13 -0 [**web/entrypoint.sh**](#file-webentrypointsh-added)
+* +7 -0 [**web/flaskapp.py**](#file-webflaskapppy-added)
+* +2 -2 [**web/requirements.txt**](#file-webrequirementstxt-added)
 
 ### File .gitignore ADDED
 Exclude temporary files from code repository.
