@@ -3,7 +3,7 @@ app.create_app(), AppConfig, RUN apk add tzdata
 
 ### Files changed (4)
 * +4 -0 [**web/Dockerfile**](#file-webdockerfile-modified)
-* +10 -0 [**web/app/__init__.py**](#file-webapp__init__py-added)
+* +10 -0 [**web/app/__init__.py**](#file-webappinitpy-added)
 * +10 -0 [**web/config.py**](#file-webconfigpy-added)
 * +9 -2 [**web/flaskapp.py**](#file-webflaskapppy-modified)
 
