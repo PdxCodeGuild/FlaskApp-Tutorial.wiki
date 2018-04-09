@@ -4,16 +4,16 @@ start.sh, stop.sh, entrypoint.sh, gunicorn-access.log, gunicorn-errors.log, volu
 ***
 
 ### Files changed (10)
-* +4 -0 [**.gitignore**](#file-gitignore-added)
-* +7 -6 [**README.md**](#file-readmemd-modified)
-* +4 -0 [**bin/start.sh**](#file-binstartsh-added)
-* +4 -0 [**bin/stop.sh**](#file-binstopsh-added)
-* +3 -1 [**docker-compose.yml**](#file-docker-composeyml-modified)
-* +4 -0 [**web/.dockerignore**](#file-webdockerignore-added)
-* +4 -2 [**web/Dockerfile**](#file-webdockerfile-modified)
-* +13 -0 [**web/entrypoint.sh**](#file-webentrypointsh-added)
-* +7 -0 [**web/flaskapp.py**](#file-webflaskapppy-modified)
-* +2 -2 [**web/requirements.txt**](#file-webrequirementstxt-modified)
+* +4 -0 **[A]** [**.gitignore**](#file-gitignore-added)
+* +7 -6 **[M]** [**README.md**](#file-readmemd-modified)
+* +4 -0 **[A]** [**bin/start.sh**](#file-binstartsh-added)
+* +4 -0 **[A]** [**bin/stop.sh**](#file-binstopsh-added)
+* +3 -1 **[M]** [**docker-compose.yml**](#file-docker-composeyml-modified)
+* +4 -0 **[A]** [**web/.dockerignore**](#file-webdockerignore-added)
+* +4 -2 **[M]** [**web/Dockerfile**](#file-webdockerfile-modified)
+* +13 -0 **[A]** [**web/entrypoint.sh**](#file-webentrypointsh-added)
+* +7 -0 **[M]** [**web/flaskapp.py**](#file-webflaskapppy-modified)
+* +2 -2 **[M]** [**web/requirements.txt**](#file-webrequirementstxt-modified)
 
 ### File .gitignore ADDED
 Exclude temporary files from code repository.
