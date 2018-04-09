@@ -8,3 +8,6 @@ start.sh, stop.sh, entrypoint.sh, gunicorn-access.log, gunicorn-errors.log, volu
 
 ### [Commit-v0.3](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.3)
 Hello PythonDebugger
+
+### [Commit-v0.4](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.4)
+app.create_app(), AppConfig, RUN apk add tzdata
