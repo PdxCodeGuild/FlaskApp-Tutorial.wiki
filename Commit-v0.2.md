@@ -12,7 +12,7 @@ start.sh, stop.sh, entrypoint.sh, gunicorn-access.log, gunicorn-errors.log, volu
 * +4 -0 [**web/.dockerignore**](#file-webdockerignore-added)
 * +4 -2 [**web/Dockerfile**](#file-webdockerfile-modified)
 * +13 -0 [**web/entrypoint.sh**](#file-webentrypointsh-added)
-* +7 -0 [**web/flaskapp.py**](#file-webflaskapppy-added)
+* +7 -0 [**web/flaskapp.py**](#file-webflaskapppy-modified)
 * +2 -2 [**web/requirements.txt**](#file-webrequirementstxt-modified)
 
 ### File .gitignore ADDED
