@@ -4,10 +4,10 @@ Hello FlaskApp: docker-compose.yml, web/Dockerfile, web/requirements.txt, web/fl
 ***
 
 ### Files changed (4)
-* +7 -0 **docker-compose.yml**
-* +14 -0 **web/Dockerfile**
-* +6 -0 **web/flaskapp.py**
-* +2 -0 **web/requirements.txt** 
+* +7 -0 [**docker-compose.yml**](#file-dockercomposeyml-added)
+* +14 -0 [**web/Dockerfile**](#file-webdockerfile-added)
+* +6 -0 [**web/flaskapp.py**](#file-webflaskapppy-added)
+* +2 -0 [**web/requirements.txt**](#file-webrequirementstxt-added)
 
 ### File docker-compose.yml ADDED
 This is a minimal Docker Compose file with the default name, just to get running.
