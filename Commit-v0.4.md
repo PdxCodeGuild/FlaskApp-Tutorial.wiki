@@ -73,5 +73,4 @@ Create new route /info/config to display app.config values.
 +def app_config():
 +    cnf = dict(app.config)
 +    return "Current Config : %s" % cnf
-+
 ```
