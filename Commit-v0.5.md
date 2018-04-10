@@ -9,7 +9,7 @@ AppConfig: DevelopmentConfig, TestingConfig, ProductionConfig, ENV FLASK_CONFIG
 
 ### File web/Dockerfile MODIFIED
 * Update comments.
-* Add FLASK_CONFIG environment variable.
+* Add `FLASK_CONFIG` environment variable.
 ```
  # base container image
  FROM python:3.6.1-alpine
@@ -30,7 +30,7 @@ AppConfig: DevelopmentConfig, TestingConfig, ProductionConfig, ENV FLASK_CONFIG
 ```
 
 ### File web/app/__init__.py MODIFIED
-* Replace direct use of AppConfig with reference to a config subclass DevelopmentConfig, TestingConfig or ProductionConfig.
+* Replace direct use of `AppConfig` with reference to a config subclass `DevelopmentConfig`, `TestingConfig` or `ProductionConfig`.
 ```
  from flask import Flask
 -from config import AppConfig
@@ -49,10 +49,10 @@ AppConfig: DevelopmentConfig, TestingConfig, ProductionConfig, ENV FLASK_CONFIG
 ```
 
 ### File web/config.py MODIFIED
-* Create subclasses of AppConfig corresponding to different deployment environments.
-* DevelopmentConfig and TestingConfig contain single values for now.
-* ProductionConfig contains a placeholder init_app() method.
-* Create config dictionary to map FLASK_CONFIG values to objects
+* Create subclasses of `AppConfig` corresponding to different deployment environments.
+* `DevelopmentConfig` and `TestingConfig` contain single values for now.
+* `ProductionConfig` contains a placeholder `init_app()` method.
+* Create `config` dictionary to map `FLASK_CONFIG` values to objects.
 ```
      @staticmethod
      def init_app(app):
@@ -85,8 +85,8 @@ AppConfig: DevelopmentConfig, TestingConfig, ProductionConfig, ENV FLASK_CONFIG
 ```
 
 ### File web/flaskapp.py MODIFIED
-* Pass the environment value FLASK_CONFIG through to app.create_app().
-* Update the route /info/config to display the value of FLASK_CONFIG.
+* Pass the environment value `FLASK_CONFIG` through to `app.create_app()`.
+* Update the route `/info/config` to display the value of `FLASK_CONFIG`.
 ```
 -app = create_app()
 +app = create_app(os.getenv('FLASK_CONFIG') or 'default')
