@@ -40,6 +40,8 @@ Hello DB: MySQL service, Flask-SQLAlchemy, MySQL-Connector-Python
 ItemModel, hello_orm()
 
 ### [Commit-v0.14](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.14)
+List Items (/admin/item/list) and View Item (/admin/item/view/<int:id>)
+
 ### [Commit-v0.15](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.15)
 ### [Commit-v0.16](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.16)
 ### [Commit-v0.17](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.17)
