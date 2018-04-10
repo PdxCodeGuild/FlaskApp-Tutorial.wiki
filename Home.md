@@ -46,6 +46,8 @@ List Items (/admin/item/list) and View Item (/admin/item/view/<int:id>)
 Flask-WTF: item_create, item_edit, item_delete
 
 ### [Commit-v0.16](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.16)
+Item fields (active,item_title,item_text,mod_update), Delete Item confirmation
+
 ### [Commit-v0.17](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.17)
 ### [Commit-v0.18](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.18)
 ### [Commit-v0.19](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.19)
