@@ -17,3 +17,9 @@ AppConfig: DevelopmentConfig, TestingConfig, ProductionConfig, ENV FLASK_CONFIG
 
 ### [Commit-v0.6](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.6)
 app.init_logging(), LOG_FILE, LOG_LEVEL, logging.info()
+
+### [Commit-v0.7](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.7)
+Blueprint modules: main, item
+
+### [Commit-v0.8](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.8)
+render_template("hello.html", message=message)
