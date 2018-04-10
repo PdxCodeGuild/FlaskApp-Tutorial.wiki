@@ -6,7 +6,7 @@ Generic /page/ route, init /static directory
 * +17 -5 **[M]** [**web/app/main/views.py**](#file-webappmainviewspy-modified)
 * +5 -0 **[A]** [**web/app/static/css/flaskapp.css**](#file-webappstaticcssflaskappcss-added)
 * +7 -0 **[A]** [**web/app/static/js/flaskapp.js**](#file-webappstaticjsflaskappjs-added)
-* +0 -0 **[A]** [**web/app/static/media/dot_blank.gif**](#file-webappstaticmediadotblankgif-added)
+* +0 -0 **[A]** [**web/app/static/media/dot_blank.gif**](#file-webappstaticmediadot_blankgif-added)
 * +1 -1 **[M]** [**web/app/templates/hello.html**](#file-webapptemplateshellohtml-modified)
 * +2 -2 **[M]** [**web/flaskapp.py**](#file-webflaskapppy-modified)
 * +1 -0 **[M]** [**web/requirements.txt**](#file-webrequirementstxt-modified)
