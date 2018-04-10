@@ -29,3 +29,15 @@ Generic /page/ route, init /static directory
 
 ### [Commit-v0.10](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.10)
 Flask-Bootstrap, base.html, navbar_main.html
+
+### [Commit-v0.11](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.11)
+utils.flashed_messages() added to base.html, 403.html, 404.html, 410.html
+
+### [Commit-v0.12](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.12)
+### [Commit-v0.13](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.13)
+### [Commit-v0.14](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.14)
+### [Commit-v0.15](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.15)
+### [Commit-v0.16](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.16)
+### [Commit-v0.17](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.17)
+### [Commit-v0.18](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.18)
+### [Commit-v0.19](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.19)
