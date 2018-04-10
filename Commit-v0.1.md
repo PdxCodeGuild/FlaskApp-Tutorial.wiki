@@ -11,12 +11,12 @@ Hello FlaskApp: docker-compose.yml, web/Dockerfile, web/requirements.txt, web/fl
 
 ### File docker-compose.yml ADDED
 * This is a minimal Docker Compose file with the default name, just to get running.
-* **version** : Be careful when researching Compose issues to note the version. Many version 2 solutions will not work under version 3.
-* **services** : Each service is a different Docker container
-* **web** : We'll start with a single service called web
-* **build** : The location of this service's Dockerfile - in this case, inside the project's web directory.
-* **ports** : Opens a public port 5000 and connects it to the container port 8000
-* **command** : Launch the application flaskapp:app and tell gunicorn to make it available on port 8000
+* `version` : Be careful when researching Compose issues to note the version. Many version 2 solutions will not work under version 3.
+* `services` : Each service is a different Docker container
+* `web` : We'll start with a single service called web
+* `build` : The location of this service's Dockerfile - in this case, inside the project's web directory.
+* `ports` : Opens a public port 5000 and connects it to the container port 8000
+* `command` : Launch the application flaskapp:app and tell gunicorn to make it available on port 8000
 ```
 +version: "3"
 +services:
@@ -47,8 +47,8 @@ Hello FlaskApp: docker-compose.yml, web/Dockerfile, web/requirements.txt, web/fl
 
 ### File web/flaskapp.py ADDED
 * A minimal Flask application.
-* Create the application app - referenced by the gunicorn command in docker-compose.yml
-* Define the default route / - returns the string 'Hello FlaskApp'
+* Create the application `app` - referenced by the `gunicorn` command in `docker-compose.yml`
+* Define the default route `/` - returns the string `Hello FlaskApp`
 ```
 +from flask import Flask
 +app = Flask(__name__)
@@ -59,7 +59,7 @@ Hello FlaskApp: docker-compose.yml, web/Dockerfile, web/requirements.txt, web/fl
 ```
 
 ### File web/requirements.txt ADDED
-* Only two packages are required at this stage. During the install, pip will fetch the latest versions.
+* Only two packages are required at this stage. During the install, `pip` will fetch the latest versions.
 ```
 +Flask
 +gunicorn
