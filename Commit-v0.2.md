@@ -44,7 +44,7 @@ A sample, fullstack, Python web application
 ```
 
 ### File bin/start.sh ADDED
-* Utility script to run docker-compose and launch services.
+* Utility script to run `docker-compose up` and launch services.
 ```
 +#!/bin/bash
 +
@@ -53,7 +53,7 @@ A sample, fullstack, Python web application
 ```
 
 ### File bin/stop.sh ADDED
-* Utility script to run docker-compose and stop associated services.
+* Utility script to run `docker-compose down` and stop associated services.
 ```
 +#!/bin/bash
 +
@@ -63,8 +63,8 @@ A sample, fullstack, Python web application
 
 ### File docker-compose.yml MODIFIED
 * Refine the startup process, and link to the container volume so code changes are seen immediately.
-* **command** : Replace the direct call to gunicorn with the entrypoint.sh script.
-* **volumes** : Link the local directory ./web with the containers directory /web
+* `command` : Replace the direct call to `gunicorn` with the `entrypoint.sh` script.
+* `volumes` : Link the local directory `./web` with the containers directory `/web`
 ```
          build: ./web
          ports:
@@ -85,7 +85,7 @@ A sample, fullstack, Python web application
 ```
 
 ### File web/Dockerfile MODIFIED
-* Separate the installation of requirements.txt. As the project grows, changes to this file become infrequent. Then, if requirements.txt is unchanged between Docker builds, the pip install commands can be skipped.
+* Separate the installation of `requirements.txt`. As the project grows, changes to this file become infrequent. Then, if `requirements.txt` is unchanged between Docker builds, the pip install commands can be skipped.
 ```
  RUN mkdir -p /web
  WORKDIR /web
@@ -104,15 +104,15 @@ A sample, fullstack, Python web application
 ```
 
 ### File web/entrypoint.sh ADDED
-* Script collects Gunicorn - WSGI server launch options in one place
-* **flaskapp:app** : Application module MODULE_NAME:VARIABLE_NAME
-* **bind** : Application available on this port inside container
-* **workers** : The number of worker processes for handling requests.
-* **timeout** : Extend worker lifetime 30 to allow debugging session
-* **access-logfile** : Request log filepath
-* **error-logfile** : Error log filepath
-* **log-level** : Error log granularity debug|info|warning|error|critical
-* **reload** : Restart workers when code changes.
+* Script collects `Gunicorn - WSGI server` launch options in one place
+* `flaskapp:app` : Application module MODULE_NAME:VARIABLE_NAME
+* `bind` : Application available on this port inside container
+* `workers` : The number of worker processes for handling requests.
+* `timeout` : Extend worker lifetime 30 to allow debugging session
+* `access-logfile` : Request log filepath
+* `error-logfile` : Error log filepath
+* `log-level` : Error log granularity debug|info|warning|error|critical
+* `reload` : Restart workers when code changes.
 ```
 +#!/bin/sh
 +
@@ -130,17 +130,12 @@ A sample, fullstack, Python web application
 ```
 
 ### File web/flaskapp.py MODIFIED
-* Add a second route /info/date that returns a dynamic value
+* Add a second route `/info/date` that returns a dynamic value
 ```
- @app.route('/')
- def hello_flaskapp():
-     return 'Hello FlaskApp'
-+
 +@app.route('/info/date')
 +def info_date():
 +    import datetime
 +    ts = datetime.datetime.now().strftime("%Y/%m/%d @ %H:%M:%S")
-+
 +    return "Current Datetime : %s" % ts
 ```
 
