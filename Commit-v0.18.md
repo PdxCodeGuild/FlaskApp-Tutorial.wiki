@@ -47,10 +47,6 @@ Init item_list() options for ItemModel filter,sort,paginate
  
 +<!-- BLOCK: title -->
 +{% block title %}{{super()}} - Items{% endblock %}
-+
- <!-- BLOCK: breadcrumb -->
- {% block breadcrumb %}
- {{super()}}
 ```
 
 ### File web/app/item/templates/item_list.html MODIFIED
@@ -58,9 +54,6 @@ Init item_list() options for ItemModel filter,sort,paginate
  <!-- BLOCK: title -->
 -{% block title %}{{super()}} - Items{% endblock %}
 +{% block title %}{{super()}} - Admin - Items{% endblock %}
- 
- 
- <!-- BLOCK: breadcrumb -->
 ```
 
 ### File web/app/item/templates/item_view.html MODIFIED
@@ -68,7 +61,7 @@ Init item_list() options for ItemModel filter,sort,paginate
  <!-- BLOCK: title -->
 -{% block title %}{{super()}} - Item - {{ item.keyname }}{% endblock %}
 +{% block title %}{{super()}} - Admin - View '{{ item.keyname }}'{% endblock %}
-  
+
 ...
 
 -<li><a href="{{ url_for('.item_view', id=item.id) }}">{{ item.keyname }}</a></li>
