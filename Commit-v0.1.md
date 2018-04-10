@@ -10,7 +10,7 @@ Hello FlaskApp: docker-compose.yml, web/Dockerfile, web/requirements.txt, web/fl
 * +2 -0 **[A]** [**web/requirements.txt**](#file-webrequirementstxt-added)
 
 ### File docker-compose.yml ADDED
-This is a minimal Docker Compose file with the default name, just to get running.
+* This is a minimal Docker Compose file with the default name, just to get running.
 * **version** : Be careful when researching Compose issues to note the version. Many version 2 solutions will not work under version 3.
 * **services** : Each service is a different Docker container
 * **web** : We'll start with a single service called web
@@ -28,7 +28,7 @@ This is a minimal Docker Compose file with the default name, just to get running
 ```
 
 ### File web/Dockerfile ADDED
-A minimal Docker file.
+* A minimal Docker file.
 ```
 +# base container image
 +FROM python:3.6.1-alpine
@@ -46,7 +46,7 @@ A minimal Docker file.
 ```
 
 ### File web/flaskapp.py ADDED
-A minimal Flask application.
+* A minimal Flask application.
 * Create the application app - referenced by the gunicorn command in docker-compose.yml
 * Define the default route / - returns the string 'Hello FlaskApp'
 ```
@@ -59,7 +59,7 @@ A minimal Flask application.
 ```
 
 ### File web/requirements.txt ADDED
-Only two packages are required at this stage. During the install, pip will fetch the latest versions.
+* Only two packages are required at this stage. During the install, pip will fetch the latest versions.
 ```
 +Flask
 +gunicorn
