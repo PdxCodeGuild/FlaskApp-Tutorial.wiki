@@ -23,3 +23,6 @@ Blueprint modules: main, item
 
 ### [Commit-v0.8](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.8)
 render_template("hello.html", message=message)
+
+### [Commit-v0.9](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.9)
+Generic /page/ route, init /static directory
