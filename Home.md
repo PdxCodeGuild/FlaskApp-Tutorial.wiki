@@ -34,6 +34,8 @@ Flask-Bootstrap, base.html, navbar_main.html
 utils.flashed_messages() added to base.html, 403.html, 404.html, 410.html
 
 ### [Commit-v0.12](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.12)
+Hello DB: MySQL service, Flask-SQLAlchemy, MySQL-Connector-Python
+
 ### [Commit-v0.13](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.13)
 ### [Commit-v0.14](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.14)
 ### [Commit-v0.15](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.15)
