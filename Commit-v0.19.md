@@ -7,7 +7,7 @@ Move item_list() options to session
 * +17 -1 **[M]** [**web/app/main/views.py**](#file-webappmainviewspy-modified)
 
 ### File web/app/item/views.py MODIFIED
-* Move locally-scoped variables `status`, `sort`, `order`, `offset`, and `limit` into the session.
+* Move locally-scoped variables `status`, `sort`, `order`, `offset`, and `limit` into the `session`.
 * Values updated via the `request`.
 ```
 -from flask import flash, redirect, render_template, request, url_for
