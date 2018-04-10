@@ -34,20 +34,12 @@ Flask-Login: update UserModel, add /login and /profile, decorate routes with @lo
  db = SQLAlchemy()
 +login_manager = LoginManager()
  
- def create_app(config_name):
-     app = Flask(__name__)
-     bootstrap.init_app(app)
-     db.init_app(app)
- 
+...
+
 +    init_login_manager(app)
-+
-     from .main import main as main_blueprint
-     app.register_blueprint(main_blueprint)
- 
-                 getattr(form, field).label.text,
-                 error
-             ),'error')
-+
+
+...
+
 +def init_login_manager(app):
 +    login_manager.init_app(app)
 +    login_manager.session_protection = 'strong'
@@ -61,12 +53,8 @@ Flask-Login: update UserModel, add /login and /profile, decorate routes with @lo
 
 ### File web/app/item/templates/item_create.html MODIFIED
 ```
- {% block content %}
- <div id="item_create_panel" class="panel panel-info">
-     <div class="panel-heading">
 -        <h3 class="condensed">Create Item</h3>
 +        <h3 class="condensed">Item</h3>
-     </div>
 ```
 
 ### File web/app/item/templates/item_edit.html MODIFIED
@@ -96,55 +84,44 @@ Flask-Login: update UserModel, add /login and /profile, decorate routes with @lo
 ### File web/app/item/views.py MODIFIED
 * Restrict access to admin routes with login decorator `@login_required`.
 ```
- import math
- 
- from flask import flash, redirect, render_template, request, session, url_for
 +from flask_login import login_required
- from jinja2 import TemplateNotFound
- from .. import db, flash_errors
- from . import item
- 
- 
+
+...
+
  @item.route('/admin/item/action', methods=['POST'])
 +@login_required
  def item_action():
-     action   = request.values.get('action', '')
-     item_ids = request.form.getlist('item_id')
- 
- 
+
+...
+
  @item.route('/admin/item/delete/<int:id>', methods=['GET','POST'])
 +@login_required
  def item_delete( id ):
-     item = ItemModel.query.get_or_404(id)
-     db.session.delete(item)
- 
- 
+
+...
+
  @item.route('/admin/item/create', methods=['GET','POST'])
 +@login_required
  def item_create():
-     item = ItemModel()
-     form = CreatItemForm(item)
- 
- 
+
+...
+
  @item.route('/admin/item/edit/<int:id>', methods=['GET','POST'])
 +@login_required
  def item_edit( id ):
-     item = ItemModel.query.get_or_404(id)
-     form = EditItemForm(item)
- 
- 
+
+...
+
  @item.route('/admin/item/view/<int:id>')
 +@login_required
  def item_view( id ):
-     item = ItemModel.query.get_or_404(id)
-     cols = ItemModel.__table__.columns.keys()
- 
+
+...
+
  @item.route('/admin/item/list')
  @get_list_opts('item_list_opts')
 +@login_required
  def item_list():
-     cols = ItemModel.__table__.columns.keys()
-     rows = db.session.query(ItemModel)
 ```
 
 ### File web/app/main/templates/base.html MODIFIED
@@ -217,10 +194,9 @@ Flask-Login: update UserModel, add /login and /profile, decorate routes with @lo
 +    return UserModel.query.filter_by(user_email=user_id).first()
  
  class UserModel(db.Model):
-     __tablename__ = 'user'
-     def verify_password(self, password):
-         return check_password_hash(self.user_pass, password)
- 
+
+...
+
 +    def is_authenticated(self):
 +        return self.authenticated
 +
@@ -234,8 +210,6 @@ Flask-Login: update UserModel, add /login and /profile, decorate routes with @lo
 +        return self.user_email
 +
      def to_json(self):
-         json_user = {
-             #'url': url_for('api.get_user', id=self.id),
 ```
 
 ### File web/app/user/templates/user_create.html MODIFIED
@@ -449,43 +423,37 @@ Flask-Login: update UserModel, add /login and /profile, decorate routes with @lo
  @user.route('/admin/user/action', methods=['POST'])
 +@login_required
  def user_action():
-     action   = request.values.get('action', '')
-     user_ids = request.form.getlist('user_id')
- 
- 
+
+...
+
  @user.route('/admin/user/delete/<int:id>', methods=['GET','POST'])
 +@login_required
  def user_delete( id ):
-     user = UserModel.query.get_or_404(id)
-     db.session.delete(user)
- 
- 
+
+...
+
  @user.route('/admin/user/create', methods=['GET','POST'])
 +@login_required
  def user_create():
-     user = UserModel()
-     form = CreatUserForm(user)
- 
- 
+
+...
+
  @user.route('/admin/user/edit/<int:id>', methods=['GET','POST'])
 +@login_required
  def user_edit( id ):
-     user = UserModel.query.get_or_404(id)
-     form = EditUserForm(user)
- 
- 
+
+...
+
  @user.route('/admin/user/view/<int:id>')
 +@login_required
  def user_view( id ):
-     cols = UserModel.__table__.columns.keys()
-     user = UserModel.query.get_or_404(id)
- 
+
+...
+
  @user.route('/admin/user/list', methods=['GET','POST'])
  @get_list_opts('user_list_opts')
 +@login_required
  def user_list():
-     cols = UserModel.__table__.columns.keys()
-     cols_filtered = list(filter(lambda x: x not in ['user_pass'], cols))
 ```
 
 ### File web/requirements.txt MODIFIED
