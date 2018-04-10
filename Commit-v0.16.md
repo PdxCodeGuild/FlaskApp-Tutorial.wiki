@@ -1,70 +1,25 @@
+## Commit v0.16
+Item fields (active,item_title,item_text,mod_update), Delete Item confirmation
 
+### Files changed (14)
+* +6 -3 **[M]** [**mysql/scripts/seeddata.sql**](#file-mysqlscriptsseeddatasql-modified)
+* +8 -1 **[M]** [**mysql/scripts/tables.sql**](#file-mysqlscriptstablessql-modified)
+* +5 -0 **[M]** [**web/app/item/forms.py**](#file-webappitemformspy-modified)
+* +8 -0 **[M]** [**web/app/item/models.py**](#file-webappitemmodelspy-modified)
+* +6 -2 **[M]** [**web/app/item/templates/item_create.html**](#file-webappitemtemplatesitem_createhtml-modified)
+* +15 -2 **[M]** [**web/app/item/templates/item_edit.html**](#file-webappitemtemplatesitem_edithtml-modified)
+* +20 -0 **[A]** [**web/app/item/templates/item_index.html**](#file-webappitemtemplatesitem_indexhtml-added)
+* +12 -3 **[M]** [**web/app/item/templates/item_list.html**](#file-webappitemtemplatesitem_listhtml-modified)
+* +1 -1 **[M]** [**web/app/item/templates/item_view.html**](#file-webappitemtemplatesitem_viewhtml-modified)
+* +11 -5 **[M]** [**web/app/item/views.py**](#file-webappitemviewspy-modified)
+* +1 -0 **[M]** [**web/app/main/templates/base.html**](#file-webappmaintemplatesbasehtml-modified)
+* +3 -3 **[M]** [**web/app/main/templates/navbar_main.html**](#file-webappmaintemplatesnavbar_mainhtml-modified)
+* +1 -1 **[M]** [**web/app/main/views.py**](#file-webappmainviewspy-modified)
+* +14 -0 **[M]** [**web/app/static/js/flaskapp.js**](#file-webappstaticjsflaskappjs-modified)
 
-
-
-
-
-
-
-
-flaskapp
-
-Overview
-
-Source
-
-Commits
-
-Branches
-
-Pull requests
-Pipelines
-
-Downloads
-Boards
-Boards
-
-Settings
-
-kwmccabe  flaskapp  Commits
-Commit
- kwmccabe  committed c0cddb5
-2018-03-12
-View source  
-Approve
- Item fields (active,item_title,item_text,mod_update), Delete Item confirmation
-Participants
- kwmccabe
-Parent commits 05d1863
-Branches master
-TagsNo tags
-Raw commit View raw commit
-Watch Stop watching
-Comments (0)
-
-
-Files changed (14)
-+6 -3 M mysql/scripts/seeddata.sql Comments 1
-+8 -1 M mysql/scripts/tables.sql Comments 1
-+5 -0 M web/app/item/forms.py Comments 1
-+8 -0 M web/app/item/models.py Comments 1
-+6 -2 M web/app/item/templates/item_create.html Comments 1
-+15 -2 M web/app/item/templates/item_edit.html Comments 1
-+20 -0 A web/app/item/templates/item_index.html Comments 1
-+12 -3 M web/app/item/templates/item_list.html Comments 1
-+1 -1 M web/app/item/templates/item_view.html
-+11 -5 M web/app/item/views.py Comments 1
-+1 -0 M web/app/main/templates/base.html
-+3 -3 M web/app/main/templates/navbar_main.html Comments 1
-+1 -1 M web/app/main/views.py
-+14 -0 M web/app/static/js/flaskapp.js Comments 1
-File mysql/scripts/seeddata.sql MODIFIED
-Side-by-side diff  View file   Comment   More
- kwmccabe AUTHOR
-Add item_title and item_text to item seeddata.
-Reply  Edit  Delete  2018-03-12
- USE `flaskapp`;
- 
+### File mysql/scripts/seeddata.sql MODIFIED
+* Add `item_title` and `item_text` to item seeddata.
+```
  DELETE FROM `item`;
 -INSERT INTO `item` (keyname) VALUES ("one");
 -INSERT INTO `item` (keyname) VALUES ("two");
@@ -76,11 +31,11 @@ Reply  Edit  Delete  2018-03-12
 +INSERT INTO `item` (keyname,item_title,item_text) VALUES ("five","Five","Five here");
 +INSERT INTO `item` (keyname,item_title,item_text) VALUES ("six","Six","Six here");
  OPTIMIZE TABLE `item`;
-File mysql/scripts/tables.sql MODIFIED
-Side-by-side diff  View file   Comment   More
- kwmccabe AUTHOR
-Add active, item_title, item_text and mod_update to CREATE TABLE statement.
-Reply  Edit  Delete  2018-03-12
+```
+
+### File mysql/scripts/tables.sql MODIFIED
+* Add `active`, `item_title`, `item_text` and `mod_update` to `CREATE TABLE` statement.
+```
  CREATE TABLE `item` (
      `id`            bigint(20)      NOT NULL AUTO_INCREMENT,
      `keyname`       varchar(63)     NOT NULL,
@@ -99,19 +54,19 @@ Reply  Edit  Delete  2018-03-12
  ) ENGINE=InnoDB AUTO_INCREMENT=1000 DEFAULT CHARSET=utf8;
  DESCRIBE `item`;
  SELECT "table `item` created" AS MSG;
-File web/app/item/forms.py MODIFIED
-Side-by-side diff  View file   Comment   More
- kwmccabe AUTHOR
-Add the required column item_title to CreateItemForm.
-Add all columns (editable and non-editable) to EditItemForm.
-Reply  Edit  Delete  2018-03-12
- 
+```
+
+### File web/app/item/forms.py MODIFIED
+* Add the required column `item_title` to `CreateItemForm`.
+* Add all columns (editable and non-editable) to `EditItemForm`.
+```
  class CreatItemForm(FlaskForm):
      keyname    = StringField('Keyname', validators=[InputRequired(),Length(2,63),validate_keyname], filters=[filter_keyname])
 +    item_title = StringField('Title', validators=[InputRequired(),Length(1,255)])
      submit     = SubmitField('Create Item')
  
-     def __init__(self, item, *args, **kwargs):
+...
+
  class EditItemForm(FlaskForm):
      id         = HiddenField('id')
      keyname    = StringField('Keyname', validators=[InputRequired(),Length(2,63),validate_keyname], filters=[filter_keyname])
@@ -121,13 +76,11 @@ Reply  Edit  Delete  2018-03-12
      mod_create = DateTimeField('Item Created')
 +    mod_update = DateTimeField('Item Updated')
      submit     = SubmitField('Update Item')
- 
-     def __init__(self, item, *args, **kwargs):
-File web/app/item/models.py MODIFIED
-Side-by-side diff  View file   Comment   More
- kwmccabe AUTHOR
-Add active, item_title, item_text and mod_update to class ItemModel.
-Reply  Edit  Delete  2018-03-12
+```
+
+### File web/app/item/models.py MODIFIED
+* Add `active`, `item_title`, `item_text` and `mod_update` to class `ItemModel`.
+```
      __tablename__ = 'item'
      id         = db.Column(db.BigInteger, autoincrement=True, primary_key=True)
      keyname    = db.Column(db.String(63), nullable=False, index=True, unique=True, default='')
@@ -149,12 +102,11 @@ Reply  Edit  Delete  2018-03-12
 +            'mod_update': self.mod_update,
          }
          return json_item
- 
-File web/app/item/templates/item_create.html MODIFIED
-Side-by-side diff  View file   Comment   More
- kwmccabe AUTHOR
-Add input field for the required column item_title.
-Reply  Edit  Delete  2018-03-12
+```
+
+### File web/app/item/templates/item_create.html MODIFIED
+* Add input field for the required column `item_title`.
+```
  <!-- BLOCK: breadcrumb -->
  {% block breadcrumb %}
  {{super()}}
@@ -177,13 +129,13 @@ Reply  Edit  Delete  2018-03-12
      </span>
  </form>
  
-File web/app/item/templates/item_edit.html MODIFIED
-Side-by-side diff  View file   Comment   More
- kwmccabe AUTHOR
-Add input fields for columns item_title, item_text, and active.
-Add display for column mod_update.
-Add data-confirm-link="Delete Item? This action cannot be undone." to Delete Item link.
-Reply  Edit  Delete  2018-03-12
+```
+
+### File web/app/item/templates/item_edit.html MODIFIED
+* Add input fields for columns `item_title`, `item_text`, and `active`.
+* Add display for column `mod_update`.
+* Add `data-confirm-link="Delete Item? This action cannot be undone."` to Delete Item link.
+```
  <!-- BLOCK: breadcrumb -->
  {% block breadcrumb %}
  {{super()}}
@@ -219,11 +171,11 @@ Reply  Edit  Delete  2018-03-12
  
      </div> <!-- end class="panel-body" -->
  </div> <!-- end class="panel" -->
-File web/app/item/templates/item_index.html ADDED
-Side-by-side diff  View file   Comment   More
- kwmccabe AUTHOR
-Create template for route /item/.
-Reply  Edit  Delete  2018-03-12
+```
+
+### File web/app/item/templates/item_index.html ADDED
+* Create template for route `/item/`.
+```
 +{% extends "base.html" %}
 +
 +<!-- BLOCK: breadcrumb -->
@@ -244,12 +196,12 @@ Reply  Edit  Delete  2018-03-12
 +{% block templates %}{{super()}} - item_index.html{% endblock %}
 +
 +{# end web/app/item/templates/item_index.html #}
-File web/app/item/templates/item_list.html MODIFIED
-Side-by-side diff  View file   Comment   More
- kwmccabe AUTHOR
-Add placeholder navigation links for filtering view by item.active.
-Add data-confirm-link to Delete Item link.
-Reply  Edit  Delete  2018-03-12
+```
+
+### File web/app/item/templates/item_list.html MODIFIED
+* Add placeholder navigation links for filtering view by `item.active`.
+* Add `data-confirm-link` to Delete Item link.
+```
  <!-- BLOCK: breadcrumb -->
  {% block breadcrumb %}
  {{super()}}
@@ -288,8 +240,10 @@ Reply  Edit  Delete  2018-03-12
      </td>
      </tr>
  {% endfor %}
-File web/app/item/templates/item_view.html MODIFIED
-Side-by-side diff  View file   Comment   More
+```
+
+### File web/app/item/templates/item_view.html MODIFIED
+```
  <!-- BLOCK: breadcrumb -->
  {% block breadcrumb %}
  {{super()}}
@@ -298,12 +252,12 @@ Side-by-side diff  View file   Comment   More
  <li><a href="{{ url_for('.item_list') }}">Items</a></li>
  <li><a href="{{ url_for('.item_view', id=item.id) }}">{{ item.keyname }}</a></li>
  {% endblock %}
-File web/app/item/views.py MODIFIED
-Side-by-side diff  View file   Comment   More
- kwmccabe AUTHOR
-Replace hello_item() with new, generic route /item/<page>/.
-Remove form.mod_update from database update - applies default as defined in CREATE TABLE statement.
-Reply  Edit  Delete  2018-03-12
+```
+
+### File web/app/item/views.py MODIFIED
+* Replace `hello_item()` with new, generic route `/item/<page>/`.
+* Remove `form.mod_update` from database update - applies default as defined in `CREATE TABLE` statement.
+```
  import logging
  
  from flask import flash, redirect, render_template, request, url_for
@@ -338,21 +292,21 @@ Reply  Edit  Delete  2018-03-12
          form.populate_obj(item)
          db.session.add(item)
          db.session.commit()
-File web/app/main/templates/base.html MODIFIED
-Side-by-side diff  View file   Comment   More
+```
+
+### File web/app/main/templates/base.html MODIFIED
+```
  <div id="debuginfo"><pre>
  DEBUG:
  TEMPLATES: {% block templates %}base.html{% endblock %}
 +REQUEST.ARGS: {{ request.args }}
  </pre></div>
-     {% endif %}
- 
-File web/app/main/templates/navbar_main.html MODIFIED
-Side-by-side diff  View file   Comment   More
- kwmccabe AUTHOR
-Link to route /item/.
-Link to route /admin/.
-Reply  Edit  Delete  2018-03-12
+```
+
+### File web/app/main/templates/navbar_main.html MODIFIED
+* Link to route `/item/`.
+* Link to route `/admin/`.
+```
      <div class="collapse navbar-collapse" id="navbar-main-collapse">
        <ul class="nav navbar-nav">
          <!-- li class="active"><a href="#">Link <span class="sr-only">(current)</span></a></li -->
@@ -371,8 +325,10 @@ Reply  Edit  Delete  2018-03-12
            </ul>
          </li>
        </ul>
-File web/app/main/views.py MODIFIED
-Side-by-side diff  View file   Comment   More
+```
+
+### File web/app/main/views.py MODIFIED
+```
  @main.route('/<page>/')
  def main_page(page):
      try:
@@ -381,17 +337,12 @@ Side-by-side diff  View file   Comment   More
          return render_template('%s.html' % (page))
      except TemplateNotFound:
          logging.info('TemplateNotFound: %s.html' % (page))
-File web/app/static/js/flaskapp.js MODIFIED
-Side-by-side diff  View file   Comment   More
- kwmccabe AUTHOR
-New $(document).ready() function searches for anchor tags with the attribute data-confirm-link, and attaches a javascript confirm() dialog.
-eg, <a data-confirm-link="Really do it?" href="/doit/123">Do It</a>
-Reply  Edit  Delete  2018-03-12
- function doTest( param ) {
-     alert("doTest("+param+")");
- }
-+
-+
+```
+
+### File web/app/static/js/flaskapp.js MODIFIED
+* New `$(document).ready()` function searches for anchor tags with the attribute `data-confirm-link`, and attaches a javascript `confirm()` dialog.
+* eg, `<a data-confirm-link="Really do it?" href="/doit/123">Do It</a>`
+```
 +/**
 + * add confirm dialog for <a> with data-confirm-link attribute
 + * @see item_edit.html
@@ -403,4 +354,4 @@ Reply  Edit  Delete  2018-03-12
 +        return false;
 +    });
 +});
-+
+```
