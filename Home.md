@@ -38,8 +38,9 @@ item_action() route and item checkboxes
 Init item_list() options for ItemModel filter,sort,paginate
 * [Commit-v0.19](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.19) -
 Move item_list() options to session
-
 * [Commit-v0.20](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.20) -
+Create decorator for item_list() options
+
 * [Commit-v0.21](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.21) -
 * [Commit-v0.22](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.22) -
 * [Commit-v0.23](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.23) -
