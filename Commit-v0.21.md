@@ -9,7 +9,7 @@ Update get_list_opts() decorator and item_list.html page for pagination
 * +12 -0 **[M]** [**web/app/static/js/flaskapp.js**](#file-webappstaticjsflaskappjs-modified)
 
 ### File web/app/decorators.py MODIFIED
-* Decorator responsible for request params `status`, `sort, `order`, `limit`, and `page`.
+* Decorator responsible for request params `status`, `sort`, `order`, `limit`, and `page`.
 * Caller responsible for `itemcnt`, `pagecnt`, and `offset`.
 * Remove model param and related call to `db.session.query(model).count()`.
 ```
@@ -51,7 +51,7 @@ Update get_list_opts() decorator and item_list.html page for pagination
 
 ### File web/app/item/templates/item_list.html MODIFIED
 * Add links for First, Previous, Next, and Last Pages.
-* Update message, Page `page` of `pagecnt`.
+* Update message, "Page `page` of `pagecnt`".
 * Add checkbox for call to `checkAll()` in `flaskapp.js`.
 ```
  <td class="text-right">
