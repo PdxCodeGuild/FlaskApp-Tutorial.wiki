@@ -2,8 +2,6 @@
 app.init_logging(), LOG_FILE, LOG_LEVEL, logging.info()
 
 ### Files changed (4)
-* +4 -0 **[M]** [**docker-compose.yml**](#file-docker-composeyml-modified)
-
 * +1 -1 **[M]** [**web/Dockerfile**](#file-webdockerfile-modified)
 * +8 -0 **[M]** [**web/app/__init__.py**](#file-webappinitpy-modified)
 * +8 -0 **[M]** [**web/config.py**](#file-webconfigpy-modified)
