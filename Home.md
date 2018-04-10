@@ -45,6 +45,7 @@ Create decorator for item_list() options
 * [Commit-v0.21](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.21) -
 Update get_list_opts() decorator and item_list.html page for pagination
 * [Commit-v0.22](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.22) -
+User module: tables.sql, models, forms, views, templates
 * [Commit-v0.23](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.23) -
 * [Commit-v0.24](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.24) -
 * [Commit-v0.25](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.25) -
