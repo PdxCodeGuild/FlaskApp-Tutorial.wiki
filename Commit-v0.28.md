@@ -79,12 +79,7 @@ Many-to-many link through ItemUserModel and new item_user table
 
 ...
 
-     mod_update = db.Column(db.DateTime, default=datetime.utcnow, onupdate=datetime.utcnow, index=True)
- 
--    # 'back_populates' requires reciprocal relationship in UserModel ; 'backref' creates both sides
-     # @see http://docs.sqlalchemy.org/en/latest/orm/relationship_api.html
      owner_id   = db.Column(db.Integer, db.ForeignKey('user.id'))
--    #owner      = db.relationship('UserModel', back_populates='items')
      owner      = db.relationship('UserModel', backref='items')
  
 +    # association proxy of "item_users" collection to "users_id" attribute for EditItemForm
@@ -261,23 +256,15 @@ Many-to-many link through ItemUserModel and new item_user table
      if S['sort'] == 'owner_id':
 -        from ..user.models import UserModel
          rows = rows.outerjoin(UserModel)
-         #rows = rows.options( db.joinedload(ItemModel.owner_id).load_only("keyname", "user_email") )
-         rows = rows.options( \
-     if S['limit'] > 0:
-         rows = rows.limit(S['limit'])
+
+...
  
 -    #rows = rows.all()
 -    #rowcnt = len(rows)
      rowcnt = rows.count()
--
-     logging.debug('item_list - %s' % (rowcnt))
-     return render_template('item_list.html', cols=cols_filtered,rows=rows,rowcnt=rowcnt,opts_key=opts_key)
- 
-         i += 1
- 
-     return result
-+
-+
+
+...
+
 +@item.route('/hello_item_users')
 +def hello_item_users():
 +    rows = db.session.query(ItemModel)
@@ -314,7 +301,6 @@ Many-to-many link through ItemUserModel and new item_user table
 -
      @property
      def password(self):
-         raise AttributeError('password is not readable')
 
 ...
  
