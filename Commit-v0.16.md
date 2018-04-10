@@ -18,7 +18,7 @@ Item fields (active,item_title,item_text,mod_update), Delete Item confirmation
 * +14 -0 **[M]** [**web/app/static/js/flaskapp.js**](#file-webappstaticjsflaskappjs-modified)
 
 ### File mysql/scripts/seeddata.sql MODIFIED
-* Add `item_title` and `item_text` to item seeddata.
+* Add `item_title` and `item_text` to `flaskapp.item` seeddata.
 ```
  DELETE FROM `item`;
 -INSERT INTO `item` (keyname) VALUES ("one");
@@ -115,9 +115,9 @@ Item fields (active,item_title,item_text,mod_update), Delete Item confirmation
  <li><a href="{{ url_for('.item_list') }}">Items</a></li>
  <li><a href="{{ url_for('.item_create') }}">Create</a></li>
  {% endblock %}
-         {{ form.keyname(class_='form-control',placeholder='keyname') }}
-         <p class="help-block">unique textual identifier - letters, numbers, dashes and underscores allowed, no spaces</p>
-     </div>
+
+...
+
 +    <div class="form-group">
 +        *{{ form.item_title.label }}
 +        {{ form.item_title(class_='form-control',placeholder='Title') }}
@@ -127,8 +127,7 @@ Item fields (active,item_title,item_text,mod_update), Delete Item confirmation
 -        [ <a class="btn btn-default" href="{{ url_for('.item_list') }}">Cancel</a> ]
 +        <a class="btn btn-default" href="{{ url_for('.item_list') }}">Cancel</a>
      </span>
- </form>
- 
+ </form> 
 ```
 
 ### File web/app/item/templates/item_edit.html MODIFIED
@@ -144,9 +143,8 @@ Item fields (active,item_title,item_text,mod_update), Delete Item confirmation
  <li><a href="{{ url_for('.item_list') }}">Items</a></li>
  <li><a href="{{ url_for('.item_edit', id=form.id.data) }}">Edit {{ form.item.keyname }}</a></li>
  {% endblock %}
-         {{ form.keyname(class_='form-control',placeholder='keyname') }}
-         <p class="help-block">unique textual identifier - letters, numbers, dashes and underscores allowed - no spaces</p>
-     </div>
+
+...
 +    <div class="form-group">
 +        *{{ form.item_title.label }}
 +        {{ form.item_title(class_='form-control',placeholder='Title') }}
@@ -210,6 +208,8 @@ Item fields (active,item_title,item_text,mod_update), Delete Item confirmation
  <li><a href="{{ url_for('.item_list') }}">Items</a></li>
  {% endblock %}
  
+...
+
  <tr>
  <td>
      Showing {{ rowcnt }} Items
@@ -230,16 +230,14 @@ Item fields (active,item_title,item_text,mod_update), Delete Item confirmation
 +</td>
 +</tr>
  </table>
- </div>
  
-     {% endfor %}
+...
+
      <td>
          [ <a href="{{ url_for('.item_edit', id=row.id) }}">edit</a> ]
 -        [ <a href="{{ url_for('.item_delete', id=row.id) }}">delete</a> ]
 +        [ <a data-confirm-link="Delete Item? This action cannot be undone." href="{{ url_for('.item_delete', id=row.id) }}">delete</a> ]
      </td>
-     </tr>
- {% endfor %}
 ```
 
 ### File web/app/item/templates/item_view.html MODIFIED
@@ -258,16 +256,10 @@ Item fields (active,item_title,item_text,mod_update), Delete Item confirmation
 * Replace `hello_item()` with new, generic route `/item/<page>/`.
 * Remove `form.mod_update` from database update - applies default as defined in `CREATE TABLE` statement.
 ```
- import logging
- 
- from flask import flash, redirect, render_template, request, url_for
 +from jinja2 import TemplateNotFound
- from .. import db, flash_errors
- from . import item
- 
- from .forms import CreatItemForm, EditItemForm
- 
- 
+
+...
+
 -@item.route('/item/')
 -def hello_item():
 -    logging.info("hello_item()")
@@ -281,9 +273,9 @@ Item fields (active,item_title,item_text,mod_update), Delete Item confirmation
 +    except TemplateNotFound:
 +        logging.info('TemplateNotFound: item_%s.html' % (page))
 +        abort(404)
- 
- 
- @item.route('/admin/item/delete/<int:id>', methods=['GET','POST'])
+
+...
+
      item = ItemModel.query.get_or_404(id)
      form = EditItemForm(item)
      if form.validate_on_submit():
