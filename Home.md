@@ -43,6 +43,8 @@ ItemModel, hello_orm()
 List Items (/admin/item/list) and View Item (/admin/item/view/<int:id>)
 
 ### [Commit-v0.15](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.15)
+Flask-WTF: item_create, item_edit, item_delete
+
 ### [Commit-v0.16](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.16)
 ### [Commit-v0.17](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.17)
 ### [Commit-v0.18](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.18)
