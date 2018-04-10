@@ -12,9 +12,6 @@ Hello PythonDebugger
 * `stdin_open` : Open STDIN for debugger (--interactive , -i)
 * `tty` : Allocate a pseudo-TTY for debugger (--tty , -t)
 ```
- version: "3"
- services:
-     web:
          command: ./entrypoint.sh
          volumes:
              - ./web:/web
