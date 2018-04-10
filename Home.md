@@ -55,6 +55,7 @@ Add User columns: cnt_login, mod_login, mod_create, mod_update
 * [Commit-v0.26](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.26) -
 Link ItemModel to UserMode with item.owner_id
 * [Commit-v0.27](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.27) -
+@app.context_processor: current_datetime(), debug_queries()
 * [Commit-v0.28](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.28) -
 * [Commit-v0.29](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.29) -
 
