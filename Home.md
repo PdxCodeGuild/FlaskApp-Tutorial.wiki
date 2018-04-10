@@ -11,3 +11,9 @@ Hello PythonDebugger
 
 ### [Commit-v0.4](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.4)
 app.create_app(), AppConfig, RUN apk add tzdata
+
+### [Commit-v0.5](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.5)
+AppConfig: DevelopmentConfig, TestingConfig, ProductionConfig, ENV FLASK_CONFIG
+
+### [Commit-v0.6](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.6)
+app.init_logging(), LOG_FILE, LOG_LEVEL, logging.info()
