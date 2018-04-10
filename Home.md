@@ -26,3 +26,6 @@ render_template("hello.html", message=message)
 
 ### [Commit-v0.9](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.9)
 Generic /page/ route, init /static directory
+
+### [Commit-v0.10](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.10)
+Flask-Bootstrap, base.html, navbar_main.html
