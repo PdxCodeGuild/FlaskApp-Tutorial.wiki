@@ -18,6 +18,7 @@ Blueprint modules: main, item
 render_template("hello.html", message=message)
 * [Commit-v0.9](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.9) -
 Generic /page/ route, init /static directory
+
 * [Commit-v0.10](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.10) -
 Flask-Bootstrap, base.html, navbar_main.html
 * [Commit-v0.11](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.11) -
@@ -38,10 +39,11 @@ item_action() route and item checkboxes
 Init item_list() options for ItemModel filter,sort,paginate
 * [Commit-v0.19](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.19) -
 Move item_list() options to session
+
 * [Commit-v0.20](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.20) -
 Create decorator for item_list() options
-
 * [Commit-v0.21](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.21) -
+Update get_list_opts() decorator and item_list.html page for pagination
 * [Commit-v0.22](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.22) -
 * [Commit-v0.23](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.23) -
 * [Commit-v0.24](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.24) -
