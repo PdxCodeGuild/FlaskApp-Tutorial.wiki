@@ -42,15 +42,10 @@ render_template("hello.html", message=message)
 * Call Flask's `render_template()` method to generate the page output.
 * Pass the value `page_title` to the template file `templates/hello.html`.
 ```
- import logging
- import os
- 
 +from flask import render_template
-+
- # call create_app() in app/__init__.py
- from app import create_app
- app = create_app(os.getenv('FLASK_CONFIG') or 'default')
- 
+
+...
+
  @app.route('/')
  def hello_flaskapp():
 -    logging.info("hello_flaskapp()")
