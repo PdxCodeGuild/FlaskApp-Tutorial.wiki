@@ -43,8 +43,6 @@ Init item_list() options for ItemModel filter,sort,paginate
 
 ### File web/app/item/templates/item_index.html MODIFIED
 ```
- {% extends "base.html" %}
- 
 +<!-- BLOCK: title -->
 +{% block title %}{{super()}} - Items{% endblock %}
 ```
