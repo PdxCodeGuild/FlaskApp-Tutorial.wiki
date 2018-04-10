@@ -10,7 +10,7 @@ List Items (/admin/item/list) and View Item (/admin/item/view/<int:id>)
 * +20 -1 **[M]** [**web/app/static/css/flaskapp.css**](#file-webappstaticcssflaskappcss-modified)
 
 ### File web/app/item/models.py MODIFIED
-* Update string representation of object for debug output
+* Update string representation of object for debug output.
 ``` 
      def __repr__(self):
 -        return '<Item %r>' % (self.id)
@@ -22,9 +22,9 @@ List Items (/admin/item/list) and View Item (/admin/item/view/<int:id>)
 
 ### File web/app/item/templates/item_list.html ADDED
 * New template for viewing a list of items.
-* Rows are in ascending order by item.id.
-* Columns are ordered by the ItemModel.
-* Each row is followed by an edit link.
+* Rows are in ascending order by `item.id`.
+* Columns are ordered by the `ItemModel`.
+* Each `row` is followed by an `.item_edit` link.
 ```
 +{% extends "base.html" %}
 +
