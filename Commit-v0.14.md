@@ -155,9 +155,9 @@ List Items (/admin/item/list) and View Item (/admin/item/view/<int:id>)
 ```
 
 ### File web/app/item/views.py MODIFIED
-* Create placeholder routes for Delete /admin/item/delete, Create /admin/item/create, and Edit /admin/item/edit.
-* Create View route /admin/item/view for template item_view.html.
-* Create List route /admin/item/list for template item_list.html.
+* Create placeholder routes for Delete `/admin/item/delete`, Create `/admin/item/create`, and Edit `/admin/item/edit`.
+* Create View route `/admin/item/view` for template `item_view.html`.
+* Create List route `/admin/item/list` for template `item_list.html`.
 ```
 +from flask import render_template
  
@@ -199,25 +199,19 @@ List Items (/admin/item/list) and View Item (/admin/item/view/<int:id>)
 
 ### File web/app/main/templates/base.html MODIFIED
 * Add block to display debug info onscreen.
-* The block templates is updated by each sub-template to show the hierarchy.
+* The block `templates` is updated by each sub-template to show the hierarchy.
 ```
-     </div>
-     {% endblock %}
- 
 +    {% if config['DEBUG'] %}
 +<div id="debuginfo"><pre>
 +DEBUG:
 +TEMPLATES: {% block templates %}base.html{% endblock %}
 +</pre></div>
 +    {% endif %}
-+
- {% endblock %}
 ```
  
 ### File web/app/static/css/flaskapp.css MODIFIED
-* Add comments to separate sections
 * Make some adjustments for mixing bootstrap panels and tables.
-* Make the debug div look pretty.
+* Make the `debuginfo` div look pretty.
 ```
  #header_hr {
      margin-top: 0;
