@@ -129,7 +129,7 @@ Link ItemModel to UserMode with item.owner_id
          return json_item 
 ```
 
-File web/app/item/templates/item_edit.html MODIFIED
+### File web/app/item/templates/item_edit.html MODIFIED
 * Place EditItemForm.owner_id within the template item_edit.html.
 * Switch panel style per item.active status.
 ```
