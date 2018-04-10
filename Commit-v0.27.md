@@ -130,15 +130,8 @@
 ### File web/app/user/models.py MODIFIED
 * Reorder columns.
 ```
- class UserModel(db.Model):
-     __tablename__ = 'user'
-     id         = db.Column(db.BigInteger, autoincrement=True, primary_key=True)
-     active     = db.Column(db.Boolean, nullable=False, index=True, default=1)
 -    keyname    = db.Column(db.String(63), nullable=False, unique=True, index=True, default='')
 +    keyname    = db.Column(db.String(63), nullable=False, index=True, unique=True, default='')
-     user_email = db.Column(db.String(255), nullable=False, unique=True, index=True)
-     user_pass  = db.Column(db.String(128))
-     cnt_login  = db.Column(db.Integer, default=0)
 ```
 
 ### File web/app/user/views.py MODIFIED
@@ -158,7 +151,7 @@
 ```
 
 ### File web/flaskapp.py MODIFIED
-* Add @app.context_processor to create template functions.
+* Add `@app.context_processor` to create template functions.
 * Define function `current_datetime()`.
 * Define function `debug_queries()`.
 ```
