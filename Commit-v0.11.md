@@ -74,27 +74,20 @@ utils.flashed_messages() added to base.html, 403.html, 404.html, 410.html
 * Add @app.errorhandler(404) and render_template().
 * Add @app.errorhandler(410) and render_template().
 ```
- import logging
- import os
- 
 -from flask import render_template
 +from flask import flash, render_template
 +from markupsafe import Markup
- 
- # call create_app() in app/__init__.py
- from app import create_app
+
+...
+
  def hello_flaskapp():
      title = "Hello FlaskApp"
      logging.info("hello_flaskapp() : %s" % title)
 +    flash(Markup("hello_flaskapp() : %s" % title), 'success')
      return render_template('hello.html', page_title=title)
- 
- 
-     import pdb; pdb.set_trace()
-     logging.info("hello_debug()")
-     return "Hello Python Debugger"
-+
-+
+
+...
+
 +# Forbidden Page
 +@app.errorhandler(403)
 +def page_restricted(e):
