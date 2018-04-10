@@ -12,9 +12,6 @@ Blueprint modules: main, item
 ### File web/app/__init__.py MODIFIED
 * Register `main_blueprint` and `item_blueprint` Blueprint objects with the application.
 ```
- def create_app(config_name):
-     app = Flask(__name__)
-
      init_logging(app)
  
 +    from .main import main as main_blueprint
@@ -102,10 +99,6 @@ Blueprint modules: main, item
 ### File web/flaskapp.py MODIFIED
 * Relocate routes `/info/date` and `/info/config` to `main` module.
 ```
-     import pdb; pdb.set_trace()
-     logging.info("hello_debug()")
-     return "Hello Python Debugger"
--
 -
 -@app.route('/info/date')
 -def info_date():
