@@ -34,16 +34,6 @@ Hello DB: MySQL service, Flask-SQLAlchemy, MySQL-Connector-Python
 * The `environment:` values are used by MySQL during setup.
 * The `volumes:` setting links the local directory `./mysql/data` to the container's `/var/lib/mysql`, so data is preserved between restarts.
 ```
- version: "3"
- services:
-+
-     web:
-         build: ./web
-         ports:
-             - ./web:/web
-         stdin_open: true
-         tty: true
-+
 +    db:
 +        build: ./mysql
 +        container_name: flaskapp_db
@@ -141,7 +131,6 @@ Hello DB: MySQL service, Flask-SQLAlchemy, MySQL-Connector-Python
 ### File web/app/__init__.py MODIFIED
 * Add `db = SQLAlchemy()` to application.
 ```
--
  from flask import Flask
  from flask_bootstrap import Bootstrap
 +from flask_sqlalchemy import SQLAlchemy
@@ -150,15 +139,10 @@ Hello DB: MySQL service, Flask-SQLAlchemy, MySQL-Connector-Python
  bootstrap = Bootstrap()
 +db = SQLAlchemy()
  
- def create_app(config_name):
-     app = Flask(__name__)
-     init_logging(app)
+...
  
      bootstrap.init_app(app)
 +    db.init_app(app)
- 
-     from .main import main as main_blueprint
-     app.register_blueprint(main_blueprint)
 ```
 
 ### File web/app/main/templates/base.html MODIFIED
@@ -187,8 +171,6 @@ Hello DB: MySQL service, Flask-SQLAlchemy, MySQL-Connector-Python
 +    result += '<br/><a href="'+url_for('.info_config')+'">show app.config</a>'
 +    result += '<br/><a href="'+url_for('.info_url_map')+'">show url_map</a>'
 +    return result
-+
-+
 ```
 
 ### File web/app/static/css/flaskapp.css MODIFIED
@@ -257,16 +239,12 @@ Hello DB: MySQL service, Flask-SQLAlchemy, MySQL-Connector-Python
 +    SQLALCHEMY_POOL_RECYCLE = 30
 +    SQLALCHEMY_MAX_OVERFLOW = 2
  
-     @staticmethod
-     def init_app(app):
+...
+
  class DevelopmentConfig(AppConfig):
      DEBUG = True
      LOG_LEVEL = logging.DEBUG
 +    SQLALCHEMY_RECORD_QUERIES = True
-+
- 
- class TestingConfig(AppConfig):
-     TESTING = True
 ```
 
 ### File web/flaskapp.py MODIFIED
@@ -275,12 +253,9 @@ Hello DB: MySQL service, Flask-SQLAlchemy, MySQL-Connector-Python
 +from flask import current_app, flash, render_template
  from markupsafe import Markup
 +from app import db
- 
- # call create_app() in app/__init__.py
- from app import create_app
-     return "Hello Python Debugger"
- 
- 
+
+...
+
 +@app.route('/hello_db')
 +def hello_db():
 +    stmt = "SELECT VERSION()"        # Return a string that indicates the MySQL server version
