@@ -52,4 +52,6 @@ Item fields (active,item_title,item_text,mod_update), Delete Item confirmation
 item_action() route and item checkboxes
 
 ### [Commit-v0.18](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.18)
+Init item_list() options for ItemModel filter,sort,paginate
+
 ### [Commit-v0.19](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.19)
