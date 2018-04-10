@@ -1,4 +1,4 @@
-## Commit v0.2
+## Commit v0.02
 start.sh, stop.sh, entrypoint.sh, gunicorn-access.log, gunicorn-errors.log, volumes, .gitignore
 
 ***
