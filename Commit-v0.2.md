@@ -16,7 +16,7 @@ start.sh, stop.sh, entrypoint.sh, gunicorn-access.log, gunicorn-errors.log, volu
 * +2 -2 **[M]** [**web/requirements.txt**](#file-webrequirementstxt-modified)
 
 ### File .gitignore ADDED
-Exclude temporary files from code repository.
+* Exclude temporary files from code repository.
 ```
 +__pycache__
 +*.py[cod]
@@ -44,7 +44,7 @@ A sample, fullstack, Python web application
 ```
 
 ### File bin/start.sh ADDED
-Utility script to run docker-compose and launch services.
+* Utility script to run docker-compose and launch services.
 ```
 +#!/bin/bash
 +
@@ -53,7 +53,7 @@ Utility script to run docker-compose and launch services.
 ```
 
 ### File bin/stop.sh ADDED
-Utility script to run docker-compose and stop associated services.
+* Utility script to run docker-compose and stop associated services.
 ```
 +#!/bin/bash
 +
@@ -62,7 +62,7 @@ Utility script to run docker-compose and stop associated services.
 ```
 
 ### File docker-compose.yml MODIFIED
-Refine the startup process, and link to the container volume so code changes are seen immediately.
+* Refine the startup process, and link to the container volume so code changes are seen immediately.
 * **command** : Replace the direct call to gunicorn with the entrypoint.sh script.
 * **volumes** : Link the local directory ./web with the containers directory /web
 ```
@@ -76,7 +76,7 @@ Refine the startup process, and link to the container volume so code changes are
 ```
 
 ### File web/.dockerignore ADDED
-Exclude temporary files when copying code into the container.
+* Exclude temporary files when copying code into the container.
 ```
 +__pycache__
 +*.py[cod]
@@ -85,7 +85,7 @@ Exclude temporary files when copying code into the container.
 ```
 
 ### File web/Dockerfile MODIFIED
-Separate the installation of requirements.txt. As the project grows, changes to this file become infrequent. Then, if requirements.txt is unchanged between Docker builds, the pip install commands can be skipped.
+* Separate the installation of requirements.txt. As the project grows, changes to this file become infrequent. Then, if requirements.txt is unchanged between Docker builds, the pip install commands can be skipped.
 ```
  RUN mkdir -p /web
  WORKDIR /web
@@ -104,7 +104,7 @@ Separate the installation of requirements.txt. As the project grows, changes to 
 ```
 
 ### File web/entrypoint.sh ADDED
-Script collects Gunicorn - WSGI server launch options in one place
+* Script collects Gunicorn - WSGI server launch options in one place
 * **flaskapp:app** : Application module MODULE_NAME:VARIABLE_NAME
 * **bind** : Application available on this port inside container
 * **workers** : The number of worker processes for handling requests.
@@ -130,7 +130,7 @@ Script collects Gunicorn - WSGI server launch options in one place
 ```
 
 ### File web/flaskapp.py MODIFIED
-Add a second route /info/date that returns a dynamic value
+* Add a second route /info/date that returns a dynamic value
 ```
  @app.route('/')
  def hello_flaskapp():
@@ -145,7 +145,7 @@ Add a second route /info/date that returns a dynamic value
 ```
 
 ### File web/requirements.txt MODIFIED
-Add specific version numbers to required packages, to control changes and allow for testing after upgrades.
+* Add specific version numbers to required packages, to control changes and allow for testing after upgrades.
 ```
 -Flask
 -gunicorn
