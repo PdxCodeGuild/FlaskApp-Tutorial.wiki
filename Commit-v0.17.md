@@ -15,9 +15,9 @@ item_action() route and item checkboxes
  <!-- BLOCK: content -->
  {% block content %}
 +<form class="form-inline" action="{{ url_for('.item_action') }}" method="post">
- 
- <div id="item_list_panel" class="panel panel-info">
-     <div class="panel-heading">
+
+...
+
  <div class="table-responsive">
  <table class="table table-condensed table-hover">
  <tr>
@@ -25,7 +25,9 @@ item_action() route and item checkboxes
  {% for col in cols %}
      <th>{{ col }}</th>
  {% endfor %}
- 
+
+... 
+
  {% for row in rows %}
      <tr>
 +    <td>
@@ -40,8 +42,9 @@ item_action() route and item checkboxes
      </td>
      </tr>
  {% endfor %}
- 
-     </div> <!-- end class="panel-body" -->
+
+...
+
      <div class="panel-footer">
 -        panel-footer
 +<div id="list-actions">
