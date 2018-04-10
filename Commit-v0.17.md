@@ -6,10 +6,10 @@ item_action() route and item checkboxes
 * +31 -0 **[M]** [**web/app/item/views.py**](#file-webappitemviewspy-modified)
 
 ### File web/app/item/templates/item_list.html MODIFIED
-* Wrap item `table` in HTML `form`.
-* Add `checkbox` for each `row`.
-* Add `select` menu for Action types.
-* Add `submit` button.
+* Wrap item `<table>` in HTML `&lt;form&gt;`.
+* Add `<checkbox>` for each `row`.
+* Add `<select>` menu for Action types.
+* Add `<submit>` button.
 * Post selection(s) to route `/admin/item/action`.
 ``` 
  <!-- BLOCK: content -->
