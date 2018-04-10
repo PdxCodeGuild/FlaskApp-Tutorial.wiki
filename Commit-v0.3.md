@@ -9,8 +9,8 @@ Hello PythonDebugger
 * +14 -1 **[M]** [**web/flaskapp.py**](#file-webflaskapppy-modified)
 
 ### File docker-compose.yml MODIFIED
-* **stdin_open** : Open STDIN for debugger (--interactive , -i)
-* **tty** : Allocate a pseudo-TTY for debugger (--tty , -t)
+* `stdin_open` : Open STDIN for debugger (--interactive , -i)
+* `tty` : Allocate a pseudo-TTY for debugger (--tty , -t)
 ```
  version: "3"
  services:
@@ -23,7 +23,7 @@ Hello PythonDebugger
 ```
 
 ### File web/entrypoint.sh MODIFIED
-* **--timeout** : Extend worker lifetime 30 to 3600 to allow debugging session
+* `--timeout` : Extend worker lifetime 30 to 3600 to allow debugging session
 ```
      flaskapp:app \
      --bind :8000 \
@@ -37,7 +37,7 @@ Hello PythonDebugger
 ```
 
 ### File web/flaskapp.py MODIFIED
-Create route /debug and method hello_debug() to test the PythonDebugger.
+* Create route `/debug` and method `hello_debug()` to test the PythonDebugger.
 ```
 +# run 'docker ps' to get the flaskapp_web CONTAINER_ID
 +# run 'docker attach CONTAINER_ID' to connect a terminal session
