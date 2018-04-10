@@ -18,9 +18,6 @@ app.init_logging(), LOG_FILE, LOG_LEVEL, logging.info()
 * Set basic logging options using `LOG_FILE` and `LOG_LEVEL` from `app.config`.
 * Call `logging.debug()` to test.
 ```
- from flask import Flask
- from config import config
- 
      app.config.from_object(config[config_name])
      config[config_name].init_app(app)
  
@@ -46,8 +43,7 @@ app.init_logging(), LOG_FILE, LOG_LEVEL, logging.info()
 +    LOG_FILE = _basedir+'/logs/flaskapp.log'
 +    LOG_LEVEL = logging.ERROR  # CRITICAL,ERROR,WARNING,INFO,DEBUG,NOTSET
  
-     @staticmethod
-     def init_app(app):
+...
  
  class DevelopmentConfig(AppConfig):
      DEBUG = True
@@ -71,13 +67,16 @@ app.init_logging(), LOG_FILE, LOG_LEVEL, logging.info()
 * Add some `logging.info()` statements
 ```
 +import logging
-  
+
+...
+
  @app.route('/')
  def hello_flaskapp():
 +    logging.info("hello_flaskapp()")
      return 'Hello FlaskApp'
  
- 
+ ...
+
  @app.route('/debug')
  def hello_debug():
      import pdb; pdb.set_trace()
