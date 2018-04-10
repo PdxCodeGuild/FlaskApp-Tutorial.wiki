@@ -8,9 +8,9 @@ app.create_app(), AppConfig, RUN apk add tzdata
 * +9 -2 **[M]** [**web/flaskapp.py**](#file-webflaskapppy-modified)
 
 ## File web/Dockerfile MODIFIED
-Run app add tzdata to install timezone support within the container
-Set the environment variable TZ America/Los_Angeles.
-The change should be visible at the existing route /info/date.
+* Run app add tzdata to install timezone support within the container
+* Set the environment variable TZ America/Los_Angeles.
+* The change should be visible at the existing route /info/date.
 ```
 +# add tzdata to base image; set timezone environment variable
 +RUN apk add --no-cache tzdata
@@ -18,11 +18,11 @@ The change should be visible at the existing route /info/date.
 ```
 
 ## File web/app/__init__.py ADDED
-The __init__.py file (blank or otherwise) marks the app directory as a package.
-Move app = Flask(__name__) from flaskapp.py into a function defined on this main app package.
-Update values in app.config by passing an instance our new AppConfig object to the application.
-Call AppConfig.init_app() to perform other setup operations.
-Return an instance of the application.
+* The __init__.py file (blank or otherwise) marks the app directory as a package.
+* Move app = Flask(__name__) from flaskapp.py into a function defined on this main app package.
+* Update values in app.config by passing an instance our new AppConfig object to the application.
+* Call AppConfig.init_app() to perform other setup operations.
+* Return an instance of the application.
 ```
 +from flask import Flask
 +from config import AppConfig
@@ -37,9 +37,9 @@ Return an instance of the application.
 ```
 
 ## File web/config.py ADDED
-A minimal AppConfig object, passed to the application via app.config.from_object(AppConfig)
-Set a single value, SECRET_KEY
-The empty method init_app() provides a place for other setup operations.
+* A minimal AppConfig object, passed to the application via app.config.from_object(AppConfig)
+* Set a single value, SECRET_KEY
+* The empty method init_app() provides a place for other setup operations.
 ```
 +# see http://flask.pocoo.org/docs/0.12/api/
 +
@@ -54,8 +54,8 @@ The empty method init_app() provides a place for other setup operations.
 ```
 
 ## File web/flaskapp.py MODIFIED
-Replace app = Flask(__name__) with app = create_app(), as defined in app/__init__.py.
-Create new route /info/config to display app.config values.
+* Replace app = Flask(__name__) with app = create_app(), as defined in app/__init__.py.
+* Create new route /info/config to display app.config values.
 ```
 -from flask import Flask
 -app = Flask(__name__)
