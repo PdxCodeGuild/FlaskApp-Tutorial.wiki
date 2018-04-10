@@ -8,7 +8,7 @@ ItemModel, hello_orm()
 ### File web/app/item/models.py ADDED
 * Create `ItemModel` class to represent rows in the db table `flaskapp.item`.
 * The function `to_json` will be used by the forthcoming `api` module.
-* The function `__repr__` returns the "official" string representation of an object. It can return a valid statement to recreate an object with the same value(s), or it can return a <useful description>.
+* The function `__repr__` returns the "official" string representation of an object. It can return a valid statement to recreate an object with the same value(s), or it can return a &lt;useful description&gt;.
 ```
 +from flask import url_for
 +from datetime import datetime
