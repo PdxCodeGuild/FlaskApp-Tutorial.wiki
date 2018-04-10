@@ -145,6 +145,7 @@ Item fields (active,item_title,item_text,mod_update), Delete Item confirmation
  {% endblock %}
 
 ...
+
 +    <div class="form-group">
 +        *{{ form.item_title.label }}
 +        {{ form.item_title(class_='form-control',placeholder='Title') }}
