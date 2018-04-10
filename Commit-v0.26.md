@@ -19,7 +19,7 @@ Link ItemModel to UserMode with item.owner_id
 ### File mysql/scripts/tables.sql MODIFIED
 * Create table `user` prior to table `item`.
 * Add column `owner_id` to table `item`.
-* Add `FOREIGN KEY (`owner_id`) REFERENCES user(`id`)` to table `item`.
+* Add `FOREIGN KEY ('owner_id') REFERENCES user('id')` to table `item`.
 ```
  -- -------------------------------------------- --
 --- item
@@ -42,9 +42,8 @@ Link ItemModel to UserMode with item.owner_id
 -) ENGINE=InnoDB AUTO_INCREMENT=1000 DEFAULT CHARSET=utf8;
 -DESCRIBE `item`;
 -SELECT "table `item` created" AS MSG;
--
--
---- -------------------------------------------- --
+
+ -- -------------------------------------------- --
  -- user
  -- -------------------------------------------- --
 
@@ -79,9 +78,9 @@ Link ItemModel to UserMode with item.owner_id
 ```
 
 ### File web/app/item/forms.py MODIFIED
-* Add owner_id element to EditItemForm.
-* choices is populated by the view /admin/item/edit/.
-* coerce=int converts id values to integers prior to the update.
+* Add `owner_id` element to `EditItemForm`.
+* `choices` is populated by the view `/admin/item/edit/`.
+* `coerce=int` converts id values to integers prior to the update.
 ```
      mod_update = DateTimeField('Item Updated')
 +    owner_id   = SelectField('Item Owner', choices=[], coerce=int)
@@ -89,9 +88,9 @@ Link ItemModel to UserMode with item.owner_id
 ```
 
 ### File web/app/item/models.py MODIFIED
-* Add utility function get_owner_id_choices() to populate choices for EditItemForm.owner_id.
-* Add column ItemModel.owner_id, specified as a ForeignKey.
-* Add relationship ItemModel.owner to join the UserModel on item.owner_id = user.id.
+* Add utility function `get_owner_id_choices()` to populate `choices` for `EditItemForm.owner_id`.
+* Add column `ItemModel.owner_id`, specified as a `ForeignKey`.
+* Add `relationship` for `ItemModel.owner` to join the `UserModel` on `item.owner_id = user.id`.
 ```
  from flask import url_for
  from datetime import datetime
@@ -130,42 +129,26 @@ Link ItemModel to UserMode with item.owner_id
 ```
 
 ### File web/app/item/templates/item_edit.html MODIFIED
-* Place EditItemForm.owner_id within the template item_edit.html.
-* Switch panel style per item.active status.
+* Place `EditItemForm.owner_id` within the template `item_edit.html`.
+* Switch panel style per `item.active` status.
 ```
- 
- <!-- BLOCK: content -->
- {% block content %}
 -<div id="item_edit_panel" class="panel panel-info">
 +<div id="item_edit_panel" class="panel {% if form.active.data %}panel-info{% else %}panel-warning{% endif %}">
-     <div class="panel-heading">
- <p style="float: right;">
- [ <a href="{{ url_for('.item_view', id=form.id.data) }}">View Item</a> ]
-     {{ form.csrf_token }}
+
+...
+
      {{ form.id }}
-     <div class="form-group">
++    <div class="form-group">
 +        {{ form.owner_id.label }}
 +        {{ form.owner_id(class_='form-control') }}
 +    </div>
-+    <div class="form-group">
-         *{{ form.keyname.label }}
-         {{ form.keyname(class_='form-control',placeholder='keyname') }}
-         <p class="help-block">unique textual identifier - letters, numbers, dashes and underscores allowed - no spaces</p>
 ```
 
 ### File web/app/item/templates/item_list.html MODIFIED
-* Replace display of item.owner_id with item.owner.keyname.
+* Replace display of `item.owner_id` with `item.owner.keyname`.
 ```
- <table class="table table-condensed table-hover">
- <tr>
-     {% else %}
-         <a href="{{ url_for('.item_list') }}?sort={{ col }}"><span class="glyphicon glyphicon-sort" aria-hidden="true"></span></a>
-     {% endif %}
 -    {{ col }}
 +    {% if col == 'owner_id' %}Owner{% else %}{{ col }}{% endif %}
-     </th>
- {% endfor %}
- <th></th>
 
 ...
 
@@ -182,19 +165,15 @@ Link ItemModel to UserMode with item.owner_id
 ```
 
 ### File web/app/item/templates/item_view.html MODIFIED
-* Use item.owner_id to link associated user.id.
-* Use item.owner to display associated user.keyname and user.user_email.
-* Switch panel style per item.active status.
+* Use `item.owner_id` to link associated `user.id`.
+* Use `item.owner` to display associated `user.keyname` and `user.user_email`.
+* Switch panel style per `item.active` status.
 ```
- <!-- BLOCK: content -->
- {% block content %}
 -<div id="item_list_panel" class="panel panel-info">
 +<div id="item_list_panel" class="panel {% if item.active %}panel-info{% else %}panel-warning{% endif %}">
 
 ...
 
- {% endfor %}
- 
 +<tr>
 +<td>Item Owner</td>
 +<td>
@@ -207,14 +186,13 @@ Link ItemModel to UserMode with item.owner_id
 +</tr>
 +
  </table>
- </div>
 ```
 
 ### File web/app/item/views.py MODIFIED
-* Set item.owner_id = current_user.id automatically in item_create().
-* Populate owner choices for EditItemForm via form.owner_id.choices = get_owner_id_choices().
-* Update sorting options in item_list() to accommodate owner relationship column.
-* Update test function hello_orm() to reflect possible join(UserModel).
+* Set `item.owner_id = current_user.id` automatically in `item_create()`.
+* Populate owner `choices` for `EditItemForm` via `form.owner_id.choices = get_owner_id_choices()`.
+* Update sorting options in `item_list()` to accommodate `owner` relationship column.
+* Update test function `hello_orm()` to reflect possible `join(UserModel)`.
 ```
 -from flask_login import login_required
 +from flask_login import current_user, login_required
@@ -232,7 +210,6 @@ Link ItemModel to UserMode with item.owner_id
 +        item.owner_id = current_user.id
          db.session.add(item)
          db.session.commit()
-         flash('Item created (id=%s)' % (item.id))
 
 ...
 
