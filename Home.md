@@ -59,6 +59,7 @@ Link ItemModel to UserMode with item.owner_id
 * [Commit-v0.28](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.28) -
 Many-to-many link through ItemUserModel and new item_user table
 * [Commit-v0.29](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.29) -
+API module, Flask-HTTPAuth
 
 * [Commit-v0.30](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.30) -
 * [Commit-v0.31](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.31) -
