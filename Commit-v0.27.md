@@ -106,12 +106,9 @@
 + * layout elements defined in base.html
   */
  #header { min-height: 80px; }
- #main   { min-height: 320px; }
- #debuginfo {
-     padding: 15px;
- }
--
--
+
+...
+
 -/**
 - * generic element attributes
 - */
