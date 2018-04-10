@@ -20,10 +20,8 @@ Flask-Bootstrap, base.html, navbar_main.html
  from config import config
  
 +bootstrap = Bootstrap()
- 
- def create_app(config_name):
-     app = Flask(__name__)
- 
+
+ ...
      init_logging(app)
  
 +    bootstrap.init_app(app)
