@@ -14,9 +14,9 @@ app.init_logging(), LOG_FILE, LOG_LEVEL, logging.info()
 ```
 
 ### File web/app/__init__.py MODIFIED
-Create method init_logging().
-Set basic logging options using LOG_FILE and LOG_LEVEL from config.
-Call logging.debug() to test.
+* Create method init_logging().
+* Set basic logging options using LOG_FILE and LOG_LEVEL from config.
+* Call logging.debug() to test.
 ```
  from flask import Flask
  from config import config
@@ -35,8 +35,8 @@ Call logging.debug() to test.
 ```
 
 ### File web/config.py MODIFIED
-Set LOG_FILE and LOG_LEVEL in common AppConfig
-Override LOG_LEVEL per deployment stage
+* Set LOG_FILE and LOG_LEVEL in common AppConfig
+* Override LOG_LEVEL per deployment stage
 ```
 +import logging
 +_basedir = os.path.abspath(os.path.dirname(__file__))
@@ -68,7 +68,7 @@ Override LOG_LEVEL per deployment stage
 ```
 
 ### File web/flaskapp.py MODIFIED
-Add some logging.info() statements
+* Add some logging.info() statements
 ```
 +import logging
   
