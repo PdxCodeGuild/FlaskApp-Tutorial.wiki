@@ -49,5 +49,7 @@ Flask-WTF: item_create, item_edit, item_delete
 Item fields (active,item_title,item_text,mod_update), Delete Item confirmation
 
 ### [Commit-v0.17](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.17)
+item_action() route and item checkboxes
+
 ### [Commit-v0.18](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.18)
 ### [Commit-v0.19](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.19)
