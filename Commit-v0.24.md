@@ -24,14 +24,10 @@ Flask-Login: update UserModel, add /login and /profile, decorate routes with @lo
 * Import and init `LoginManager`.
 * Create function `init_login_manager()` to collect configuration options.
 ```
- from flask import Flask, flash
- from flask_bootstrap import Bootstrap
 +from flask_login import LoginManager
- from flask_sqlalchemy import SQLAlchemy
- from config import config
- 
- bootstrap = Bootstrap()
- db = SQLAlchemy()
+
+...
+
 +login_manager = LoginManager()
  
 ...
@@ -377,13 +373,11 @@ Flask-Login: update UserModel, add /login and /profile, decorate routes with @lo
 -from flask import flash, redirect, render_template, request, session, url_for
 +from flask import abort, flash, redirect, render_template, request, session, url_for
 +from flask_login import current_user, login_required, login_user, logout_user
- from jinja2 import TemplateNotFound
- from .. import db, flash_errors
- from . import user
- from .models import UserModel
+
+...
+
 -from .forms import CreatUserForm, EditUserForm
 +from .forms import CreatUserForm, EditUserForm, LoginForm
- from ..decorators import get_list_opts
 
 ...
 
@@ -418,8 +412,9 @@ Flask-Login: update UserModel, add /login and /profile, decorate routes with @lo
 +    cols_filtered = list(filter(lambda x: x not in ['id','user_pass'], cols))
 +    user = UserModel.query.get_or_404( current_user.id )
 +    return render_template('user_profile.html', cols=cols_filtered, user=user)
-+
-+
+
+...
+
  @user.route('/admin/user/action', methods=['POST'])
 +@login_required
  def user_action():
