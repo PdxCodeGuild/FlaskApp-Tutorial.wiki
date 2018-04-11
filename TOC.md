@@ -1,7 +1,7 @@
 # Contents
 
 * [FlaskApp Tutorial](/PdxCodeGuild/20180406-FlaskApp/wiki)
-* [Contents](/PdxCodeGuild/20180406-FlaskApp/wiki/TOC)
+* [Table of Contents](/PdxCodeGuild/20180406-FlaskApp/wiki/TOC)
 
 ### Application Setup
 * [Commit-v0.1](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.1) -
