@@ -1,5 +1,7 @@
-### Commit v0.22
-User module: tables.sql, models, forms, views, templates
+
+**User module: tables.sql, models, forms, views, templates**
+
+***
 
 ### Files changed (15)
 * +4 -0 **[M]** [**mysql/scripts/seeddata.sql**](#file-mysqlscriptsseeddatasql-modified)
