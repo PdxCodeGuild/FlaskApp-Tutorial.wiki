@@ -8,3 +8,4 @@ As seminar leader, I felt it was important follow the course myself along with t
 
 Like Django, which is taught in the Code Guild's introductory course, Flask is a common framework for full-stack web development.  Unlike Django, however, Flask is a micro-framework.  As demonstrated in the tutorial, a minimal Flask application can be launched with minimal dependencies very quickly.  Dependencies are introduced only as needed, for instance when importing [Flask Extensions](http://flask.pocoo.org/extensions/).  This is ideal for developing lean applications, and ideal for learning the various required components.
 
+The initial project requirements then were fairly simple.  First, create a robust, Dockerized, web accessible, Flask development environment. Second, manage a minimum of two modular, related data objects with CRUD operations for all fields.  MySQL was selected for the storage layer, and Boostrap with JQuery was selected for the presentation layer.  
