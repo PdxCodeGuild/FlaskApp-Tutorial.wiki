@@ -1,5 +1,7 @@
-## Commit v0.7
-Blueprint modules: main, item
+
+**Blueprint modules: main, item**
+
+***
 
 ### Files changed (6)
 * +8 -0 **[M]** [**web/app/__init__.py**](#file-webappinitpy-modified)
