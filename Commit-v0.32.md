@@ -1,5 +1,7 @@
-## Commit v0.32
-Refactor user.user_role value/display constants
+
+**Refactor user.user_role value/display constants**
+
+***
 
 ### Files changed (9)
 * +4 -3 **[M]** [**mysql/scripts/seeddata.sql**](#file-mysqlscriptsseeddatasql-modified)
