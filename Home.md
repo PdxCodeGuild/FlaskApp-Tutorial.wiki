@@ -14,4 +14,4 @@ To begin, you will need to install [Docker](https://docs.docker.com/install/).  
 docker-compose up --build
 ```
 
-For a listing of tutorial sections, code branches, and brief descriptions visit [Contents](/PdxCodeGuild/20180406-FlaskApp/wiki/TOC).
+Tutorial sections are listed at the right for quick access.  Sections and branches are also listed with brief descriptions in the [Table of Contents](/PdxCodeGuild/20180406-FlaskApp/wiki/TOC).
