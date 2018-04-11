@@ -76,7 +76,7 @@ API module, Flask-HTTPAuth
 * [Commit-v0.30](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.30) -
 API Module: Token-Based Auth, upgrade /api/item and /api/user
 
-### Refactoring
+### Refactoring User Roles and Item Status
 * [Commit-v0.31](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.31) -
 Convert user.active to user.user_role
 * [Commit-v0.32](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.32) -
