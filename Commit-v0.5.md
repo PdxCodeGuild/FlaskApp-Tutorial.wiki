@@ -1,5 +1,7 @@
-## Commit v0.5
-AppConfig: DevelopmentConfig, TestingConfig, ProductionConfig, ENV FLASK_CONFIG
+
+**AppConfig: DevelopmentConfig, TestingConfig, ProductionConfig, ENV FLASK_CONFIG**
+
+***
 
 ### Files changed (4)
 * +6 -1 **[M]** [**web/Dockerfile**](#file-webdockerfile-modified)
