@@ -1,5 +1,7 @@
-## Commit v0.25
-Add User columns: cnt_login, mod_login, mod_create, mod_update
+
+**Add User columns: cnt_login, mod_login, mod_create, mod_update**
+
+***
 
 ### Files changed (6)
 * +7 -1 **[M]** [**mysql/scripts/tables.sql**](#file-mysqlscriptstablessql-modified)
