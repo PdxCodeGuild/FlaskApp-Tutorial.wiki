@@ -1,5 +1,7 @@
-## Commit v0.10
-Flask-Bootstrap, base.html, navbar_main.html
+
+**Flask-Bootstrap, base.html, navbar_main.html**
+
+***
 
 ### Files changed (8)
 * +4 -0 **[M]** [**web/app/__init__.py**](#file-webappinitpy-modified)
