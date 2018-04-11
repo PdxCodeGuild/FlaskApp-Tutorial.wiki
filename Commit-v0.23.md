@@ -1,5 +1,7 @@
-## Commit v0.23
-Add fields user_email and user_pass
+
+**Add fields user_email and user_pass**
+
+***
 
 ### Files changed (7)
 * +2 -1 **[M]** [**mysql/scripts/seeddata.sql**](#file-mysqlscriptsseeddatasql-modified)
