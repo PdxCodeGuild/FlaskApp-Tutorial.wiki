@@ -1,5 +1,7 @@
-## Commit v0.19
-Move item_list() options to session
+
+**Move item_list() options to session**
+
+***
 
 ### Files changed (3)
 * +49 -17 **[M]** [**web/app/item/views.py**](#file-webappitemviewspy-modified)
