@@ -1,5 +1,6 @@
 Welcome to the 20180406-FlaskApp wiki!
 
+### Application Setup
 * [Commit-v0.1](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.1) -
 Hello FlaskApp: docker-compose.yml, web/Dockerfile, web/requirements.txt, web/flaskapp.py
 * [Commit-v0.2](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.2) - 
@@ -12,17 +13,20 @@ app.create_app(), AppConfig, RUN apk add tzdata
 AppConfig: DevelopmentConfig, TestingConfig, ProductionConfig, ENV FLASK_CONFIG
 * [Commit-v0.6](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.6) -
 app.init_logging(), LOG_FILE, LOG_LEVEL, logging.info()
+
+### Modules, Templates and Layouts
 * [Commit-v0.7](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.7) -
 Blueprint modules: main, item
 * [Commit-v0.8](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.8) -
 render_template("hello.html", message=message)
 * [Commit-v0.9](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.9) -
 Generic /page/ route, init /static directory
-
 * [Commit-v0.10](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.10) -
 Flask-Bootstrap, base.html, navbar_main.html
 * [Commit-v0.11](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.11) -
 utils.flashed_messages() added to base.html, 403.html, 404.html, 410.html
+
+### Database Items, Forms and CRUD
 * [Commit-v0.12](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.12) -
 Hello DB: MySQL service, Flask-SQLAlchemy, MySQL-Connector-Python
 * [Commit-v0.13](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.13) -
@@ -39,11 +43,12 @@ item_action() route and item checkboxes
 Init item_list() options for ItemModel filter,sort,paginate
 * [Commit-v0.19](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.19) -
 Move item_list() options to session
-
 * [Commit-v0.20](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.20) -
 Create decorator for item_list() options
 * [Commit-v0.21](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.21) -
 Update get_list_opts() decorator and item_list.html page for pagination
+
+### Users and Login
 * [Commit-v0.22](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.22) -
 User module: tables.sql, models, forms, views, templates
 * [Commit-v0.23](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.23) -
@@ -52,16 +57,22 @@ Add fields user_email and user_pass
 Flask-Login: update UserModel, add /login and /profile, decorate routes with @login_required
 * [Commit-v0.25](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.25) -
 Add User columns: cnt_login, mod_login, mod_create, mod_update
+
+### Database Relationships
 * [Commit-v0.26](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.26) -
 Link ItemModel to UserMode with item.owner_id
 * [Commit-v0.27](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.27) -
 @app.context_processor: current_datetime(), debug_queries()
 * [Commit-v0.28](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.28) -
 Many-to-many link through ItemUserModel and new item_user table
+
+### API module
 * [Commit-v0.29](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.29) -
 API module, Flask-HTTPAuth
 * [Commit-v0.30](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.30) -
 API Module: Token-Based Auth, upgrade /api/item and /api/user
+
+### Refactoring
 * [Commit-v0.31](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.31) -
 Convert user.active to user.user_role
 * [Commit-v0.32](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.32) -
