@@ -1,5 +1,7 @@
-## Commit v0.12
-Hello DB: MySQL service, Flask-SQLAlchemy, MySQL-Connector-Python
+
+**Hello DB: MySQL service, Flask-SQLAlchemy, MySQL-Connector-Python**
+
+***
 
 ### Files changed (15)
 * +1 -0 **[M]** [**.gitignore**](#file-gitignore-modified)
