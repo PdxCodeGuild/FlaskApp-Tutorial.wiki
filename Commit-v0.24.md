@@ -1,5 +1,7 @@
-## Commit v0.24
-Flask-Login: update UserModel, add /login and /profile, decorate routes with @login_required
+
+**Flask-Login: update UserModel, add /login and /profile, decorate routes with @login_required**
+
+***
 
 ### Files changed (17)
 * +14 -0 **[M]** [**web/app/__init__.py**](#file-webappinitpy-modified)
