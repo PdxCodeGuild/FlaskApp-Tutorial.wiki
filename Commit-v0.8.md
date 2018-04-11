@@ -1,5 +1,7 @@
-## Commit v0.8
-render_template("hello.html", message=message)
+
+**render_template("hello.html", message=message)**
+
+***
 
 ### Files changed (3)
 * +3 -3 **[M]** [**web/app/main/views.py**](#file-webappmainviewspy-modified)
