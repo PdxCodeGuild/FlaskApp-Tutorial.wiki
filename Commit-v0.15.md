@@ -1,5 +1,7 @@
-## Commit v0.15
-Flask-WTF: item_create, item_edit, item_delete
+
+**Flask-WTF: item_create, item_edit, item_delete**
+
+***
 
 ### Files changed (14)
 * +10 -1 **[M]** [**web/app/__init__.py**](#file-webappinitpy-modified)
