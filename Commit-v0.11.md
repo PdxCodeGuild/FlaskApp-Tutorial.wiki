@@ -1,5 +1,5 @@
 
-Commit Note: **utils.flashed_messages() added to base.html, 403.html, 404.html, 410.html**
+**utils.flashed_messages() added to base.html, 403.html, 404.html, 410.html**
 
 ***
 
