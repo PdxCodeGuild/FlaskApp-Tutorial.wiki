@@ -1,5 +1,7 @@
-## Commit v0.16
-Item fields (active,item_title,item_text,mod_update), Delete Item confirmation
+
+**Item fields (active,item_title,item_text,mod_update), Delete Item confirmation**
+
+***
 
 ### Files changed (14)
 * +6 -3 **[M]** [**mysql/scripts/seeddata.sql**](#file-mysqlscriptsseeddatasql-modified)
