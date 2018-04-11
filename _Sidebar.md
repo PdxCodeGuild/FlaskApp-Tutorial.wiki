@@ -33,7 +33,7 @@
     * [Commit-v0.26](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.26)
     * [Commit-v0.27](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.27)
     * [Commit-v0.28](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.28)
-* API Module
+* API Module, HTTPAuth and JSON
     * [Commit-v0.29](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.29)
     * [Commit-v0.30](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.30)
 * Refactoring User Roles and Item Status
