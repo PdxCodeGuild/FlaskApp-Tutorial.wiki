@@ -1,5 +1,7 @@
-## Commit v0.26
-Link ItemModel to UserMode with item.owner_id
+
+**Link ItemModel to UserMode with item.owner_id**
+
+***
 
 ### Files changed (13)
 * +27 -23 **[M]** [**mysql/scripts/tables.sql**](#file-mysqlscriptstablessql-modified)
