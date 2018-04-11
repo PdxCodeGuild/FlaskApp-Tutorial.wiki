@@ -1,5 +1,7 @@
-## Commit v0.34
-Colors per user_role or item_status added to /list routes
+
+**Colors per user_role or item_status added to /list routes**
+
+***
 
 ### Files changed (7)
 * +1 -1 **[M]** [**web/app/item/templates/item_edit.html**](#file-webappitemtemplatesitem_edithtml-modified)
