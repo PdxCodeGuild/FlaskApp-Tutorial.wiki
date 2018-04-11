@@ -70,7 +70,7 @@ Link ItemModel to UserMode with item.owner_id
 * [Commit-v0.28](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.28) -
 Many-to-many link through ItemUserModel and new item_user table
 
-### API Module
+### API Module, HTTPAuth and JSON
 * [Commit-v0.29](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.29) -
 API module, Flask-HTTPAuth
 * [Commit-v0.30](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.30) -
@@ -86,3 +86,4 @@ Refactor item.active as item.item_status
 * [Commit-v0.34](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.34) -
 Colors per user_role or item_status added to /list routes
 
+### API Module, AJAX and HTML
