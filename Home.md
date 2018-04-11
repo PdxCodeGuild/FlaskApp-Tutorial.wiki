@@ -8,9 +8,10 @@ Like Django, which is taught in the Code Guild's introductory course, Flask is a
 
 The initial project requirements then were fairly simple.  First, create a robust, containerized, web accessible, Flask development environment. Second, manage a minimum of two modular, related data objects with CRUD operations for all fields.  MySQL was selected for the storage layer, and Boostrap with JQuery was selected for the presentation layer.  As a challenge while following the tutorial, you could substitute PostgreSQL or Mongo for the database, or drop Bootstrap for a different materialized CSS framework.
 
-To begin, you will need to install [Docker](https://docs.docker.com/install/).  Then, in a new folder, create the four files described in [Commit-v0.1](https://github.com/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.1).  Finally, from the root of your new project issue the following command:
+To begin, you will need to install [Docker](https://docs.docker.com/install/).  Then, in a new folder, create the four files described in [Commit-v0.1](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.1).  Finally, from the root of your new project issue the following command:
 
 ```
 docker-compose up --build
 ```
 
+For a listing of tutorial sections, code branches, and brief descriptions visit [Contents](/PdxCodeGuild/20180406-FlaskApp/wiki/TOC).
