@@ -1,5 +1,7 @@
-## Commit v0.28
-Many-to-many link through ItemUserModel and new item_user table
+
+**Many-to-many link through ItemUserModel and new item_user table**
+
+***
 
 ### Files changed (12)
 * +7 -0 **[M]** [**mysql/scripts/seeddata.sql**](#file-mysqlscriptsseeddatasql-modified)
