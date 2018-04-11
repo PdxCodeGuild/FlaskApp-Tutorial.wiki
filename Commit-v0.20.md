@@ -1,5 +1,7 @@
-## Commit v0.20
-Create decorator for item_list() options
+
+**Create decorator for item_list() options**
+
+***
 
 ### Files changed (3)
 * +66 -0 **[A]** [**web/app/decorators.py**](#file-webappdecoratorspy-added)
