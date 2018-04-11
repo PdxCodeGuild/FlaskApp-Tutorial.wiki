@@ -1,17 +1,10 @@
 ## Commit v0.6
 app.init_logging(), LOG_FILE, LOG_LEVEL, logging.info()
 
-### Files changed (4)
-* +1 -1 **[M]** [**web/Dockerfile**](#file-webdockerfile-modified)
+### Files changed (3)
 * +8 -0 **[M]** [**web/app/__init__.py**](#file-webappinitpy-modified)
 * +8 -0 **[M]** [**web/config.py**](#file-webconfigpy-modified)
 * +3 -0 **[M]** [**web/flaskapp.py**](#file-webflaskapppy-modified)
-
-### File web/Dockerfile MODIFIED
-```
--# copy code from current directory into working directory
-+# copy project files into working directory
-```
 
 ### File web/app/__init__.py MODIFIED
 * Create method `init_logging()`.
