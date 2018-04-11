@@ -1,5 +1,5 @@
-## Commit v0.1
-Hello FlaskApp: docker-compose.yml, web/Dockerfile, web/requirements.txt, web/flaskapp.py
+
+**Hello FlaskApp: docker-compose.yml, web/Dockerfile, web/requirements.txt, web/flaskapp.py**
 
 ***
 
