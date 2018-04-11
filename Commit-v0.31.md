@@ -1,5 +1,7 @@
-## Commit v0.31
-Convert user.active to user.user_role
+
+**Convert user.active to user.user_role**
+
+***
 
 ### Files changed (12)
 * +3 -3 **[M]** [**mysql/scripts/seeddata.sql**](#file-mysqlscriptsseeddatasql-modified)
