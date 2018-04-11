@@ -228,8 +228,6 @@ Refactor item.active as item.item_status
 * Update panel display according to `item.item_status` values.
 * Replace `active` form elements with `item_status` elements.
 ```
- <!-- BLOCK: content -->
- {% block content %}
 -<div id="item_edit_panel" class="panel {% if form.active.data %}panel-info{% else %}panel-warning{% endif %}">
 +<div id="item_edit_panel" class="panel {%
 +        if form.item_status.data == config['ITEM_STATUS_APPROVED'] %}panel-success{%
@@ -325,8 +323,6 @@ Refactor item.active as item.item_status
 * Update panel display according to `item.item_status` values.
 * Translate `item_status` integer to proper display value.
 ```
- <!-- BLOCK: content -->
- {% block content %}
 -<div id="item_list_panel" class="panel {% if item.active %}panel-info{% else %}panel-warning{% endif %}">
 +<div id="item_list_panel" class="panel {%
 +        if item.item_status == config['ITEM_STATUS_APPROVED'] %}panel-success{%
@@ -447,8 +443,6 @@ Refactor item.active as item.item_status
 
 ### File web/app/user/templates/user_edit.html MODIFIED
 ```
- <!-- BLOCK: content -->
- {% block content %}
 -<div id="item_edit_panel" class="panel {%
 -        if form.user_role.data == config['USER_ROLE_ADMIN']|string %}panel-success{%
 -        elif form.user_role.data == config['USER_ROLE_NONE']|string %}panel-danger{%
@@ -481,8 +475,6 @@ Refactor item.active as item.item_status
 
 ### File web/app/user/templates/user_view.html MODIFIED
 ```
- <!-- BLOCK: content -->
- {% block content %}
 -<div id="item_list_panel" class="panel {%
 +<div id="user_list_panel" class="panel {%
 ```
