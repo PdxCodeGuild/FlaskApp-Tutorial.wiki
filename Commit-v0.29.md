@@ -1,5 +1,7 @@
-## Commit v0.29
-API module, Flask-HTTPAuth
+
+**API module, Flask-HTTPAuth**
+
+***
 
 ### Files changed (11)
 * +3 -0 **[M]** [**web/app/__init__.py**](#file-webappinitpy-modified)
