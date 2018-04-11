@@ -1,5 +1,7 @@
-## Commit v0.27
-@app.context_processor: current_datetime(), debug_queries()
+
+**@app.context_processor: current_datetime(), debug_queries()**
+
+***
 
 ### Files changed (7)
 * +1 -1 **[M]** [**web/app/item/models.py**](#file-webappitemmodelspy-modified)
