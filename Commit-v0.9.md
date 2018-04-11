@@ -1,5 +1,7 @@
-## Commit v0.9
-Generic /page/ route, init /static directory
+
+**Generic /page/ route, init /static directory**
+
+***
 
 ### Files changed (8)
 * +3 -0 **[A]** [**web/app/main/templates/index.html**](#file-webappmaintemplatesindexhtml-added)
