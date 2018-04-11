@@ -1,5 +1,7 @@
-## Commit v0.4
-app.create_app(), AppConfig, RUN apk add tzdata
+
+**app.create_app(), AppConfig, RUN apk add tzdata**
+
+***
 
 ### Files changed (4)
 * +4 -0 **[M]** [**web/Dockerfile**](#file-webdockerfile-modified)
