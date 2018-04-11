@@ -2,15 +2,15 @@
 Refactor user.user_role value/display constants
 
 ### Files changed (9)
-+4 -3 **[M]** [**mysql/scripts/seeddata.sql**](#file-mysqlscriptsseeddatasql-modified)
-+1 -1 **[M]** [**web/app/decorators.py**](#file-webappdecoratorspy-modified)
-+8 -4 **[M]** [**web/app/user/forms.py**](#file-webappuserformspy-modified)
-+3 -3 **[M]** [**web/app/user/templates/user_edit.html**](#file-webappusertemplatesuser_edithtml-modified)
-+19 -5 **[M]** [**web/app/user/templates/user_list.html**](#file-webappusertemplatesuser_listhtml-modified)
-+3 -7 **[M]** [**web/app/user/templates/user_profile.html**](#file-webappusertemplatesuser_profilehtml-modified)
-+4 -8 **[M]** [**web/app/user/templates/user_view.html**](#file-webappusertemplatesuser_viewhtml-modified)
-+1 -1 **[M]** [**web/app/user/views.py**](#file-webappuserviewspy-modified)
-+7 -1 **[M]** [**web/config.py**](#file-webconfigpy-modified)
+* +4 -3 **[M]** [**mysql/scripts/seeddata.sql**](#file-mysqlscriptsseeddatasql-modified)
+* +1 -1 **[M]** [**web/app/decorators.py**](#file-webappdecoratorspy-modified)
+* +8 -4 **[M]** [**web/app/user/forms.py**](#file-webappuserformspy-modified)
+* +3 -3 **[M]** [**web/app/user/templates/user_edit.html**](#file-webappusertemplatesuser_edithtml-modified)
+* +19 -5 **[M]** [**web/app/user/templates/user_list.html**](#file-webappusertemplatesuser_listhtml-modified)
+* +3 -7 **[M]** [**web/app/user/templates/user_profile.html**](#file-webappusertemplatesuser_profilehtml-modified)
+* +4 -8 **[M]** [**web/app/user/templates/user_view.html**](#file-webappusertemplatesuser_viewhtml-modified)
+* +1 -1 **[M]** [**web/app/user/views.py**](#file-webappuserviewspy-modified)
+* +7 -1 **[M]** [**web/config.py**](#file-webconfigpy-modified)
 
 ### File mysql/scripts/seeddata.sql MODIFIED
 * Create test users for each `user_role`.
