@@ -2,22 +2,19 @@
 Refactor user.user_role value/display constants
 
 ### Files changed (9)
-+4 -3 M mysql/scripts/seeddata.sql Comments 1
-+1 -1 M web/app/decorators.py
-+8 -4 M web/app/user/forms.py Comments 1
-+3 -3 M web/app/user/templates/user_edit.html Comments 1
-+19 -5 M web/app/user/templates/user_list.html Comments 1
-+3 -7 M web/app/user/templates/user_profile.html Comments 1
-+4 -8 M web/app/user/templates/user_view.html Comments 1
-+1 -1 M web/app/user/views.py Comments 1
-+7 -1 M web/config.py Comments 1
-File mysql/scripts/seeddata.sql MODIFIED
-Side-by-side diff  View file   Comment   More
- kwmccabe AUTHOR
-Create test users for each user_role.
-Reply  Edit  Delete  5 days ago
- USE `flaskapp`;
- 
++4 -3 **[M]** [**mysql/scripts/seeddata.sql**](#file-mysqlscriptsseeddatasql-modified)
++1 -1 **[M]** [**web/app/decorators.py**](#file-webappdecoratorspy-modified)
++8 -4 **[M]** [**web/app/user/forms.py**](#file-webappuserformspy-modified)
++3 -3 **[M]** [**web/app/user/templates/user_edit.html**](#file-webappusertemplatesuser_edithtml-modified)
++19 -5 **[M]** [**web/app/user/templates/user_list.html**](#file-webappusertemplatesuser_listhtml-modified)
++3 -7 **[M]** [**web/app/user/templates/user_profile.html**](#file-webappusertemplatesuser_profilehtml-modified)
++4 -8 **[M]** [**web/app/user/templates/user_view.html**](#file-webappusertemplatesuser_viewhtml-modified)
++1 -1 **[M]** [**web/app/user/views.py**](#file-webappuserviewspy-modified)
++7 -1 **[M]** [**web/config.py**](#file-webconfigpy-modified)
+
+### File mysql/scripts/seeddata.sql MODIFIED
+* Create test users for each `user_role`.
+```
  DELETE FROM `user`;
 -INSERT INTO `user` (user_role,keyname,user_email) VALUES (4,"admin","admin@flaskapp.com");
 -INSERT INTO `user` (user_role,keyname,user_email) VALUES (1,"user","user@flaskapp.com");
@@ -27,49 +24,22 @@ Reply  Edit  Delete  5 days ago
 +INSERT INTO `user` (user_role,keyname,user_email) VALUES (1,"view","user1@flaskapp.com");
 +INSERT INTO `user` (user_role,keyname,user_email) VALUES (0,"none","user0@flaskapp.com");
  OPTIMIZE TABLE `user`;
- 
- DELETE FROM `item`;
-File web/app/decorators.py MODIFIED
-Side-by-side diff  View file   Comment   More
- 
-             if status in ['all','active','inactive']:
-                 S['status'] = status
+```
+
+### File web/app/decorators.py MODIFIED
+```
 -            if user_role in ['-1','0','1','2','4']:
 +            if user_role in ['-1','0','1','2','3']:
                  S['user_role'] = int(user_role)
-             if len(sort) > 0 and sort != S['sort']:
-                 S['sort']  = sort
-File web/app/user/forms.py MODIFIED
-Side-by-side diff  View file   Comment   More
- kwmccabe AUTHOR
-Update the initialization of user_role.choices to use current_app.config['USER_ROLE'] and related values.
-Reply  Edit  Delete  5 days ago
- import re
- 
+```
+
+### File web/app/user/forms.py MODIFIED
+* Update the initialization of `user_role.choices` to use `current_app.config['USER_ROLE']` and related values.
+```
 +from flask import current_app
- from flask_wtf import FlaskForm
- from wtforms import BooleanField, DecimalField, FloatField, IntegerField, \
-     DateTimeField, DateField, \
-     HiddenField, SubmitField
- from wtforms.validators import Email, EqualTo, InputRequired, Length
- from wtforms import ValidationError
--#from flask_pagedown.fields import PageDownField
- from .models import UserModel
- 
--
- def filter_username(data):
-     return re.sub('[^a-z0-9_-]', '', str(data).lower())
- 
- 
- class EditUserForm(FlaskForm):
-     id         = HiddenField('id')
--    user_role  = SelectField('User Role')
-     keyname    = StringField('Username', validators=[InputRequired(),Length(2,63),validate_username], filters=[filter_username])
-+    user_role  = SelectField('User Role')
-     user_email = StringField('Email', validators=[InputRequired(),Length(1,63),Email(),validate_usermail], filters=[filter_useremail])
-     password   = PasswordField('Password', validators=[EqualTo('password2',message="Passwords must match.")])
-     password2  = PasswordField('Confirm Password')
- 
+
+...
+
      def __init__(self, user, *args, **kwargs):
          super(EditUserForm, self).__init__(*args, **kwargs)
 -        self.user_role.choices = [('4','Administrator'),('2','Editor'),('1','User'),('0','Inactive')]
@@ -80,11 +50,11 @@ Reply  Edit  Delete  5 days ago
 +            (str(current_app.config['USER_ROLE_NONE']), current_app.config['USER_ROLE'][current_app.config['USER_ROLE_NONE']]),
 +            ]
          self.user = user
-File web/app/user/templates/user_edit.html MODIFIED
-Side-by-side diff  View file   Comment   More
- kwmccabe AUTHOR
-Replace user_role constants with config values.
-Reply  Edit  Delete  5 days ago
+```
+
+### File web/app/user/templates/user_edit.html MODIFIED
+* Replace `user_role` constants with `config` values.
+```
  <!-- BLOCK: content -->
  {% block content %}
  <div id="item_edit_panel" class="panel {%
@@ -94,22 +64,17 @@ Reply  Edit  Delete  5 days ago
 +        elif form.user_role.data == config['USER_ROLE_NONE']|string %}panel-danger{%
          else %}panel-info{%
          endif %}">
-     <div class="panel-heading">
- [ <a href="{{ url_for('.user_view', id=form.id.data) }}">View User</a> ]
- [ <a href="{{ url_for('.user_edit', id=form.id.data) }}">Edit User</a> ]
- </p>
+
+...
+
 -        <h3 class="condensed">User - '{{ form.user.keyname }}'</h3>
 +        <h3 class="condensed">User '{{ form.user.keyname }}'</h3>
-     </div>
-     <div class="panel-body">
- 
-File web/app/user/templates/user_list.html MODIFIED
-Side-by-side diff  View file   Comment   More
- kwmccabe AUTHOR
-Replace user_role constants with config values.
-Translate user_role value to string from config['USER_ROLE'].
-Reply  Edit  Delete  5 days ago
-         <label for="user_role" class="sr-only">Role</label>
+```
+
+### File web/app/user/templates/user_list.html MODIFIED
+* Replace `user_role` constants with `config` values.
+* Translate `user_role` value to string from `config['USER_ROLE']`.
+```
          <select id="user_role" name="user_role" class="form-control" onchange="window.location='{{ url_for('.user_list') }}?user_role='+this.value;">
              <option value="-1"{% if session[opts_key]['user_role'] == -1 %} selected{% endif %}>All Users</option>
 -            <option value="4"{% if session[opts_key]['user_role'] == 4 %} selected{% endif %}>Administrators</option>
@@ -129,10 +94,9 @@ Reply  Edit  Delete  5 days ago
 +                if session[opts_key]['user_role'] == config['USER_ROLE_NONE'] %} selected{% endif
 +                %}>{{ config['USER_ROLE'][config['USER_ROLE_NONE']] }}</option>
          </select>
-     </div>
- </td>
-         <input type="checkbox" name="user_id" value="{{row.id}}">
-     </td>
+
+...
+
      {% for col in cols %}
 -        <td onclick="window.location='{{ url_for('.user_view', id=row.id) }}';">{{ row[col] }}</td>
 +        <td onclick="window.location='{{ url_for('.user_view', id=row.id) }}';">
@@ -143,13 +107,11 @@ Reply  Edit  Delete  5 days ago
 +        {% endif %}
 +        </td>
      {% endfor %}
-     <td>
-         <a href="{{ url_for('.user_edit', id=row.id) }}"><span class="glyphicon glyphicon-pencil" aria-hidden="true"></span></a>
-File web/app/user/templates/user_profile.html MODIFIED
-Side-by-side diff  View file   Comment   More
- kwmccabe AUTHOR
-Replace user_role constants with config values.
-Reply  Edit  Delete  5 days ago
+```
+
+### File web/app/user/templates/user_profile.html MODIFIED
+* Replace `user_role` constants with `config` values.
+```
  <!-- BLOCK: content -->
  {% block content %}
  <div id="item_list_panel" class="panel {%
@@ -157,10 +119,9 @@ Reply  Edit  Delete  5 days ago
 +        if user.user_role == config['USER_ROLE_ADMIN'] %}panel-success{%
          else %}panel-info{%
          endif %}">
-     <div class="panel-heading">
-     <tr>
-     <td>{{ col }}</td>
-     <td>
+
+...
+
 -    {% if col == "user_role" %}{%
 -        if user[col] == 4 %}Administrator{%
 -        elif user[col] == 2 %}Editor{%
@@ -172,11 +133,11 @@ Reply  Edit  Delete  5 days ago
      {% else %}
          {{ user[col] }}
      {% endif %}
-File web/app/user/templates/user_view.html MODIFIED
-Side-by-side diff  View file   Comment   More
- kwmccabe AUTHOR
-Replace user_role constants with config values.
-Reply  Edit  Delete  5 days ago
+```
+
+### File web/app/user/templates/user_view.html MODIFIED
+* Replace `user_role` constants with `config` values.
+```
  <!-- BLOCK: content -->
  {% block content %}
  <div id="item_list_panel" class="panel {%
@@ -186,10 +147,9 @@ Reply  Edit  Delete  5 days ago
 +        elif user.user_role == config['USER_ROLE_NONE'] %}panel-danger{%
          else %}panel-info{%
          endif %}">
-     <div class="panel-heading">
-     <tr>
-     <td>{{ col }}</td>
-     <td>
+
+...
+
 -    {% if col == "user_role" %}{%
 -        if user[col] == 4 %}Administrator{%
 -        elif user[col] == 2 %}Editor{%
@@ -201,11 +161,11 @@ Reply  Edit  Delete  5 days ago
      {% else %}
          {{ user[col] }}
      {% endif %}
-File web/app/user/views.py MODIFIED
-Side-by-side diff  View file   Comment   More
- kwmccabe AUTHOR
-ERROR FIX: delete non-editable fields ONLY after valid submit.
-Reply  Edit  Delete  5 days ago
+```
+
+### File web/app/user/views.py MODIFIED
+* ERROR FIX: delete non-editable fields ONLY after valid submit.
+```
  def user_edit( id ):
      user = UserModel.query.get_or_404(id)
      form = EditUserForm(user)
@@ -215,11 +175,11 @@ Reply  Edit  Delete  5 days ago
          if form.password.data == '':
              del form.password
          form.populate_obj(user)
-File web/config.py MODIFIED
-Side-by-side diff  View file   Comment   More
- kwmccabe AUTHOR
-Add USER_ROLE dictionary to config, used to map user.user_role values to display strings.
-Reply  Edit  Delete  5 days ago
+```
+
+### File web/config.py MODIFIED
+* Add `USER_ROLE` dictionary to `config`, used to map `user.user_role` values to display strings.
+```
      USER_ROLE_NONE = 0
      USER_ROLE_VIEW = 1
      USER_ROLE_EDIT = 2
@@ -231,6 +191,4 @@ Reply  Edit  Delete  5 days ago
 +        USER_ROLE_EDIT: 'Editor',
 +        USER_ROLE_ADMIN: 'Administrator',
 +    }
- 
-     @staticmethod
-     def init_app(app):
+```
