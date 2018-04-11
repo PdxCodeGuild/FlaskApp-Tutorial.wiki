@@ -1,5 +1,7 @@
-## Commit v0.11
-utils.flashed_messages() added to base.html, 403.html, 404.html, 410.html
+
+Commit Note: **utils.flashed_messages() added to base.html, 403.html, 404.html, 410.html**
+
+***
 
 ### Files changed (5)
 * +9 -0 **[M]** [**web/app/main/templates/base.html**](#file-webappmaintemplatesbasehtml-modified)
