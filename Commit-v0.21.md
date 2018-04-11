@@ -1,5 +1,7 @@
-## Commit v0.21
-Update get_list_opts() decorator and item_list.html page for pagination
+
+**Update get_list_opts() decorator and item_list.html page for pagination**
+
+***
 
 ### Files changed (5)
 * +7 -6 **[M]** [**web/app/decorators.py**](#file-webappdecoratorspy-modified)
