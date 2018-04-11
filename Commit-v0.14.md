@@ -1,5 +1,7 @@
-## Commit v0.14
-List Items (/admin/item/list) and View Item (/admin/item/view/<int:id>)
+
+**List Items (/admin/item/list) and View Item (/admin/item/view/<int:id>)**
+
+***
 
 ### Files changed (6)
 * +6 -0 **[M]** [**web/app/item/models.py**](#file-webappitemmodelspy-modified)
