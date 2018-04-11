@@ -1,5 +1,7 @@
-## Commit v0.6
-app.init_logging(), LOG_FILE, LOG_LEVEL, logging.info()
+
+**app.init_logging(), LOG_FILE, LOG_LEVEL, logging.info()**
+
+***
 
 ### Files changed (3)
 * +8 -0 **[M]** [**web/app/__init__.py**](#file-webappinitpy-modified)
