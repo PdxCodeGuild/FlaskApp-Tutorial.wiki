@@ -1,5 +1,7 @@
-## Commit v0.33
-Refactor item.active as item.item_status
+
+**Refactor item.active as item.item_status**
+
+***
 
 ### Files changed (15)
 * +6 -6 **[M]** [**mysql/scripts/seeddata.sql**](#file-mysqlscriptsseeddatasql-modified)
