@@ -65,6 +65,7 @@ API Module: Token-Based Auth, upgrade /api/item and /api/user
 * [Commit-v0.31](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.31) -
 Convert user.active to user.user_role
 * [Commit-v0.32](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.32) -
+Refactor user.user_role value/display constants
 * [Commit-v0.33](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.33) -
 * [Commit-v0.34](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.34) -
 
