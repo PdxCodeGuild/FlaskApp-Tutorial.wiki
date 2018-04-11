@@ -1,6 +1,6 @@
 # FlaskApp Tutorial
 
-* [Home](/PdxCodeGuild/20180406-FlaskApp/wiki)
+* [FlaskApp Tutorial](/PdxCodeGuild/20180406-FlaskApp/wiki)
 * [Contents](/PdxCodeGuild/20180406-FlaskApp/wiki/TOC)
 
 ### Application Setup
