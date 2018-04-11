@@ -1,5 +1,7 @@
-## Commit v0.17
-item_action() route and item checkboxes
+
+**item_action() route and item checkboxes**
+
+***
 
 ### Files changed (2)
 * +18 -2 **[M]** [**web/app/item/templates/item_list.html**](#file-webappitemtemplatesitem_listhtml-modified)
