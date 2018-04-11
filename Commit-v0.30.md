@@ -1,5 +1,7 @@
-## Commit v0.30
-API Module: Token-Based Auth, upgrade /api/item and /api/user
+
+**API Module: Token-Based Auth, upgrade /api/item and /api/user**
+
+***
 
 ### Files changed (5)
 * +14 -5 **[M]** [**web/app/api/authentication.py**](#file-webappapiauthenticationpy-modified)
