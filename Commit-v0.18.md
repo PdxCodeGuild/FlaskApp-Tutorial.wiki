@@ -1,5 +1,7 @@
-## Commit v0.18
-Init item_list() options for ItemModel filter,sort,paginate
+
+**Init item_list() options for ItemModel filter,sort,paginate**
+
+***
 
 ### Files changed (7)
 * +1 -1 **[M]** [**web/app/item/templates/item_create.html**](#file-webappitemtemplatesitem_createhtml-modified)
