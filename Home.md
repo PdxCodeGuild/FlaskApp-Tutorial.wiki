@@ -1,11 +1,16 @@
 ## FlaskApp Tutorial
 
-This tutorial was developed with the support of the [PDX Code Guild](https://pdxcodeguild.com) as a seminar project within the "Advanced Portfolio" class beginning January 2018. 
-
-The Advanced Portfolio class offers students an opportunity to design and implement projects that stretch their current abilities.  Students are encouraged to solve new problems with familiar technologies and/or to solve classic problems with new technologies. They're asked to research something new, to plan and conduct experiments, and to implement a final "Portfolio" piece using that new ability.  They're challenged to demonstrate their ability to learn.  
+This tutorial was developed with the support of the [PDX Code Guild](https://pdxcodeguild.com) as a seminar project within the Advanced Portfolio program, beginning January 2018. The class offers students an opportunity to design and implement programming projects that stretch their current abilities.  Students are encouraged to solve new problems with familiar technologies and/or to solve classic problems with new technologies. They're asked to research something new, and then guided in the implementation of a final portfolio piece that leverages the new ability.  They're challenged to demonstrate their ability to learn.  
 
 As seminar leader, I felt it was important follow the course myself along with the students.  I knew very little about the Python language at the beginning of this project.  I knew there is a large ecosystem of Python-based development across multiple domains, but I didn't know which frameworks and libraries were most common or popular. My initial research, however, led more or less directly to [Flask](http://flask.pocoo.org).
 
 Like Django, which is taught in the Code Guild's introductory course, Flask is a common framework for full-stack web development.  Unlike Django, however, Flask is a micro-framework.  As demonstrated in the tutorial, a minimal Flask application can be launched with minimal dependencies very quickly.  Dependencies are introduced only as needed, for instance when importing [Flask Extensions](http://flask.pocoo.org/extensions/).  This is ideal for developing lean applications, and ideal for learning the various required components.
 
 The initial project requirements then were fairly simple.  First, create a robust, Dockerized, web accessible, Flask development environment. Second, manage a minimum of two modular, related data objects with CRUD operations for all fields.  MySQL was selected for the storage layer, and Boostrap with JQuery was selected for the presentation layer.  
+
+To begin, you will need to install [Docker](https://docs.docker.com/install/).  Then, in a new folder, create the four files described in [Commit-v0.1](https://github.com/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.1).  Finally, from the root of your new project issue the following command:
+
+```
+docker-compose up --build
+```
+
