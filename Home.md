@@ -1,4 +1,6 @@
-Welcome to the 20180406-FlaskApp wiki!
+# FlaskApp Tutorial
+
+Welcome to the 20180406-FlaskApp Tutorial.
 
 ### Application Setup
 * [Commit-v0.1](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.1) -
@@ -14,7 +16,7 @@ AppConfig: DevelopmentConfig, TestingConfig, ProductionConfig, ENV FLASK_CONFIG
 * [Commit-v0.6](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.6) -
 app.init_logging(), LOG_FILE, LOG_LEVEL, logging.info()
 
-### Modules, Templates and Layouts
+### Modules, Templates, and Layouts
 * [Commit-v0.7](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.7) -
 Blueprint modules: main, item
 * [Commit-v0.8](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.8) -
@@ -26,7 +28,7 @@ Flask-Bootstrap, base.html, navbar_main.html
 * [Commit-v0.11](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.11) -
 utils.flashed_messages() added to base.html, 403.html, 404.html, 410.html
 
-### Database Items, Forms and CRUD
+### Database Items, Forms, and CRUD
 * [Commit-v0.12](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.12) -
 Hello DB: MySQL service, Flask-SQLAlchemy, MySQL-Connector-Python
 * [Commit-v0.13](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.13) -
@@ -37,6 +39,8 @@ List Items (/admin/item/list) and View Item (/admin/item/view/<int:id>)
 Flask-WTF: item_create, item_edit, item_delete
 * [Commit-v0.16](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.16) -
 Item fields (active,item_title,item_text,mod_update), Delete Item confirmation
+
+### List Filter, Sort, and Paginate
 * [Commit-v0.17](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.17) -
 item_action() route and item checkboxes
 * [Commit-v0.18](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.18) -
@@ -66,7 +70,7 @@ Link ItemModel to UserMode with item.owner_id
 * [Commit-v0.28](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.28) -
 Many-to-many link through ItemUserModel and new item_user table
 
-### API module
+### API Module
 * [Commit-v0.29](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.29) -
 API module, Flask-HTTPAuth
 * [Commit-v0.30](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.30) -
