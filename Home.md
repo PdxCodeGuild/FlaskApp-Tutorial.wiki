@@ -36,7 +36,7 @@ Tutorial Sections and Branches are listed with brief descriptions in the [Table 
     * [SQLAlchemy](http://www.sqlalchemy.org/)
     * [WTForms](https://wtforms.readthedocs.io/)
 * General
-    * [Bootstrap 3.3](https://getbootstrap.com/docs/3.3/)
+    * [Bootstrap](https://getbootstrap.com/docs/3.3/)
     * [Docker](https://docs.docker.com/)
     * [Gunicorn](http://docs.gunicorn.org/)
     * [MySQL](https://dev.mysql.com/doc/refman/5.7/en/)
