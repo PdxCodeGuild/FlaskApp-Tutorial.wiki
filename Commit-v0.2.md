@@ -17,7 +17,7 @@
 
 ### File .gitignore ADDED
 * Exclude temporary files from code repository.
-```
+```text
 +__pycache__
 +*.py[cod]
 +*.log
@@ -25,7 +25,7 @@
 ```
 
 ### File README.md MODIFIED
-```
+```markdown
 A sample, fullstack, Python web application
  
 -1. Python
@@ -46,7 +46,7 @@ A sample, fullstack, Python web application
 ### File bin/start.sh ADDED
 * Utility script to run `docker-compose up` and launch services.
 * You should update the `BASEDIR` value to reflect you local path.
-```
+```sh
 +#!/bin/bash
 +
 +BASEDIR=/Library/WebServer/docker-hub/flaskapp
@@ -56,7 +56,7 @@ A sample, fullstack, Python web application
 ### File bin/stop.sh ADDED
 * Utility script to run `docker-compose down` and stop associated services.
 * You should update the `BASEDIR` value to reflect you local path.
-```
+```sh
 +#!/bin/bash
 +
 +BASEDIR=/Library/WebServer/docker-hub/flaskapp
@@ -67,7 +67,7 @@ A sample, fullstack, Python web application
 * Refine the startup process, and link to the container volume so code changes are seen immediately.
 * `command` : Replace the direct call to `gunicorn` with the `entrypoint.sh` script.
 * `volumes` : Link the local directory `./web` with the containers directory `/web`.
-```
+```yaml
          build: ./web
          ports:
              - "5000:8000"
@@ -79,7 +79,7 @@ A sample, fullstack, Python web application
 
 ### File web/.dockerignore ADDED
 * Exclude temporary files when copying code into the container.
-```
+```text
 +__pycache__
 +*.py[cod]
 +*.log
@@ -88,7 +88,7 @@ A sample, fullstack, Python web application
 
 ### File web/Dockerfile MODIFIED
 * Separate the installation of `requirements.txt`. As the project grows, changes to this file become infrequent. If `requirements.txt` is unchanged between Docker builds, the `pip install` commands can be skipped.
-```
+```dockerfile
  RUN mkdir -p /web
  WORKDIR /web
  
@@ -115,7 +115,7 @@ A sample, fullstack, Python web application
 * `error-logfile` : Error log filepath.
 * `log-level` : Error log granularity : `debug` | `info` | `warning` | `error` | `critical`.
 * `reload` : Restart workers when code changes.
-```
+```sh
 +#!/bin/sh
 +
 +# see http://docs.gunicorn.org/en/stable/settings.html
@@ -133,7 +133,7 @@ A sample, fullstack, Python web application
 
 ### File web/flaskapp.py MODIFIED
 * Add a second route `/info/date` that returns a dynamic value.
-```
+```python
 +@app.route('/info/date')
 +def info_date():
 +    import datetime
@@ -149,3 +149,8 @@ A sample, fullstack, Python web application
 +Flask==0.12.2
 +gunicorn==19.7.1
 ```
+
+***
+[Commit-v0.1](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.1)
+&lt; Commit-v0.2 &gt;
+[Commit-v0.3](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.3)
