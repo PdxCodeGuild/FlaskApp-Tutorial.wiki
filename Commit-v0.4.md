@@ -13,7 +13,7 @@
 * Run `apk add tzdata` to install timezone support within the container
 * Set the environment variable `TZ America/Los_Angeles`.
 * The change should be visible at the existing route `/info/date`.
-```
+```dockerfile
 +# add tzdata to base image; set timezone environment variable
 +RUN apk add --no-cache tzdata
 +ENV TZ America/Los_Angeles
@@ -25,7 +25,7 @@
 * Update values in `app.config` by passing an instance our new `AppConfig` object to the application.
 * Call `AppConfig.init_app()` to perform other setup operations.
 * Return an instance of the application.
-```
+```python
 +from flask import Flask
 +from config import AppConfig
 +
@@ -42,7 +42,7 @@
 * A minimal `AppConfig` object, passed to the application via `app.config.from_object(AppConfig)`
 * Set a single value, `SECRET_KEY`.
 * The empty method `init_app()` will provide a location for other setup operations.
-```
+```python
 +import os
 +
 +class AppConfig(object):
@@ -56,7 +56,7 @@
 ## File web/flaskapp.py MODIFIED
 * Replace `app = Flask(__name__)` with `app = create_app()`, as defined in `app/__init__.py`.
 * Create new route `/info/config` to display `app.config` values.
-```
+```python
 -from flask import Flask
 -app = Flask(__name__)
 
@@ -70,3 +70,8 @@
 +    cnf = dict(app.config)
 +    return "Current Config : %s" % cnf
 ```
+
+***
+[Commit-v0.3](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.3)
+&lt; Commit-v0.4 &gt;
+[Commit-v0.5](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.5)
