@@ -13,7 +13,7 @@
 ### File web/app/main/templates/base.html MODIFIED
 * Import template macro file `bootstrap/utils.html`.
 * Wrap `utils.flashed_messages()` in `<div id="messages" />`.
-```
+```html
  {% extends "bootstrap/base.html" %}
 +{% import "bootstrap/utils.html" as utils %} 
 
@@ -33,7 +33,7 @@
 
 ### File web/app/templates/403.html ADDED
 * Display 403: Forbidden error within template base.html.
-```
+```html
 +{% extends "base.html" %}
 +
 +{% block title %}403: Forbidden{% endblock %}
@@ -46,7 +46,7 @@
 
 ### File web/app/templates/404.html ADDED
 * Display 404: Page Not Found error within template base.html.
-```
+```html
 +{% extends "base.html" %}
 +
 +{% block title %}404: Page Not Found{% endblock %}
@@ -59,7 +59,7 @@
 
 ### File web/app/templates/410.html ADDED
 * Display 410: Deleted Page error within template base.html.
-```
+```html
 +{% extends "base.html" %}
 +
 +{% block title %}410: Deleted Page{% endblock %}
@@ -75,7 +75,7 @@
 * Add @app.errorhandler(403) and render_template().
 * Add @app.errorhandler(404) and render_template().
 * Add @app.errorhandler(410) and render_template().
-```
+```python
 -from flask import render_template
 +from flask import flash, render_template
 +from markupsafe import Markup
@@ -105,3 +105,8 @@
 +def page_deleted(e):
 +    return render_template('410.html', error=e), 410
 ```
+
+***
+[Commit-v0.10](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.10)
+&lt; Commit-v0.11 &gt;
+[Commit-v0.12](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.12)
