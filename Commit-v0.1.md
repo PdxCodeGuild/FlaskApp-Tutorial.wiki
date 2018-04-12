@@ -29,7 +29,7 @@
 
 ### File web/Dockerfile ADDED
 * A minimal Docker file.
-```sh
+```dockerfile
 +# base container image
 +FROM python:3.6.1-alpine
 +
@@ -60,7 +60,7 @@
 
 ### File web/requirements.txt ADDED
 * Only two packages are required at this stage. During the install, `pip` will fetch the latest versions.
-```
+```text
 +Flask
 +gunicorn
 ```
