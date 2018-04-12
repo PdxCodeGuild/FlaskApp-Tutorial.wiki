@@ -16,7 +16,7 @@
 ### File web/app/main/templates/index.html ADDED
 * New, default template for `main` module.
 * Available at `/` or `/home` or `/index`.
-```
+```html
 +<h1>{{ page_title }}</h1>
 +<p>template = /web/app/main/templates/index.html</p>
 ```
@@ -26,7 +26,7 @@
 * Create route `/home/` with a redirect to the default route `/`.
 * Create route `/<page>/` to serve any `/templates/` file. For example, `/index` renders the `index.html` template.
 * Wrap `render_template()` within a `try...except` block for `TemplateNotFound` exceptions.
-```
+```python
  import logging
  import os
  
@@ -59,7 +59,7 @@
 
 ### File web/app/static/css/flaskapp.css ADDED
 * Minimal project CSS file to initialize the `/app/static/css/` directory.
-```
+```css
 +@charset "utf-8";
 +
 +/* set a temporary body color to confirm this css is included */
@@ -69,7 +69,7 @@
 
 ### File web/app/static/js/flaskapp.js ADDED
 * Minimal project JS file to initialize the `/app/static/js/` directory.
-```
+```javascript
 +/**
 + * util method
 + * @see somepage.html
@@ -83,14 +83,14 @@
 * Minimal image resource to initialize the `/app/static/media/` directory.
 
 ### File web/app/templates/hello.html MODIFIED
-```
+```html
  <h1>{{ page_title }}</h1>
 -<p>template = hello.html</p>
 +<p>template = /web/app/templates/hello.html</p>
 ```
 
 ### File web/flaskapp.py MODIFIED
-```
+```python
 -@app.route('/')
 +@app.route('/hello_flaskapp')
 
@@ -107,3 +107,8 @@
  gunicorn==19.7.1
 +Jinja2==2.9.6
 ```
+
+***
+[Commit-v0.8](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.8)
+&lt; Commit-v0.9 &gt;
+[Commit-v0.10](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.10)
