@@ -116,7 +116,6 @@
 ```
 
 ***
-
 [Commit-v0.6](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.6)
 &lt; Commit-v0.7 &gt;
 [Commit-v0.8](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.8)
