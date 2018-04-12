@@ -13,7 +13,7 @@
 * Add `<select>` menu for Action types.
 * Add `<submit>` button.
 * Post selection(s) to route `/admin/item/action`.
-``` 
+```html
  <!-- BLOCK: content -->
  {% block content %}
 +<form class="form-inline" action="{{ url_for('.item_action') }}" method="post">
@@ -72,7 +72,7 @@
 * Create POST-only route `/admin/item/action` for form at `/admin/item/list`.
 * Apply `action` to all selected `item_id`.
 * Redirect to `/item/admin/list` to show results.
-```
+```python
 +@item.route('/admin/item/action', methods=['POST'])
 +def item_action():
 +    action   = request.values.get('action', '')
@@ -103,3 +103,8 @@
 +    logging.info('item_action - action:%s, item_ids:%s' % (action, id_str))
 +    return redirect(url_for('.item_list'))
 ```
+
+***
+[Commit-v0.16](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.16)
+&lt; Commit-v0.17 &gt;
+[Commit-v0.18](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.18)
