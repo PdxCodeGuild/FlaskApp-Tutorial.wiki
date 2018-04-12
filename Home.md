@@ -1,6 +1,6 @@
 ## Getting Started
 
-To begin the FlaskApp Tutorial you will need to install [Docker](https://docs.docker.com/install/).  Then create a new project folder, and add the four files described in [Commit-v0.1](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.1).  Finally, from the root of your new project issue the following shell command:
+To begin the FlaskApp Tutorial you will need to install [Docker](https://www.docker.com/community-edition).  Then create a new project folder, and add the four files described in [Commit-v0.1](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.1).  Finally, from the root of your new project issue the following shell command:
 
 ```
 docker-compose up --build
