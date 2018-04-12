@@ -11,7 +11,7 @@
 ### File web/app/item/views.py MODIFIED
 * Move locally-scoped variables `status`, `sort`, `order`, `offset`, and `limit` into the `session`.
 * Values updated via the `request`.
-```
+```python
 -from flask import flash, redirect, render_template, request, url_for
 +from flask import flash, redirect, render_template, request, session, url_for
 
@@ -89,7 +89,7 @@
 
 ### File web/app/main/templates/base.html MODIFIED
 * Add debug output to display current `session` values.
-```
+```html
  DEBUG:
  TEMPLATES: {% block templates %}base.html{% endblock %}
  REQUEST.ARGS: {{ request.args }}
@@ -100,7 +100,7 @@
 ### File web/app/main/views.py MODIFIED
 * Create utility route `/info/session` to display current `session` values.
 * Create utility route `/info/session_clear` to reset the ``session.
-```
+```python
 -from flask import abort, current_app, escape, redirect, render_template, url_for
 +from flask import abort, current_app, escape, redirect, render_template, request, session, url_for
 
@@ -128,3 +128,8 @@
 +    session.clear()
 +    return redirect(url_for('.info_session'))
 ```
+
+***
+[Commit-v0.18](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.18)
+&lt; Commit-v0.19 &gt;
+[Commit-v0.20](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.20)
