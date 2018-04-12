@@ -21,7 +21,7 @@
 
 ### File web/app/__init__.py MODIFIED
 * Create utility function `flask_errors(form)` to display FlaskForm errors.
-```
+```python
 -from flask import Flask
 +from flask import Flask, flash
 
@@ -40,7 +40,7 @@
 * Create FlaskForms `CreateItemForm` and `EditItemForm`.
 * Function `filter_keyname` converts to lowercase and removes invalid characters.
 * Function `validate_keyname` checks against pre-existing item `keyname`.
-```
+```python
 +import re
 +
 +from flask_wtf import FlaskForm
@@ -86,7 +86,7 @@
 
 ### File web/app/item/templates/item_create.html ADDED
 * Display HTML form for `/admin/item/create`.
-```
+```html
 +{% extends "base.html" %}
 +
 +
@@ -137,7 +137,7 @@
 
 ### File web/app/item/templates/item_edit.html ADDED
 * Display HTML form for `/admin/item/edit/<int:id>`.
-```
+```html
 +{% extends "base.html" %}
 +
 +
@@ -195,7 +195,7 @@
 
 ### File web/app/item/templates/item_list.html MODIFIED
 * Update navigation.
-```
+```html
  <!-- BLOCK: title -->
 -{% block title %}{{super()}}Items{% endblock %}
 +{% block title %}{{super()}} - Items{% endblock %}
@@ -228,7 +228,7 @@
 
 ### File web/app/item/templates/item_view.html MODIFIED
 * Update navigation.
-```
+```html
  <!-- BLOCK: title -->
 -{% block title %}{{super()}}Item - {{ item.keyname }}{% endblock %}
 +{% block title %}{{super()}} - Item - {{ item.keyname }}{% endblock %}
@@ -261,7 +261,7 @@
 * Update route `/admin/item/delete/<int:id>`.
 * Update route `/admin/item/create`.
 * Update route `/admin/item/edit/<int:id>`.
-```
+```python
  import logging
  
 -from flask import render_template
@@ -332,7 +332,7 @@
 ### File web/app/main/templates/admin.html ADDED
 * Create template for route `/admin/`.
 * Link to route `/admin/item/list`.
-```
+```html
 +{% extends "base.html" %}
 +
 +
@@ -368,7 +368,7 @@
 
 ### File web/app/main/templates/index.html MODIFIED
 * Simplify template for routes `/`, `/index`, and `/home`.
-```
+```html
  {% extends "base.html" %}
  
 -{% block title %}{{super()}} - Home{% endblock %}
@@ -391,7 +391,7 @@
 
 ### File web/app/main/templates/navbar_main.html MODIFIED
 * Update navigation.
-```
+```html
      <div class="collapse navbar-collapse" id="navbar-main-collapse">
        <ul class="nav navbar-nav">
          <!-- li class="active"><a href="#">Link <span class="sr-only">(current)</span></a></li -->
@@ -416,7 +416,7 @@
 ### File web/app/main/views.py MODIFIED
 * Simplify route `/<page>/`.
 * Create debugging route `/info/request`.
-```
+```python
  def main_page(page):
      try:
          logging.debug( "main_page( %s )" % page )
@@ -460,7 +460,7 @@
 ```
 
 ### File web/app/static/css/flaskapp.css MODIFIED
-```
+```css
 +form { padding: 15px; }
 +.form-submit-buttons { padding-left: 15px; }
 +
@@ -472,7 +472,7 @@
 ```
 
 ### File web/config.py MODIFIED
-```
+```python
  class TestingConfig(AppConfig):
      TESTING = True
      LOG_LEVEL = logging.INFO
@@ -492,3 +492,8 @@
  Jinja2==2.9.6
  MySQL-Connector-Python==8.0.6
 ```
+
+***
+[Commit-v0.14](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.14)
+&lt; Commit-v0.15 &gt;
+[Commit-v0.16](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.16)
