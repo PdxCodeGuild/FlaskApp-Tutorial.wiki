@@ -21,7 +21,7 @@
 
 ### File mysql/scripts/seeddata.sql MODIFIED
 * Add `item_title` and `item_text` to `flaskapp.item` seeddata.
-```
+```sql
  DELETE FROM `item`;
 -INSERT INTO `item` (keyname) VALUES ("one");
 -INSERT INTO `item` (keyname) VALUES ("two");
@@ -37,7 +37,7 @@
 
 ### File mysql/scripts/tables.sql MODIFIED
 * Add `active`, `item_title`, `item_text` and `mod_update` to `CREATE TABLE` statement.
-```
+```sql
  CREATE TABLE `item` (
      `id`            bigint(20)      NOT NULL AUTO_INCREMENT,
      `keyname`       varchar(63)     NOT NULL,
@@ -61,7 +61,7 @@
 ### File web/app/item/forms.py MODIFIED
 * Add the required column `item_title` to `CreateItemForm`.
 * Add all columns (editable and non-editable) to `EditItemForm`.
-```
+```python
  class CreatItemForm(FlaskForm):
      keyname    = StringField('Keyname', validators=[InputRequired(),Length(2,63),validate_keyname], filters=[filter_keyname])
 +    item_title = StringField('Title', validators=[InputRequired(),Length(1,255)])
@@ -82,7 +82,7 @@
 
 ### File web/app/item/models.py MODIFIED
 * Add `active`, `item_title`, `item_text` and `mod_update` to class `ItemModel`.
-```
+```python
      __tablename__ = 'item'
      id         = db.Column(db.BigInteger, autoincrement=True, primary_key=True)
      keyname    = db.Column(db.String(63), nullable=False, index=True, unique=True, default='')
@@ -108,7 +108,7 @@
 
 ### File web/app/item/templates/item_create.html MODIFIED
 * Add input field for the required column `item_title`.
-```
+```html
  <!-- BLOCK: breadcrumb -->
  {% block breadcrumb %}
  {{super()}}
@@ -136,7 +136,7 @@
 * Add input fields for columns `item_title`, `item_text`, and `active`.
 * Add display for column `mod_update`.
 * Add `data-confirm-link="Delete Item? This action cannot be undone."` to Delete Item link.
-```
+```html
  <!-- BLOCK: breadcrumb -->
  {% block breadcrumb %}
  {{super()}}
@@ -176,7 +176,7 @@
 
 ### File web/app/item/templates/item_index.html ADDED
 * Create template for route `/item/`.
-```
+```html
 +{% extends "base.html" %}
 +
 +<!-- BLOCK: breadcrumb -->
@@ -202,7 +202,7 @@
 ### File web/app/item/templates/item_list.html MODIFIED
 * Add placeholder navigation links for filtering view by `item.active`.
 * Add `data-confirm-link` to Delete Item link.
-```
+```html
  <!-- BLOCK: breadcrumb -->
  {% block breadcrumb %}
  {{super()}}
@@ -244,7 +244,7 @@
 ```
 
 ### File web/app/item/templates/item_view.html MODIFIED
-```
+```html
  <!-- BLOCK: breadcrumb -->
  {% block breadcrumb %}
  {{super()}}
@@ -258,7 +258,7 @@
 ### File web/app/item/views.py MODIFIED
 * Replace `hello_item()` with new, generic route `/item/<page>/`.
 * Remove `form.mod_update` from database update - applies default as defined in `CREATE TABLE` statement.
-```
+```python
 +from jinja2 import TemplateNotFound
 
 ...
@@ -290,7 +290,7 @@
 ```
 
 ### File web/app/main/templates/base.html MODIFIED
-```
+```html
  <div id="debuginfo"><pre>
  DEBUG:
  TEMPLATES: {% block templates %}base.html{% endblock %}
@@ -301,7 +301,7 @@
 ### File web/app/main/templates/navbar_main.html MODIFIED
 * Link to route `/item/`.
 * Link to route `/admin/`.
-```
+```html
      <div class="collapse navbar-collapse" id="navbar-main-collapse">
        <ul class="nav navbar-nav">
          <!-- li class="active"><a href="#">Link <span class="sr-only">(current)</span></a></li -->
@@ -323,7 +323,7 @@
 ```
 
 ### File web/app/main/views.py MODIFIED
-```
+```python
  @main.route('/<page>/')
  def main_page(page):
      try:
@@ -337,7 +337,7 @@
 ### File web/app/static/js/flaskapp.js MODIFIED
 * New `$(document).ready()` function searches for anchor tags with the attribute `data-confirm-link`, and attaches a javascript `confirm()` dialog.
 * eg, `<a data-confirm-link="Really do it?" href="/doit/123">Do It</a>`
-```
+```javascript
 +/**
 + * add confirm dialog for <a> with data-confirm-link attribute
 + * @see item_edit.html
@@ -350,3 +350,8 @@
 +    });
 +});
 ```
+
+***
+[Commit-v0.15](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.15)
+&lt; Commit-v0.16 &gt;
+[Commit-v0.17](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.17)
