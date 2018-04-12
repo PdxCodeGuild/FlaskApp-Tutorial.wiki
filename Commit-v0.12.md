@@ -35,7 +35,7 @@
 * `container_name: flaskapp_db` implies there can be only one of these services running.
 * The `environment:` values are used by MySQL during setup.
 * The `volumes:` setting links the local directory `./mysql/data` to the container's `/var/lib/mysql`, so data is preserved between restarts.
-```
+```yaml
 +    db:
 +        build: ./mysql
 +        container_name: flaskapp_db
@@ -56,7 +56,7 @@
 * Copy initialization scripts to container directory `/docker-entrypoint-initdb.d`.
 * Scripts are executed in alphabetical order.
 * Scripts are executed ONLY when the database is first created.
-```
+```dockerfile
 +# base container image
 +FROM mysql:5.7
 +
@@ -67,7 +67,7 @@
 
 ### File mysql/bin/db_connect.sh ADDED
 * Utility script connects to the `flaskapp_db` container and runs `mysql` to connect to the database.
-```
+```sh
 +#/bin/sh
 +
 +# root-password
@@ -81,7 +81,7 @@
 * Insert some data into the item table.
 * File is copied to `/docker-entrypoint-initdb.d/.` during container setup.
 * File is run ONLY when database is first initialized.
-```
+```sql
 +-- -------------------------------------------- --
 +-- create FlaskApp DB objects
 +-- ./bin/mysql_connect.sh < ./scripts/seeddata.sql
@@ -103,7 +103,7 @@
 * Create minimal `item` table.
 * File is copied to `/docker-entrypoint-initdb.d/.` during container setup.
 * File is run ONLY when database is first initialized.
-```
+```sql
 +-- -------------------------------------------- --
 +-- create FlaskApp DB objects
 +-- ./bin/mysql_connect.sh < ./scripts/tables.sql
@@ -132,7 +132,7 @@
 
 ### File web/app/__init__.py MODIFIED
 * Add `db = SQLAlchemy()` to application.
-```
+```python
  from flask import Flask
  from flask_bootstrap import Bootstrap
 +from flask_sqlalchemy import SQLAlchemy
@@ -150,7 +150,7 @@
 ### File web/app/main/templates/base.html MODIFIED
 * Install site logo.
 * Add a homepage link to the site logo.
-```
+```html
          <div class="row">
              <div id="header_left" class="col-md-4">
                  {% block header_left %}
@@ -165,7 +165,7 @@
 
 ### File web/app/main/views.py MODIFIED
 * Add a minimal index page for routes under `/info/`.
-```
+```python
 +@main.route('/info/')
 +def main_info():
 +    result = ''
@@ -178,7 +178,7 @@
 ### File web/app/static/css/flaskapp.css MODIFIED
 * Shrink margins in the header section of each page.
 * Match `site_title` font color with new logo.
-```
+```css
  #main   { min-height: 320px; }
  #footer { min-height: 80px; }
  
@@ -213,8 +213,7 @@
 ### File web/app/templates/hello.html MODIFIED
 * Sample update of the template's `breadcrumb` block.
 * Note the call to `{{super()}}` prior to adding the current page link.
-```
- 
+```html
  {% block title %}{{super()}} - Hello{% endblock %}
  
 +{% block breadcrumb %}{{super()}}<li><a href="{{ url_for('main.main_page', page='hello') }}">Hello</a></li>{% endblock %}
@@ -226,7 +225,7 @@
 
 ### File web/config.py MODIFIED
 * Add MySQL and SQLAlchemy configuration values.
-```
+```python
      LOG_LEVEL = logging.ERROR  # CRITICAL,ERROR,WARNING,INFO,DEBUG,NOTSET
      BOOTSTRAP_USE_MINIFIED = True
      BOOTSTRAP_SERVE_LOCAL = True
@@ -250,7 +249,7 @@
 ```
 
 ### File web/flaskapp.py MODIFIED
-```
+```python
 -from flask import flash, render_template
 +from flask import current_app, flash, render_template
  from markupsafe import Markup
@@ -304,3 +303,8 @@
  Jinja2==2.9.6
 +MySQL-Connector-Python==8.0.6
 ```
+
+***
+[Commit-v0.11](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.11)
+&lt; Commit-v0.12 &gt;
+[Commit-v0.13](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.13)
