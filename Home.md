@@ -1,9 +1,43 @@
-## FlaskApp Tutorial
+## Getting Started
 
-To begin, you will need to install [Docker](https://docs.docker.com/install/).  Then, in a new folder, create the four files described in [Commit-v0.1](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.1).  Finally, from the root of your new project issue the following shell command:
+To begin the FlaskApp Tutorial you will need to install [Docker](https://docs.docker.com/install/).  Then create a new project folder, and add the four files described in [Commit-v0.1](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.1).  Finally, from the root of your new project issue the following shell command:
 
 ```
 docker-compose up --build
 ```
 
-Tutorial sections are listed at the right for quick access.  Sections and branches are also listed with brief descriptions in the [Table of Contents](/PdxCodeGuild/20180406-FlaskApp/wiki/TOC).
+If it's working, pointing your browser at [http://localhost:5000](http://localhost:5000) will return the message `Hello FlaskApp`.
+
+You can browse the code files [github.com](/PdxCodeGuild/20180406-FlaskApp), of course, but you can also download the source code, for instance to more easily compare your version of the application with the original.
+```
+git clone https://github.com/PdxCodeGuild/20180406-FlaskApp.git flaskapp_orig
+cd flaskapp_orig
+git checkout v0.1
+cd ..
+diff -rq flaskapp_new flaskapp_orig
+```
+
+Tutorial Sections and Branches are listed with brief descriptions in the [Table of Contents](/PdxCodeGuild/20180406-FlaskApp/wiki/TOC).  They are also listed at the right for quick access as you move between versions.
+
+
+## References
+* Books
+    * [_Flask Web Development_](http://shop.oreilly.com/product/0636920031116.do) by Miguel Grinberg.  9781449372620, O'Reilly Media, 2014.
+* Python
+    * [The Python Language Reference](https://docs.python.org/3.7/reference/index.html)
+    * [Python Tips](http://book.pythontips.com)
+    * [Flask](http://flask.pocoo.org)
+    * [Werkzeug](http://werkzeug.pocoo.org)
+    * [Jinja2](http://jinja.pocoo.org)
+    * [Flask-Bootstrap](https://pythonhosted.org/Flask-Bootstrap/)
+    * [Flask-HTTPAuth](https://flask-httpauth.readthedocs.io)
+    * [Flask-Login](https://flask-login.readthedocs.io)
+    * [Flask-SQLAlchemy](http://flask-sqlalchemy.pocoo.org)
+    * [Flask-WTForms](https://flask-wtf.readthedocs.io)
+    * [SQLAlchemy](http://www.sqlalchemy.org/)
+    * [WTForms](https://wtforms.readthedocs.io)
+* Misc
+    * [Docker](https://docs.docker.com)
+    * [Gunicorn](http://docs.gunicorn.org)
+    * [MySQL](https://dev.mysql.com/doc/refman/5.7/en/)
+    * [MySQL Connector/Python Developer Guide](https://dev.mysql.com/doc/connector-python/en/)
