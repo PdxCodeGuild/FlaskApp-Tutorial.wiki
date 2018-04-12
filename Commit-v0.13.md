@@ -11,7 +11,7 @@
 * Create `ItemModel` class to represent rows in the db table `flaskapp.item`.
 * The function `to_json` will be used by the forthcoming `api` module.
 * The function `__repr__` returns the "official" string representation of an object. It can return a valid statement to recreate an object with the same value(s), or it can return a &lt;useful description&gt;.
-```
+```python
 +from flask import url_for
 +from datetime import datetime
 +from .. import db
@@ -41,7 +41,7 @@
 * Get column names directly from the model.
 * Get all rows via `db.session.query(ItemModel)`.
 * Print results to match output of `/hello_db` if `stmt = "select * from item"`.
-```
+```python
  import logging
  
 -from flask import current_app, escape
@@ -72,3 +72,8 @@
 +            result += '%s | ' % getattr( row, col )
 +    return result
 ```
+
+***
+[Commit-v0.12](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.12)
+&lt; Commit-v0.13 &gt;
+[Commit-v0.14](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.14)
