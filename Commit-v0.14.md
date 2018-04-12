@@ -13,7 +13,7 @@
 
 ### File web/app/item/models.py MODIFIED
 * Update string representation of object for debug output.
-``` 
+```python
      def __repr__(self):
 -        return '<Item %r>' % (self.id)
 +        return '<ItemModel: id="%r", keyname="%r">' % (self.id, self.keyname)
@@ -27,7 +27,7 @@
 * Rows are in ascending order by `item.id`.
 * Columns are ordered by the `ItemModel`.
 * Each `row` is followed by an `.item_edit` link.
-```
+```html
 +{% extends "base.html" %}
 +
 +
@@ -105,7 +105,7 @@
 ### File web/app/item/templates/item_view.html ADDED
 * New template for viewing individual items.
 * All values output in simple table of column names and column values.
-```
+```html
 +{% extends "base.html" %}
 +
 +
@@ -160,7 +160,7 @@
 * Create placeholder routes for Delete `/admin/item/delete`, Create `/admin/item/create`, and Edit `/admin/item/edit`.
 * Create View route `/admin/item/view` for template `item_view.html`.
 * Create List route `/admin/item/list` for template `item_list.html`.
-```
+```python
 +from flask import render_template
  
 ...
@@ -202,7 +202,7 @@
 ### File web/app/main/templates/base.html MODIFIED
 * Add block to display debug info onscreen.
 * The block `templates` is updated by each sub-template to show the hierarchy.
-```
+```html
 +    {% if config['DEBUG'] %}
 +<div id="debuginfo"><pre>
 +DEBUG:
@@ -214,7 +214,7 @@
 ### File web/app/static/css/flaskapp.css MODIFIED
 * Make some adjustments for mixing bootstrap panels and tables.
 * Make the `debuginfo` div look pretty.
-```
+```css
  #header_hr {
      margin-top: 0;
  }
@@ -235,3 +235,8 @@
 +
 +#debuginfo { padding: 15px;}
 ```
+
+***
+[Commit-v0.13](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.13)
+&lt; Commit-v0.14 &gt;
+[Commit-v0.15](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.15)
