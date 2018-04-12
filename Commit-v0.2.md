@@ -45,6 +45,7 @@ A sample, fullstack, Python web application
 
 ### File bin/start.sh ADDED
 * Utility script to run `docker-compose up` and launch services.
+* You should update the `BASEDIR` value to reflect you local path.
 ```
 +#!/bin/bash
 +
@@ -54,6 +55,7 @@ A sample, fullstack, Python web application
 
 ### File bin/stop.sh ADDED
 * Utility script to run `docker-compose down` and stop associated services.
+* You should update the `BASEDIR` value to reflect you local path.
 ```
 +#!/bin/bash
 +
