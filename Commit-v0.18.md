@@ -13,14 +13,14 @@
 * +4 -0 **[M]** [**web/app/main/templates/index.html**](#file-webappmaintemplatesindexhtml-modified)
 
 ### File web/app/item/templates/item_create.html MODIFIED
-```
+```html
  <!-- BLOCK: title -->
 -{% block title %}{{super()}} - Create Item{% endblock %}
 +{% block title %}{{super()}} - Admin - Create Item{% endblock %}
 ```
 
 ### File web/app/item/templates/item_edit.html MODIFIED
-```
+```html
  <!-- BLOCK: title -->
 -{% block title %}{{super()}}Item Edit{% endblock %}
 +{% block title %}{{super()}} - Admin - Edit '{{ form.item.keyname }}'{% endblock %}
@@ -44,20 +44,20 @@
 ```
 
 ### File web/app/item/templates/item_index.html MODIFIED
-```
+```html
 +<!-- BLOCK: title -->
 +{% block title %}{{super()}} - Items{% endblock %}
 ```
 
 ### File web/app/item/templates/item_list.html MODIFIED
-```
+```html
  <!-- BLOCK: title -->
 -{% block title %}{{super()}} - Items{% endblock %}
 +{% block title %}{{super()}} - Admin - Items{% endblock %}
 ```
 
 ### File web/app/item/templates/item_view.html MODIFIED
-```
+```html
  <!-- BLOCK: title -->
 -{% block title %}{{super()}} - Item - {{ item.keyname }}{% endblock %}
 +{% block title %}{{super()}} - Admin - View '{{ item.keyname }}'{% endblock %}
@@ -79,7 +79,7 @@
 * `sort` + `order` used in `rows.order_by()` - `column name + [asc, desc]`
 * `offset` used in `rows.offset()` - `[none, (page-1)*perpage]`
 * `limit` used in `rows.limit()` - `[unlimited, per page]`
-```
+```python
  @item.route('/admin/item/list')
  def item_list():
      cols = ItemModel.__table__.columns.keys()
@@ -113,7 +113,12 @@
 ```
 
 ### File web/app/main/templates/index.html MODIFIED
-```
+```html
 +<!-- BLOCK: title -->
 +{% block title %}{{super()}} - Home{% endblock %}
 ```
+
+***
+[Commit-v0.17](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.17)
+&lt; Commit-v0.18 &gt;
+[Commit-v0.19](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.19)
