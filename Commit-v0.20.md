@@ -14,7 +14,7 @@
 * Init `session[session_key]` and set defaults.
 * Update `session` for valid `request` values.
 * The model param is required for `S['itemcnt'] = db.session.query(model).count()`.
-```
+```python
 +import logging
 +from functools import wraps
 +
@@ -87,7 +87,7 @@
 * Display and use values preset in `session[opts_key]`.
 * Add links for filter by item status.
 * Add links for sort by column name.
-```
+```html
  <td>
 -    Showing {{ rowcnt }} Items
 +    Showing {{ rowcnt }} of {{ session[opts_key]['itemcnt'] }} Items
@@ -146,7 +146,7 @@
 * Remove local handling for `session` values.
 * Add function decorator `@get_list_opts(ItemModel,'item_list_opts')`, passing the model and session key.
 * Add the session key `opts_key` to the call `render_template()`.
-```
+```python
 +from ..decorators import get_list_opts
  
 ... 
@@ -213,3 +213,8 @@
 -    return render_template('item_list.html', cols=cols,rows=rows,rowcnt=rowcnt)
 +    return render_template('item_list.html', cols=cols,rows=rows,rowcnt=rowcnt,opts_key=opts_key)
 ```
+
+***
+[Commit-v0.19](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.19)
+&lt; Commit-v0.20 &gt;
+[Commit-v0.21](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.21)
