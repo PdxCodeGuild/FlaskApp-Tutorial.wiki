@@ -12,7 +12,7 @@
 * Create method `init_logging()`.
 * Set basic logging options using `LOG_FILE` and `LOG_LEVEL` from `app.config`.
 * Call `logging.debug()` to test.
-```
+```python
      app.config.from_object(config[config_name])
      config[config_name].init_app(app)
  
@@ -29,7 +29,7 @@
 ### File web/config.py MODIFIED
 * Set `LOG_FILE` and `LOG_LEVEL` in common `AppConfig`.
 * Override `LOG_LEVEL` per deployment stage.
-```
+```python
 +import logging
 +_basedir = os.path.abspath(os.path.dirname(__file__))
  
@@ -60,7 +60,7 @@
 
 ### File web/flaskapp.py MODIFIED
 * Add some `logging.info()` statements
-```
+```python
 +import logging
 
 ...
@@ -78,3 +78,8 @@
 +    logging.info("hello_debug()")
      return "Hello Python Debugger"
 ```
+
+***
+[Commit-v0.5](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.5)
+&lt; Commit-v0.6 &gt;
+[Commit-v0.7](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.7)
