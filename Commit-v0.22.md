@@ -22,7 +22,7 @@
 
 ### File mysql/scripts/seeddata.sql MODIFIED
 * Add test row for table `flaskapp.user`.
-``` 
+```sql
 +DELETE FROM `user`;
 +INSERT INTO `user` (keyname) VALUES ("admin");
 +OPTIMIZE TABLE `user`;
@@ -30,7 +30,7 @@
 
 ### File mysql/scripts/tables.sql MODIFIED
 * Add minimal database table `user`.
-```
+```sql
 +-- -------------------------------------------- --
 +-- user
 +-- -------------------------------------------- --
@@ -50,14 +50,14 @@
 
 ### File web/app/__init__.py MODIFIED
 * Add the `user` module via `app.register_blueprint()`.
-```
+```python
 +    from .user import user as user_blueprint
 +    app.register_blueprint(user_blueprint)
 ```
 
 ### File web/app/main/templates/admin.html MODIFIED
 * Add link from `/admin` to the Admin Users area.
-```
+```html
  <ol>
  <li><a href="{{ url_for('item.item_list') }}">Items</a></li>
 +<li><a href="{{ url_for('user.user_list') }}">Users</a></li>
@@ -67,7 +67,7 @@
 ### File web/app/main/templates/navbar_main.html MODIFIED
 * Add main navbar link for public page `/user/`.
 * Add main navbar link for admin page `/admin/user/list`.
-```
+```html
        <ul class="nav navbar-nav">
          <!-- li class="active"><a href="#">Link <span class="sr-only">(current)</span></a></li -->
          <li><a href="{{ url_for('item.item_page') }}">Items</a></li>
@@ -89,7 +89,7 @@
 ### File web/app/user/__init__.py ADDED
 * Init the `user` module.
 * Create a Blueprint object `user` for use by `create_app()` in `web/app/__init__.py`.
-```
+```python
 +from flask import Blueprint
 +
 +user = Blueprint('user', __name__, template_folder='templates')
@@ -100,7 +100,7 @@
 ### File web/app/user/forms.py ADDED
 * Create minimal `CreateUserForm` with `keyname` field.
 * Create minimal `EditUserForm` with `id`, `keyname`, and `active` fields.
-```
+```python
 +import re
 +
 +from flask_wtf import FlaskForm
@@ -147,7 +147,7 @@
 
 ### File web/app/user/models.py ADDED
 * Create minimal `UserModel`.
-```
+```python
 +from flask import url_for
 +from .. import db
 +
@@ -173,7 +173,7 @@
 
 ### File web/app/user/templates/user_create.html ADDED
 * Template for route `/admin/user/create`.
-```
+```html
 +{% extends "base.html" %}
 +
 +
@@ -224,7 +224,7 @@
 
 ### File web/app/user/templates/user_edit.html ADDED
 * Template for route `/admin/user/edit/<int:id>`.
-```
+```html
 +{% extends "base.html" %}
 +
 +
@@ -284,7 +284,7 @@
 
 ### File web/app/user/templates/user_index.html ADDED
 * Template for route `/user/`.
-```
+```html
 +{% extends "base.html" %}
 +
 +<!-- BLOCK: title -->
@@ -312,7 +312,7 @@
 
 ### File web/app/user/templates/user_list.html ADDED
 * Template for route `/admin/user/list`.
-```
+```html
 +{% extends "base.html" %}
 +
 +
@@ -453,7 +453,7 @@
 
 ### File web/app/user/templates/user_view.html ADDED
 * Template for route `/admin/user/view/<int:id>`.
-```
+```html
 +{% extends "base.html" %}
 +
 +
@@ -518,7 +518,7 @@
 * Create route `/admin/user/edit/<int:id>`.
 * Create route `/admin/user/view/<int:id>`.
 * Create route `/admin/user/list`.
-```
+```python
 +import logging
 +import math
 +
@@ -669,7 +669,7 @@
 
 ### File web/flaskapp.py MODIFIED
 * Update test route `/hello_db`.
-```
+```python
      #stmt = "SELECT CONNECTION_ID()"  # Return the connection ID (thread ID) for the connection
      #stmt = "SELECT CURRENT_USER()"   # The authenticated user name and host name
      #stmt = "SELECT DATABASE()"       # Return the default (current) database name
@@ -683,3 +683,8 @@
 +    #stmt = "select * from item"
 +    #stmt = "select * from user"
 ```
+
+***
+[Commit-v0.21](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.21)
+&lt; Commit-v0.22 &gt;
+[Commit-v0.23](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.23)
