@@ -17,7 +17,7 @@
 * `build` : The location of this service's Dockerfile - in this case, inside the project's web directory.
 * `ports` : Opens a public port 5000 and connects it to the container port 8000
 * `command` : Launch the application flaskapp:app and tell gunicorn to make it available on port 8000
-```
+```yaml
 +version: "3"
 +services:
 +    web:
@@ -29,7 +29,7 @@
 
 ### File web/Dockerfile ADDED
 * A minimal Docker file.
-```
+```sh
 +# base container image
 +FROM python:3.6.1-alpine
 +
@@ -49,7 +49,7 @@
 * A minimal Flask application.
 * Create the application `app` - referenced by the `gunicorn` command in `docker-compose.yml`
 * Define the default route `/` - returns the string `Hello FlaskApp`
-```
+```python
 +from flask import Flask
 +app = Flask(__name__)
 +
@@ -64,3 +64,8 @@
 +Flask
 +gunicorn
 ```
+
+***
+
+Commit-v0.1 &gt;
+[Commit-v0.2](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.2)
