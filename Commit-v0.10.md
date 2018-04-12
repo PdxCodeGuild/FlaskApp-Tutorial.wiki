@@ -16,7 +16,7 @@
 ### File web/app/__init__.py MODIFIED
 * Import `Flask-Bootstrap` module.
 * see [https://pythonhosted.org/Flask-Bootstrap/](https://pythonhosted.org/Flask-Bootstrap/)
-``` 
+```python
  from flask import Flask
 +from flask_bootstrap import Bootstrap
  from config import config
@@ -37,7 +37,7 @@
 * Add `/static/js/flaskapp.js` to head scripts.
 * Add `/static/css/flaskapp.css` to head stylesheets.
 * Create `{% block body %}` containing `{% block navbar %}`, `{% block header %}`, `{% block main %}`, and `{% block footer %}`.
-```
+```html
 +{% extends "bootstrap/base.html" %}
 +
 +<!-- BLOCK: html_attribs -->
@@ -129,7 +129,7 @@
 * Extend base template `app/main/templates/base.html`.
 * Update `{% block title %}`.
 * Update `{% block content %}`.
-```
+```html
 +{% extends "base.html" %}
 +
 +{% block title %}{{super()}} - Home{% endblock %}
@@ -143,7 +143,7 @@
 ### File web/app/main/templates/navbar_main.html ADDED
 * Placeholder Bootstrap Navbar
 * see [https://getbootstrap.com/docs/3.3/components/#navbar](https://getbootstrap.com/docs/3.3/components/#navbar)
-```
+```html
 +<nav id="navbar_main" class="navbar navbar-default">
 +  <div class="container-fluid">
 +
@@ -187,7 +187,7 @@
 ```
 
 ### File web/app/static/css/flaskapp.css MODIFIED
-```
+```css
  @charset "utf-8";
  
 -/* set a temporary body color to confirm this css is included */
@@ -217,7 +217,7 @@
 * Extend base template `app/main/templates/base.html`.
 * Update `{% block title %}`.
 * Update `{% block content %}`.
-```
+```html
 +{% extends "base.html" %}
 +
 +{% block title %}{{super()}} - Hello{% endblock %}
@@ -230,7 +230,7 @@
 
 ### File web/config.py MODIFIED
 * Add config values for Flask-Bootstrap.
-```
+```python
      SECRET_KEY = os.environ.get('SECRET_KEY') or 'kp-cUHRAYH1n-sPaJICcEE2kOpU62mCk'
      LOG_FILE = _basedir+'/logs/flaskapp.log'
      LOG_LEVEL = logging.ERROR  # CRITICAL,ERROR,WARNING,INFO,DEBUG,NOTSET
@@ -249,3 +249,8 @@
  gunicorn==19.7.1
  Jinja2==2.9.6
 ```
+
+***
+[Commit-v0.9](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.9)
+&lt; Commit-v0.10 &gt;
+[Commit-v0.11](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.11)
