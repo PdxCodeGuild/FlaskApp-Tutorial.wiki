@@ -13,7 +13,7 @@
 
 ### File web/app/__init__.py MODIFIED
 * Register `main_blueprint` and `item_blueprint` Blueprint objects with the application.
-```
+```python
      init_logging(app)
  
 +    from .main import main as main_blueprint
@@ -28,7 +28,7 @@
 ### File web/app/item/__init__.py ADDED
 * Create `Blueprint` object for the `item` module.
 * The Blueprint is registered during the `app.create_app()` process.
-```
+```python
 +from flask import Blueprint
 +
 +item = Blueprint('item', __name__, template_folder='templates')
@@ -38,7 +38,7 @@
 
 ### File web/app/item/views.py ADDED
 * Create initial route `/item/` to test module.
-```
+```python
 +import logging
 +
 +from flask import current_app, escape
@@ -54,7 +54,7 @@
 ### File web/app/main/__init__.py ADDED
 * Create `Blueprint` object for the `main` module.
 * The Blueprint is registered during the `app.create_app()` process.
-```
+```python
 +from flask import Blueprint
 +
 +main = Blueprint('main', __name__, template_folder='templates')
@@ -66,7 +66,7 @@
 * Create initial route `/main/` to test module.
 * Relocate routes `/info/date` and `/info/config` from `flaskapp.py`
 * Add route `/info/url_map`.
-```
+```python
 +import datetime
 +import logging
 +import os
@@ -100,7 +100,7 @@
 
 ### File web/flaskapp.py MODIFIED
 * Relocate routes `/info/date` and `/info/config` to `main` module.
-```
+```python
 -
 -@app.route('/info/date')
 -def info_date():
@@ -114,3 +114,9 @@
 -    return "'%s' Config : %s" % (os.getenv('FLASK_CONFIG'),cnf)
 -
 ```
+
+***
+
+[Commit-v0.6](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.6)
+&lt; Commit-v0.7 &gt;
+[Commit-v0.8](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.8)
