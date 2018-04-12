@@ -14,7 +14,7 @@
 * Decorator responsible for request params `status`, `sort`, `order`, `limit`, and `page`.
 * Caller responsible for `itemcnt`, `pagecnt`, and `offset`.
 * Remove model param and related call to `db.session.query(model).count()`.
-```
+```python
 -def get_list_opts( model, session_key='list_opts' ):
 +def get_list_opts( session_key='list_opts' ):
 
@@ -55,7 +55,7 @@
 * Add links for First, Previous, Next, and Last Pages.
 * Update message, "Page `page` of `pagecnt`".
 * Add checkbox for call to `checkAll()` in `flaskapp.js`.
-```
+```html
  <td class="text-right">
 -    <span>Page 1 of 1</span>
 +    {% if session[opts_key]['page'] > 1 %}
@@ -89,7 +89,7 @@
 * The decorator `get_list_opts()` is responsible for updating the request params `status`, `sort`, `order`, `limit`, and `page`.
 * `itemcnt` and `pagecnt` depend upon the result of `rows.filter()`, so we'll set those here.
 * Validate `page`, calculate `offset`, and reset the `session`.
-```
+```python
 +import math
  
 ... 
@@ -116,7 +116,7 @@
 ```
 
 ### File web/app/static/css/flaskapp.css MODIFIED
-```
+```css
  #footer_hr {
      margin-bottom: 0;
  }
@@ -133,7 +133,7 @@
 * Function to check/uncheck all checkboxes with a name attribute matching the `input_name`.
 * The `input_checked` value should be `True` or `False`.
 * eg, `<input type="checkbox" class="checkall" onclick="checkAll('item_id',this.checked);" />`
-```
+```javascript
 +/**
 + * Check/Uncheck all checkboxes with name attribute matching 'input_name'
 + * @see item_list.html
@@ -146,3 +146,8 @@
 +    });
 +}
 ```
+
+***
+[Commit-v0.20](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.20)
+&lt; Commit-v0.21 &gt;
+[Commit-v0.22](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.22)
