@@ -8,7 +8,7 @@ docker-compose up --build
 
 If it's working, pointing your browser at [http://localhost:5000](http://localhost:5000) will return the message `Hello FlaskApp`.
 
-You can browse the code files [github.com](/PdxCodeGuild/20180406-FlaskApp), of course, but you can also download the source code, for instance to more easily compare your version of the application with the original.
+You can browse the code files on [github.com](/PdxCodeGuild/20180406-FlaskApp), of course, but you can also download the source code, for instance to more easily compare your version of the application with the original.
 ```
 git clone https://github.com/PdxCodeGuild/20180406-FlaskApp.git flaskapp_orig
 cd flaskapp_orig
