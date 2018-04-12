@@ -11,7 +11,7 @@
 ### File docker-compose.yml MODIFIED
 * `stdin_open` : Open STDIN for debugger (--interactive , -i)
 * `tty` : Allocate a pseudo-TTY for debugger (--tty , -t)
-```
+```yaml
          command: ./entrypoint.sh
          volumes:
              - ./web:/web
@@ -21,7 +21,7 @@
 
 ### File web/entrypoint.sh MODIFIED
 * `--timeout` : Extend worker lifetime 30 to 3600 to allow debugging session
-```
+```sh
      flaskapp:app \
      --bind :8000 \
      --workers 2 \
@@ -35,7 +35,7 @@
 
 ### File web/flaskapp.py MODIFIED
 * Create route `/debug` and method `hello_debug()` to test the PythonDebugger.
-```
+```python
 +# run 'docker ps' to get the flaskapp_web CONTAINER_ID
 +# run 'docker attach CONTAINER_ID' to connect a terminal session
 +# pdb.set_trace() will launch the debugger in the attached terminal
@@ -45,3 +45,8 @@
 +    import pdb; pdb.set_trace()
 +    return "Hello Python Debugger"
 ```
+
+***
+[Commit-v0.2](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.2)
+&lt; Commit-v0.3 &gt;
+[Commit-v0.4](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.4)
