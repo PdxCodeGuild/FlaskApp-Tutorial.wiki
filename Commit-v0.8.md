@@ -10,7 +10,7 @@
 
 ### File web/app/main/views.py MODIFIED
 * Standardize info output.
-```
+```python
  @main.route('/info/date')
  def info_date():
      ts = datetime.datetime.now().strftime("%Y/%m/%d @ %H:%M:%S")
@@ -34,7 +34,7 @@
 ### File web/app/templates/hello.html ADDED
 * Create a minimal Jinja2 template.
 * Display `page_title` value passed in `render_template('hello.html', page_title=title)`.
-```
+```html
 +<h1>{{ page_title }}</h1>
 +<p>template = hello.html</p>
 ```
@@ -43,7 +43,7 @@
 * Replace `return 'Hello FlaskApp'`.
 * Call Flask's `render_template()` method to generate the page output.
 * Pass the value `page_title` to the template file `templates/hello.html`.
-```
+```python
 +from flask import render_template
 
 ...
@@ -56,3 +56,8 @@
 +    logging.info("hello_flaskapp() : %s" % title)
 +    return render_template('hello.html', page_title=title)
 ```
+
+***
+[Commit-v0.7](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.7)
+&lt; Commit-v0.8 &gt;
+[Commit-v0.9](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.9)
