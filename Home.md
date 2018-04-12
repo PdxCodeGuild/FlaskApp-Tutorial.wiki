@@ -23,9 +23,7 @@ Tutorial Sections and Branches are listed with brief descriptions in the [Table 
 ## References
 * Books
     * [_Flask Web Development_](http://shop.oreilly.com/product/0636920031116.do) by Miguel Grinberg.  9781449372620, O'Reilly Media, 2014.
-* Python
-    * [The Python Language Reference](https://docs.python.org/3.7/reference/index.html)
-    * [Python Tips](http://book.pythontips.com)
+* Components 
     * [Flask](http://flask.pocoo.org)
     * [Werkzeug](http://werkzeug.pocoo.org)
     * [Jinja2](http://jinja.pocoo.org)
@@ -36,8 +34,10 @@ Tutorial Sections and Branches are listed with brief descriptions in the [Table 
     * [Flask-WTForms](https://flask-wtf.readthedocs.io)
     * [SQLAlchemy](http://www.sqlalchemy.org/)
     * [WTForms](https://wtforms.readthedocs.io)
-* Misc
+* General
     * [Docker](https://docs.docker.com)
     * [Gunicorn](http://docs.gunicorn.org)
     * [MySQL](https://dev.mysql.com/doc/refman/5.7/en/)
     * [MySQL Connector/Python Developer Guide](https://dev.mysql.com/doc/connector-python/en/)
+    * [The Python Language Reference](https://docs.python.org/3.7/reference/index.html)
+    * [Python Tips](http://book.pythontips.com)
