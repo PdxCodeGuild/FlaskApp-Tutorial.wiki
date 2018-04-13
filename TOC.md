@@ -91,3 +91,8 @@ Colors per user_role or item_status added to /list routes
 ### TODO
 * API Module, AJAX and HTML
 * Public Search
+
+***
+[FlaskApp Tutorial](/PdxCodeGuild/20180406-FlaskApp/wiki/Home)
+&lt; Table of Contents &gt;
+[About](/PdxCodeGuild/20180406-FlaskApp/wiki/About)
