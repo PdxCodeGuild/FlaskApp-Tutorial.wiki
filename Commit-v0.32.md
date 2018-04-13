@@ -16,7 +16,7 @@
 
 ### File mysql/scripts/seeddata.sql MODIFIED
 * Create test users for each `user_role`.
-```
+```sql
  DELETE FROM `user`;
 -INSERT INTO `user` (user_role,keyname,user_email) VALUES (4,"admin","admin@flaskapp.com");
 -INSERT INTO `user` (user_role,keyname,user_email) VALUES (1,"user","user@flaskapp.com");
@@ -29,7 +29,7 @@
 ```
 
 ### File web/app/decorators.py MODIFIED
-```
+```python
 -            if user_role in ['-1','0','1','2','4']:
 +            if user_role in ['-1','0','1','2','3']:
                  S['user_role'] = int(user_role)
@@ -37,7 +37,7 @@
 
 ### File web/app/user/forms.py MODIFIED
 * Update the initialization of `user_role.choices` to use `current_app.config['USER_ROLE']` and related values.
-```
+```python
 +from flask import current_app
 
 ...
@@ -56,7 +56,7 @@
 
 ### File web/app/user/templates/user_edit.html MODIFIED
 * Replace `user_role` constants with `config` values.
-```
+```html
  <!-- BLOCK: content -->
  {% block content %}
  <div id="item_edit_panel" class="panel {%
@@ -76,7 +76,7 @@
 ### File web/app/user/templates/user_list.html MODIFIED
 * Replace `user_role` constants with `config` values.
 * Translate `user_role` value to string from `config['USER_ROLE']`.
-```
+```html
          <select id="user_role" name="user_role" class="form-control" onchange="window.location='{{ url_for('.user_list') }}?user_role='+this.value;">
              <option value="-1"{% if session[opts_key]['user_role'] == -1 %} selected{% endif %}>All Users</option>
 -            <option value="4"{% if session[opts_key]['user_role'] == 4 %} selected{% endif %}>Administrators</option>
@@ -113,7 +113,7 @@
 
 ### File web/app/user/templates/user_profile.html MODIFIED
 * Replace `user_role` constants with `config` values.
-```
+```html
  <!-- BLOCK: content -->
  {% block content %}
  <div id="item_list_panel" class="panel {%
@@ -139,7 +139,7 @@
 
 ### File web/app/user/templates/user_view.html MODIFIED
 * Replace `user_role` constants with `config` values.
-```
+```html
  <!-- BLOCK: content -->
  {% block content %}
  <div id="item_list_panel" class="panel {%
@@ -167,7 +167,7 @@
 
 ### File web/app/user/views.py MODIFIED
 * ERROR FIX: delete non-editable fields ONLY after valid submit.
-```
+```python
  def user_edit( id ):
      user = UserModel.query.get_or_404(id)
      form = EditUserForm(user)
@@ -181,7 +181,7 @@
 
 ### File web/config.py MODIFIED
 * Add `USER_ROLE` dictionary to `config`, used to map `user.user_role` values to display strings.
-```
+```python
      USER_ROLE_NONE = 0
      USER_ROLE_VIEW = 1
      USER_ROLE_EDIT = 2
@@ -194,3 +194,8 @@
 +        USER_ROLE_ADMIN: 'Administrator',
 +    }
 ```
+
+***
+[Commit-v0.31](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.31)
+&lt; Commit-v0.32 &gt;
+[Commit-v0.33](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.33)
