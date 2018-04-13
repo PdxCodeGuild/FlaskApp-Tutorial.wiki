@@ -93,4 +93,6 @@ Colors per user_role or item_status added to /list routes
 * Public Search
 
 ***
-[FlaskApp Tutorial](/PdxCodeGuild/20180406-FlaskApp/wiki/Home) | Table of Contents | [About](/PdxCodeGuild/20180406-FlaskApp/wiki/About)
+[FlaskApp Tutorial](/PdxCodeGuild/20180406-FlaskApp/wiki/Home) 
+| Table of Contents | 
+[About](/PdxCodeGuild/20180406-FlaskApp/wiki/About)
