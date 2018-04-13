@@ -14,7 +14,7 @@
 
 ### File mysql/scripts/seeddata.sql MODIFIED
 * Update seed data for column `user.user_email`.
-```
+```sql
  DELETE FROM `user`;
 -INSERT INTO `user` (keyname) VALUES ("admin");
 +INSERT INTO `user` (active,keyname,user_email) VALUES (True,"admin","admin@flaskapp.com");
@@ -25,7 +25,7 @@
 ### File mysql/scripts/tables.sql MODIFIED
 * Add column `user_email`.
 * Add column `user_pass`.
-```
+```sql
  DROP TABLE IF EXISTS `user`;
  CREATE TABLE `user` (
      `id`            bigint(20)      NOT NULL AUTO_INCREMENT,
@@ -49,7 +49,7 @@
 * Add `user_email` to `CreateUserForm` and `EditUserForm`.
 * Add `password` and `password2` to `CreateUserForm` and `EditUserForm`.
 * Create methods `filter_useremail()` and `validate_usermail()`.
-```
+```python
 -from wtforms.validators import Email, InputRequired, Length
 +from wtforms.validators import Email, EqualTo, InputRequired, Length
 
@@ -92,7 +92,7 @@
 * Add columns `user_email` and `user_pass` to `UserModel`.
 * Add method to set `user_pass` via pseudo-column `password` and werkzeug's `generate_password_hash()`.
 * Add method `verify_password()` using werkzeug's `check_password_hash()`.
-```
+```python
 +import logging
 +
  from flask import url_for
@@ -137,7 +137,7 @@
 * Add `user_email` form field.
 * Add `password` form field.
 * Add `password2` form field.
-```
+```html
 +    <div class="form-group">
 +        *{{ form.user_email.label }}
 +        {{ form.user_email(class_='form-control',placeholder='a@b.c') }}
@@ -157,7 +157,7 @@
 * Add `user_email` form field.
 * Add `password` form field.
 * Add `password2` form field.
-```
+```html
      <div class="form-group">
          *{{ form.keyname.label }}
 -        {{ form.keyname(class_='form-control',placeholder='keyname') }}
@@ -181,7 +181,7 @@
 ### File web/app/user/views.py MODIFIED
 * Remove empty `password` from form to prevent update.
 * Remove `user_pass` from column list for `route/admin/user/list`.
-```
+```python
      user = UserModel.query.get_or_404(id)
      form = EditUserForm(user)
      if form.validate_on_submit():
@@ -213,3 +213,8 @@
 -    return render_template('user_list.html', cols=cols,rows=rows,rowcnt=rowcnt,opts_key=opts_key)
 +    return render_template('user_list.html', cols=cols_filtered,rows=rows,rowcnt=rowcnt,opts_key=opts_key)
  ```
+
+***
+[Commit-v0.22](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.22)
+&lt; Commit-v0.23 &gt;
+[Commit-v0.24](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.24)
