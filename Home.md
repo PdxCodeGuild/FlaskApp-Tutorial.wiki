@@ -8,7 +8,7 @@ docker-compose up --build
 
 When it's working, pointing your browser at [http://localhost:5000](http://localhost:5000) will return the message `Hello FlaskApp`.
 
-You can browse the code files on [github.com](/PdxCodeGuild/20180406-FlaskApp), of course, but you can also download the source code, for instance to more easily compare your version of the application with the original.
+You can browse the code files on [github.com](/PdxCodeGuild/FlaskApp-Tutorial), of course, but you can also download the source code, for instance to more easily compare your version of the application with the original.
 ```
 git clone https://github.com/PdxCodeGuild/FlaskApp-Tutorial.git flaskapp_orig
 cd flaskapp_orig
@@ -22,7 +22,7 @@ Tutorial Sections and Branches are listed with brief descriptions in the [Table 
 
 ## References
 * Books
-    * [_Flask Web Development_](http://shop.oreilly.com/product/0636920031116.do) by Miguel Grinberg.  9781449372620, O'Reilly Media, 2014.
+    * [_Flask Web Development_](http://shop.oreilly.com/product/0636920031116.do) by Miguel Grinberg. O'Reilly Media, 2014. ISBN: 9781449372620
 * Components 
     * [Flask](http://flask.pocoo.org/)
     * [Werkzeug](http://werkzeug.pocoo.org/)
