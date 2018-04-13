@@ -663,8 +663,6 @@
 +
 +    logging.debug('user_list - %s' % (rowcnt))
 +    return render_template('user_list.html', cols=cols,rows=rows,rowcnt=rowcnt,opts_key=opts_key)
-+
-+
 ```
 
 ### File web/flaskapp.py MODIFIED
