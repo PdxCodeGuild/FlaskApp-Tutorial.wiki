@@ -10,5 +10,5 @@ Prototype development spanned January and most of February.  Then, with a workin
 
 ***
 [Table of Contents](/PdxCodeGuild/20180406-FlaskApp/wiki/TOC)
-&lt; About &gt;
+| About | 
 [Commit-v0.1](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.1)
