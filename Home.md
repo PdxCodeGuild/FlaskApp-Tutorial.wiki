@@ -45,5 +45,4 @@ Tutorial Sections and Branches are listed with brief descriptions in the [Table 
     * [Python Tips](http://book.pythontips.com/)
 
 ***
-FlaskApp Tutorial &gt;
-[Table of Contents](/PdxCodeGuild/20180406-FlaskApp/wiki/TOC)
+FlaskApp Tutorial | [Table of Contents](/PdxCodeGuild/20180406-FlaskApp/wiki/TOC)
