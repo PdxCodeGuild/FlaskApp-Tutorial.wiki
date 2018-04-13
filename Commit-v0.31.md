@@ -19,7 +19,7 @@
 
 ### File mysql/scripts/seeddata.sql MODIFIED
 * Update test data for `user.user_role` column.
-```
+```sql
  DELETE FROM `user`;
 -INSERT INTO `user` (active,keyname,user_email) VALUES (True,"admin","admin@flaskapp.com");
 -INSERT INTO `user` (active,keyname,user_email) VALUES (False,"user","user@flaskapp.com");
@@ -33,7 +33,7 @@
 ### File mysql/scripts/tables.sql MODIFIED
 * Replace `user.active` column with `user.user_role`.
 * Update index definitions.
-```
+```sql
  DROP TABLE IF EXISTS `user`;
  CREATE TABLE `user` (
      `id`            bigint(20)      NOT NULL AUTO_INCREMENT,
@@ -52,7 +52,7 @@
 
 ### File web/app/api/authentication.py MODIFIED
 * Replace `user.active` with `user.user_role`.
-```
+```python
  @api.before_request
  @auth.login_required
  def before_request():
@@ -63,7 +63,7 @@
 
 ### File web/app/decorators.py MODIFIED
 * Add and update `user_role` within `session` info for `/list` pages.
-```
+```python
              if not session_key in session:
                  logging.debug('create session[%s]' % (session_key))
                  session[session_key] = { \
@@ -112,7 +112,7 @@
 ### File web/app/user/forms.py MODIFIED
 * Replace `active` checkbox with `user_role` dropdown menu.
 * Populate `user_role.choices` with static data.
-```
+```python
  class EditUserForm(FlaskForm):
      id         = HiddenField('id')
 -    active     = BooleanField('Active')
@@ -130,7 +130,7 @@
 ### File web/app/user/models.py MODIFIED
 * Replace `active` boolean with `user_role` small integer.
 * Update `is_active()` function.
-```
+```python
  class UserModel(db.Model):
      __tablename__ = 'user'
      id         = db.Column(db.BigInteger, autoincrement=True, primary_key=True)
@@ -174,7 +174,7 @@
 ### File web/app/user/templates/user_edit.html MODIFIED
 * Replace `active` form elements with `user_role` label and select menu.
 * Change panel color per `user_role`.
-```
+```html
  <!-- BLOCK: content -->
  {% block content %}
 -<div id="item_edit_panel" class="panel {% if form.active.data %}panel-info{% else %}panel-warning{% endif %}">
@@ -199,7 +199,7 @@
 ### File web/app/user/templates/user_list.html MODIFIED
 * Replace `All | Active | Inactive` links with `Role` dropdown.
 * Replace `Create User` link with `New User...` button.
-```
+```html
  <tr>
  <td>
 -    [ <a href="{{ url_for('.user_create') }}">Create User</a> ]
@@ -237,7 +237,7 @@
 ### File web/app/user/templates/user_profile.html MODIFIED
 * Change panel color per `user_role`.
 * Translate `user_role` values to strings values: `Administrator | Editor | User | Inactive`.
-```
+```html
  <!-- BLOCK: content -->
  {% block content %}
 -<div id="item_list_panel" class="panel {% if user.active %}panel-info{% else %}panel-warning{% endif %}">
@@ -271,7 +271,7 @@
 ### File web/app/user/templates/user_view.html MODIFIED
 * Change panel color per `user_role`.
 * Translate `user_role` values to strings values: `Adminstrator | Editor | User | Inactive`.
-```
+```html
  <!-- BLOCK: content -->
  {% block content %}
 -<div id="item_list_panel" class="panel {% if user.active %}panel-info{% else %}panel-warning{% endif %}">
@@ -311,7 +311,7 @@
 ### File web/app/user/views.py MODIFIED
 * Update `active` and `inactive` actions for `user_role`.
 * Update `rows.filter()` for `user_role`.
-```
+```python
 -from flask import abort, flash, redirect, render_template, request, session, url_for
 +from flask import abort, current_app, flash, redirect, render_template, request, session, url_for
 
@@ -347,7 +347,7 @@
 
 ### File web/config.py MODIFIED
 * Create constant `config` values for `user.user_role`.
-```
+```python
 +    # user.user_role
 +    USER_ROLE_NONE = 0
 +    USER_ROLE_VIEW = 1
@@ -355,3 +355,8 @@
 +    USER_ROLE_ADMIN = 4
 +
 ```
+
+***
+[Commit-v0.30](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.30)
+&lt; Commit-v0.31 &gt;
+[Commit-v0.32](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.32)
