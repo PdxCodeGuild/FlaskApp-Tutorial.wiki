@@ -14,7 +14,7 @@
 
 ### File web/app/item/templates/item_edit.html MODIFIED
 * Add display class `panel-success`, `panel-warning` or `panel-danger` per `item.item_status`.
-```
+```html
  <div id="item_edit_panel" class="panel {%
 -        if form.item_status.data == config['ITEM_STATUS_APPROVED'] %}panel-success{%
 +        if form.item_status.data == config['ITEM_STATUS_COMPLETED'] %}panel-success{%
@@ -25,7 +25,7 @@
 
 ### File web/app/item/templates/item_list.html MODIFIED
 * Add display class `success`, `warning` or `danger` per `item.item_status`.
-```
+```html
  {% for row in rows %}
 -    <tr>
 +    <tr class="{%
@@ -38,7 +38,7 @@
 
 ### File web/app/item/templates/item_view.html MODIFIED
 * Add display class `panel-success`, `panel-warning` or `panel-danger` per `item.item_status`.
-```
+```html
  <div id="item_list_panel" class="panel {%
 -        if item.item_status == config['ITEM_STATUS_APPROVED'] %}panel-success{%
 +        if item.item_status == config['ITEM_STATUS_COMPLETED'] %}panel-success{%
@@ -50,7 +50,7 @@
 
 ### File web/app/user/templates/user_edit.html MODIFIED
 * Add display class `panel-success`, `panel-warning` or `panel-danger` per `user.user_role`.
-```
+```html
  <div id="user_edit_panel" class="panel {%
          if form.user_role.data == config['USER_ROLE_ADMIN'] %}panel-success{%
 +        elif form.user_role.data == config['USER_ROLE_EDIT'] %}panel-warning{%
@@ -61,7 +61,7 @@
 
 ### File web/app/user/templates/user_list.html MODIFIED
 * Add display class `success`, `warning` or `danger` per `user.user_role`.
-```
+```html
  {% for row in rows %}
 -    <tr>
 +    <tr class="{%
@@ -74,7 +74,7 @@
 
 ### File web/app/user/templates/user_profile.html MODIFIED
 * Add display class `panel-success` or `panel-warning` per `user.user_role`.
-```
+```html
  <div id="item_list_panel" class="panel {%
          if user.user_role == config['USER_ROLE_ADMIN'] %}panel-success{%
 +        elif user.user_role == config['USER_ROLE_EDIT'] %}panel-warning{%
@@ -84,7 +84,7 @@
 
 ### File web/app/user/templates/user_view.html MODIFIED
 * Add display class `panel-success`, `panel-warning` or `panel-danger` per `user.user_role`.
-```
+```html
  <div id="user_list_panel" class="panel {%
          if user.user_role == config['USER_ROLE_ADMIN'] %}panel-success{%
 +        elif user.user_role == config['USER_ROLE_EDIT'] %}panel-warning{%
@@ -92,3 +92,8 @@
          else %}panel-info{%
          endif %}">
 ```
+
+***
+[Commit-v0.33](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.33)
+&lt; Commit-v0.34 &gt;
+[Commit-v0.35](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.35)
