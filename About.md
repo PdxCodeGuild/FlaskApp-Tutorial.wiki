@@ -9,6 +9,6 @@ The project's initial requirement then was to create a robust, containerized, we
 Prototype development spanned January and most of February.  Then, with a working demo in hand, I started over.  This process - slowly rebuilding and carefully logging each step - provided the bulk of the tutorial.  The result, I think, is a solid 2nd or 3rd iteration of the Flask pattern, still grounded in fundamentals, but laid out and ready for improvements and extensions.
 
 ***
-[Table of Contents](/PdxCodeGuild/20180406-FlaskApp/wiki/TOC)
+[Table of Contents](/PdxCodeGuild/FlaskApp-Tutorial/wiki/TOC)
 | About | 
-[Commit-v0.1](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.1)
+[Commit-v0.1](/PdxCodeGuild/FlaskApp-Tutorial/wiki/Commit-v0.1)
