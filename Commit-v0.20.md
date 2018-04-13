@@ -215,6 +215,6 @@
 ```
 
 ***
-[Commit-v0.19](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.19)
+[Commit-v0.19](/PdxCodeGuild/FlaskApp-Tutorial/wiki/Commit-v0.19)
 | Commit-v0.20 |
-[Commit-v0.21](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.21)
+[Commit-v0.21](/PdxCodeGuild/FlaskApp-Tutorial/wiki/Commit-v0.21)
