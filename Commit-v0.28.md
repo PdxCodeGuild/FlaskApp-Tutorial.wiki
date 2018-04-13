@@ -20,7 +20,7 @@
 ### File mysql/scripts/seeddata.sql MODIFIED
 * Add second test `user`.
 * Link item `one` to `user` and `user2`.
-```
+```sql
  DELETE FROM `user`;
  INSERT INTO `user` (active,keyname,user_email) VALUES (True,"admin","admin@flaskapp.com");
  INSERT INTO `user` (active,keyname,user_email) VALUES (False,"user","user@flaskapp.com");
@@ -40,7 +40,7 @@
 * `item_id` references the `item` table.
 * `user_id` references the `user` table.
 * `relation` allows the link to be typed - `'editor'` will be the default.
-```
+```sql
 +-- -------------------------------------------- --
 +-- item_user
 +-- -------------------------------------------- --
@@ -62,7 +62,7 @@
 ### File web/app/item/forms.py MODIFIED
 * Add a `SelectMultipleField` to the `EditItemForm`, corresponding with the `users_id` element of `ItemModel`.
 * This interface will not work with any significant number of system users - we'll need to upgrade it later.
-```
+```python
      owner_id   = SelectField('Item Owner', choices=[], coerce=int)
 +    users_id   = SelectMultipleField('Editors', choices=[], coerce=int)
      submit     = SubmitField('Update Item')
@@ -71,7 +71,7 @@
 ### File web/app/item/models.py MODIFIED
 * Create new class `ItemUserModel` with relationships to `ItemModel` and `UserModel`.
 * Add `users_id` element to `ItemModel` using sqlalchemy's `association_proxy`.
-```
+```python
 +import logging
  from flask import url_for
  from datetime import datetime
@@ -157,7 +157,7 @@
 
 ### File web/app/item/templates/item_edit.html MODIFIED
 * Place the new `SelectMultipleField` within the edit page.
-```
+```html
 +    <div class="form-group">
 +        {{ form.users_id.label }}
 +        {{ form.users_id(class_='form-control',size='5') }}
@@ -165,7 +165,7 @@
 ```
 
 ### File web/app/item/templates/item_list.html MODIFIED
-```
+```html
      {% for col in cols %}
          <td onclick="window.location='{{ url_for('.item_view', id=row.id) }}';">
 -            {% if col == 'owner_id' and row[col] %}
@@ -179,7 +179,7 @@
 
 ### File web/app/item/templates/item_view.html MODIFIED
 * List all Item Editors on the `item_view()` page.
-```
+```html
 -        <h3 class="condensed">Item '{{ item.keyname }}'</h3>
 +        <h3 class="condensed">Item '{{ item.keyname }}'{% if not item.active %} - inactive{% endif %}</h3>
 
@@ -213,7 +213,7 @@
 ### File web/app/item/views.py MODIFIED
 * Import the new `ItemUserModel` for use in `item_edit()`.
 * Test route to list items, followed by linked users.
-```
+```python
 -from .models import ItemModel, get_owner_id_choices
 +from .models import ItemModel, ItemUserModel, get_owner_id_choices
 +from ..user.models import UserModel
@@ -280,7 +280,7 @@
 ```
 
 ### File web/app/user/models.py MODIFIED
-```
+```python
  def load_user(user_id):
      logging.info( "load_user(%s)" %  user_id)
 -    return UserModel.query.filter_by(user_email=user_id).first()
@@ -343,7 +343,7 @@
 ```
 
 ### File web/app/user/templates/user_view.html MODIFIED
-```
+```html
 -        <h3 class="condensed">User '{{ user.keyname }}'</h3>
 +        <h3 class="condensed">User '{{ user.keyname }}'{% if not user.active %} - inactive{% endif %}</h3>
 
@@ -364,7 +364,7 @@
 
 ### File web/app/user/views.py MODIFIED
 * Test route to list users, followed by linked items.
-```
+```python
 +@user.route('/hello_user_items')
 +def hello_user_items():
 +    rows = db.session.query(UserModel)
@@ -379,7 +379,7 @@
 
 ### File web/flaskapp.py MODIFIED
 * Add some statements to our `hello_db()` method to query the new `item_user` table.
-```
+```python
      #stmt = "select * from user join item on user.id=item.owner_id"
 +    #stmt = "select * from item_user"
 +
@@ -389,3 +389,8 @@
 +    # items, cnt_users
 +    #stmt = "SELECT i.keyname, COUNT(u.id) AS cnt_users FROM item i JOIN item_user iu ON i.id = iu.item_id JOIN user u ON u.id = iu.user_id GROUP BY i.keyname"
 ```
+
+***
+[Commit-v0.27](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.27)
+&lt; Commit-v0.28 &gt;
+[Commit-v0.29](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.29)
