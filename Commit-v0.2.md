@@ -151,6 +151,6 @@ A sample, fullstack, Python web application
 ```
 
 ***
-[Commit-v0.1](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.1)
+[Commit-v0.1](/PdxCodeGuild/FlaskApp-Tutorial/wiki/Commit-v0.1)
 | Commit-v0.2 |
-[Commit-v0.3](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.3)
+[Commit-v0.3](/PdxCodeGuild/FlaskApp-Tutorial/wiki/Commit-v0.3)
