@@ -43,3 +43,7 @@ Tutorial Sections and Branches are listed with brief descriptions in the [Table 
     * [MySQL Connector/Python Developer Guide](https://dev.mysql.com/doc/connector-python/en/)
     * [The Python Language Reference](https://docs.python.org/3.7/reference/index.html)
     * [Python Tips](http://book.pythontips.com/)
+
+***
+FlaskApp Tutorial &gt;
+[Table of Contents](/PdxCodeGuild/20180406-FlaskApp/wiki/TOC)
