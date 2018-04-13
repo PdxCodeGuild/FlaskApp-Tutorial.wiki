@@ -14,7 +14,7 @@
 
 ### File web/app/item/models.py MODIFIED
 * Reorder columns.
-```
+```python
  class ItemModel(db.Model):
      __tablename__ = 'item'
      id         = db.Column(db.BigInteger, autoincrement=True, primary_key=True)
@@ -28,7 +28,7 @@
 * Remove `item_text` from columns at `/admin/item/list`.
 * Remove data prefetch in `rows = rows.all()`.
 * Replace `rowcnt = len(rows)` with `rowcnt = rows.count()`.
-```
+```python
  @login_required
  def item_list():
      cols = ItemModel.__table__.columns.keys()
@@ -65,7 +65,7 @@
 
 ### File web/app/main/templates/base.html MODIFIED
 * Add calls to new `@app.context_processor`: `debug_queries()` and `current_datetime()`.
-```
+```html
  <div id="debuginfo"><pre>
  DEBUG:
 -{% if current_user.user_email %}LOGGED IN: {{ current_user.user_email }}{% else %}LOGGED OUT{% endif %}
@@ -85,7 +85,7 @@
 
 ### File web/app/static/css/flaskapp.css MODIFIED
 * Reorder sections
-```
+```css
  @charset "utf-8";
  
  /**
@@ -128,7 +128,7 @@
 
 ### File web/app/user/models.py MODIFIED
 * Reorder columns.
-```
+```python
 -    keyname    = db.Column(db.String(63), nullable=False, unique=True, index=True, default='')
 +    keyname    = db.Column(db.String(63), nullable=False, index=True, unique=True, default='')
 ```
@@ -136,7 +136,7 @@
 ### File web/app/user/views.py MODIFIED
 * Remove data prefetch in `rows = rows.all()`.
 * Replace `rowcnt = len(rows)` with `rowcnt = rows.count()`.
-```
+```python
      if S['limit'] > 0:
          rows = rows.limit(S['limit'])
  
@@ -153,7 +153,7 @@
 * Add `@app.context_processor` to create template functions.
 * Define function `current_datetime()`.
 * Define function `debug_queries()`.
-```
+```python
 +# Utility functions available within templates
 +@app.context_processor
 +def utility_processor():
@@ -168,3 +168,8 @@
 +        debug_queries=debug_queries, \
 +        )
 ```
+
+***
+[Commit-v0.26](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.26)
+&lt; Commit-v0.27 &gt;
+[Commit-v0.28](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.28)
