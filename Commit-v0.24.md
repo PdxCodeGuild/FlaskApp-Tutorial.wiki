@@ -25,7 +25,7 @@
 ### File web/app/__init__.py MODIFIED
 * Import and init `LoginManager`.
 * Create function `init_login_manager()` to collect configuration options.
-```
+```python
 +from flask_login import LoginManager
 
 ...
@@ -50,13 +50,13 @@
 ```
 
 ### File web/app/item/templates/item_create.html MODIFIED
-```
+```html
 -        <h3 class="condensed">Create Item</h3>
 +        <h3 class="condensed">Item</h3>
 ```
 
 ### File web/app/item/templates/item_edit.html MODIFIED
-```
+```html
  <!-- BLOCK: title -->
 -{% block title %}{{super()}} - Admin - Edit '{{ form.item.keyname }}'{% endblock %}
 +{% block title %}{{super()}} - Admin - Edit Item '{{ form.item.keyname }}'{% endblock %}
@@ -68,7 +68,7 @@
 ```
 
 ### File web/app/item/templates/item_view.html MODIFIED
-```
+```html
  <!-- BLOCK: title -->
 -{% block title %}{{super()}} - Admin - View '{{ item.keyname }}'{% endblock %}
 +{% block title %}{{super()}} - Admin - Item '{{ item.keyname }}'{% endblock %}
@@ -81,7 +81,7 @@
 
 ### File web/app/item/views.py MODIFIED
 * Restrict access to admin routes with login decorator `@login_required`.
-```
+```python
 +from flask_login import login_required
 
 ...
@@ -125,7 +125,7 @@
 ### File web/app/main/templates/base.html MODIFIED
 * Display `current_user.user_email` and Profile link if logged in.
 * Display Login link if not logged in.
-```
+```html
              <div id="header_right" class="col-md-4 text-right">
                  {% block header_right %}{% endblock %}
 +                {% if current_user.user_email %}
@@ -148,7 +148,7 @@
 ```
 
 ### File web/app/main/templates/navbar_main.html MODIFIED
-```
+```html
      <div class="collapse navbar-collapse" id="navbar-main-collapse">
        <ul class="nav navbar-nav">
          <!-- li class="active"><a href="#">Link <span class="sr-only">(current)</span></a></li -->
@@ -161,7 +161,7 @@
 
 ### File web/app/user/forms.py MODIFIED
 * Add `LoginForm` for use by route `/login`.
-```
+```python
 +class LoginForm(FlaskForm):
 +    next       = HiddenField('next')
 +    user_email = StringField('Email', validators=[InputRequired(),Length(1,255),Email()])
@@ -178,7 +178,7 @@
 * Import `login_manager`.
 * Create function for `@login_manager.user_loader`.
 * Create class methods `is_authenticated()`, `is_anonymous()`, `is_active()`, and `get_id()`.
-```
+```python
 -from .. import db
 +from .. import db, login_manager
  
@@ -211,13 +211,13 @@
 ```
 
 ### File web/app/user/templates/user_create.html MODIFIED
-```
+```html
 -        <h3 class="condensed">Create User</h3>
 +        <h3 class="condensed">User</h3>
 ```
 
 ### File web/app/user/templates/user_edit.html MODIFIED
-```
+```html
  <!-- BLOCK: title -->
 -{% block title %}{{super()}} - Admin - Edit '{{ form.user.keyname }}'{% endblock %}
 +{% block title %}{{super()}} - Admin - Edit User '{{ form.user.keyname }}'{% endblock %}
@@ -229,13 +229,13 @@
 ```
 
 ### File web/app/user/templates/user_index.html MODIFIED
-```
+```html
 -<p>This is public landing page for the User Module.</p>
 +<p>This is the public landing page for the User Module.</p>
 ```
 
 ### File web/app/user/templates/user_login.html ADDED
-```
+```html
 +{% extends "base.html" %}
 +
 +
@@ -294,7 +294,7 @@
 ```
 
 ### File web/app/user/templates/user_profile.html ADDED
-```
+```html
 +{% extends "base.html" %}
 +
 +
@@ -356,7 +356,7 @@
 ```
 
 ### File web/app/user/templates/user_view.html MODIFIED
-```
+```html
  <!-- BLOCK: title -->
 -{% block title %}{{super()}} - Admin - View '{{ user.keyname }}'{% endblock %}
 +{% block title %}{{super()}} - Admin - User '{{ user.keyname }}'{% endblock %}
@@ -371,7 +371,7 @@
 * Import `flask_login` functions.
 * Create routes `/login`, `/logout`, and `/profile`.
 * Restrict access to admin routes with login decorator `@login_required`.
-```
+```python
 -from flask import flash, redirect, render_template, request, session, url_for
 +from flask import abort, flash, redirect, render_template, request, session, url_for
 +from flask_login import current_user, login_required, login_user, logout_user
@@ -469,3 +469,8 @@
 +Werkzeug==0.14.1
 +WTForms==2.1
 ```
+
+***
+[Commit-v0.23](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.23)
+&lt; Commit-v0.24 &gt;
+[Commit-v0.25](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.25)
