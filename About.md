@@ -7,3 +7,8 @@ In the web domain, researching Pythonic solutions leads more or less directly to
 The project's initial requirement then was to create a robust, containerized, web accessible, Flask development environment.  In terms of scope, the goal was to manage a minimum of two modular, related data objects with CRUD operations for all fields.  [MySQL](https://dev.mysql.com/doc/refman/5.7/en/) was selected later for the storage layer, and [Boostrap](https://getbootstrap.com/docs/3.3/) with [JQuery](http://jquery.com) was selected for the presentation layer.  (As a challenge while following the tutorial, [PostgreSQL](https://www.postgresql.org) or [Mongo](https://docs.mongodb.com/manual/) could substitute for the database, or a different materialized CSS framework could substitute for Bootstrap.)
 
 Prototype development spanned January and most of February.  Then, with a working demo in hand, I started over.  This process - slowly rebuilding and carefully logging each step - provided the bulk of the tutorial.  The result, I think, is a solid 2nd or 3rd iteration of the Flask pattern, still grounded in fundamentals, but laid out and ready for improvements and extensions.
+
+***
+[Table of Contents](/PdxCodeGuild/20180406-FlaskApp/wiki/TOC)
+&lt; About &gt;
+[Commit-v0.1](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.1)
