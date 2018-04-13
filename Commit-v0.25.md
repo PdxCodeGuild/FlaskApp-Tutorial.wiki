@@ -13,7 +13,7 @@
 
 ## File mysql/scripts/tables.sql MODIFIED
 * Add columns to user database table.
-```
+```sql
      `keyname`       varchar(63)     NOT NULL,
      `user_email`    varchar(255)    DEFAULT NULL,
      `user_pass`     varchar(255) 	DEFAULT NULL,
@@ -35,14 +35,14 @@
 ```
 
 ### File web/app/item/views.py MODIFIED
-```
+```python
 -from flask import flash, redirect, render_template, request, session, url_for
 +from flask import abort, flash, redirect, render_template, request, session, url_for
 ```
 
 ### File web/app/user/forms.py MODIFIED
 * Add columns to `EditUserForm`.
-```
+```python
      user_email = StringField('Email', validators=[InputRequired(),Length(1,63),Email(),validate_usermail], filters=[filter_useremail])
      password   = PasswordField('Password', validators=[EqualTo('password2',message="Passwords must match.")])
      password2  = PasswordField('Confirm Password')
@@ -56,7 +56,7 @@
 ### File web/app/user/models.py MODIFIED
 * Add columns to `UserModel`.
 * Create method for incrementing `cnt_login` and updating `mod_login`.
-```
+```python
 +from datetime import datetime
 
 ...
@@ -93,7 +93,7 @@
 
 ### File web/app/user/templates/user_edit.html MODIFIED
 * Add columns (display only) to the template for `EditUserForm`.
-```
+```html
  </form>
  
 +{{ form.cnt_login.label }} : {{ form.cnt_login.data }}<br/>
@@ -107,7 +107,7 @@
 ### File web/app/user/views.py MODIFIED
 * Add `user.update_mod_login()` to route `/login`.
 * Remove non-editable form fields prior to update.
-```
+```python
      form = LoginForm(user)
      if form.validate_on_submit():
          user = UserModel.query.filter_by(user_email=form.user_email.data).first()
@@ -131,3 +131,8 @@
 +    del form.mod_create, form.mod_update
      if form.validate_on_submit():
 ```
+
+***
+[Commit-v0.24](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.24)
+&lt; Commit-v0.25 &gt;
+[Commit-v0.26](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.26)
