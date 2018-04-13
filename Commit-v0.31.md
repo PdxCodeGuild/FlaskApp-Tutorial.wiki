@@ -353,7 +353,6 @@
 +    USER_ROLE_VIEW = 1
 +    USER_ROLE_EDIT = 2
 +    USER_ROLE_ADMIN = 4
-+
 ```
 
 ***
