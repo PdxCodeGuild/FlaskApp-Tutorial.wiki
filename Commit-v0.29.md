@@ -19,7 +19,7 @@
 ### File web/app/__init__.py MODIFIED
 * Register API module with Flask Blueprint.
 * All API routes begin with `/api`.
-```
+```python
 +    from .api import api as api_blueprint
 +    app.register_blueprint(api_blueprint, url_prefix='/api')
 ```
@@ -28,7 +28,7 @@
 * Initialize API module.
 * Import `authentication` and `errors` for access control.
 * Import `item` and `user` for output routes.
-```
+```python
 +from flask import Blueprint
 +
 +api = Blueprint('api', __name__, template_folder='templates')
@@ -42,7 +42,7 @@
 * `verify_password()` leverages the existing `verify_password()` method in `UserModel`.
 * `auth_error()` calls the `unauthorized()` method in `errors.py`.
 * `before_request()` checks that current user exists and is active, or calls the `forbidden()` method in `errors.py`.
-```
+```python
 +from flask import g
 +from flask_httpauth import HTTPBasicAuth
 +from ..user.models import UserModel
@@ -76,7 +76,7 @@
 
 ### File web/app/api/errors.py ADDED
 * Generate JSON responses for `unauthorized` and `forbidden` errors.
-```
+```python
 +from flask import jsonify, request
 +
 +def unauthorized(message):
@@ -99,7 +99,7 @@
 ### File web/app/api/item.py ADDED
 * Create route `/item/` to return all items in JSON format.
 * Create route `/item/<int:id>/` to return single item in JSON format.
-```
+```python
 +from flask import jsonify
 +from .. import db
 +from ..item.models import ItemModel
@@ -120,7 +120,7 @@
 ### File web/app/api/user.py ADDED
 * Create route `/user/` to return all users in JSON format.
 * Create route `/user/<int:id>/` to return single user in JSON format.
-```
+```python
 +from flask import jsonify
 +from .. import db
 +from ..user.models import UserModel
@@ -140,7 +140,7 @@
 
 ### File web/app/item/models.py MODIFIED
 * Activate some API urls within `to_json()`.
-```
+```python
      def to_json(self):
          json_item = {
 -            #'url': url_for('api.get_item', id=self.id),
@@ -159,7 +159,7 @@
 ```
 
 ### File web/app/item/views.py MODIFIED
-```
+```python
  from flask_login import current_user, login_required
  from jinja2 import TemplateNotFound
  from .. import db, flash_errors
@@ -174,7 +174,7 @@
 
 ### File web/app/user/models.py MODIFIED
 * Activate some API urls within `to_json()`.
-```
+```python
      def to_json(self):
          json_user = {
 -            #'url': url_for('api.get_user', id=self.id),
@@ -189,7 +189,7 @@
 
 ### File web/flaskapp.py MODIFIED
 * Update the `page_not_found()` function to return JSON for bad API requests.
-```
+```python
 -from flask import current_app, flash, render_template
 +from flask import current_app, flash, jsonify, render_template, request
 
@@ -215,3 +215,8 @@
 +Flask-HTTPAuth==3.2.3
  Flask-Login==0.4.1
 ```
+
+***
+[Commit-v0.28](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.28)
+&lt; Commit-v0.29 &gt;
+[Commit-v0.30](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.30)
