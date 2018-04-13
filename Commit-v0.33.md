@@ -22,7 +22,7 @@
 
 ### File mysql/scripts/seeddata.sql MODIFIED
 * Add `item_status` column to test data.
-```
+```sql
  DELETE FROM `item`;
 -INSERT INTO `item` (keyname,item_title,item_text) VALUES ("one","One","One here");
 -INSERT INTO `item` (keyname,item_title,item_text) VALUES ("two","Two","Two here");
@@ -41,7 +41,7 @@
 
 ### File mysql/scripts/tables.sql MODIFIED
 * Rename `active` column as `item_status`.
-```
+```sql
  DROP TABLE IF EXISTS `item`;
  CREATE TABLE `item` (
      `id`            bigint(20)      NOT NULL AUTO_INCREMENT,
@@ -61,7 +61,7 @@
 ### File web/app/decorators.py MODIFIED
 * Remove previous `status` string param.
 * Create new `item_status` integer param.
-```
+```python
                  logging.debug('create session[%s]' % (session_key))
                  session[session_key] = { \
 -                    'itemcnt'   : 0, \
@@ -112,7 +112,7 @@
 ### File web/app/item/forms.py MODIFIED
 * Replace `active` BooleanField with `item_status` SelectField.
 * Populate select options in `__init__()` using `current_app.config['ITEM_STATUS']` and related values.
-```
+```python
 +from flask import current_app
 
 ...
@@ -152,7 +152,7 @@
 
 ### File web/app/item/models.py MODIFIED
 * Replace `active` boolean column with `item_status` integer column.
-```
+```python
  class ItemModel(db.Model):
      __tablename__ = 'item'
 -    id         = db.Column(db.BigInteger, autoincrement=True, primary_key=True)
@@ -229,7 +229,7 @@
 ### File web/app/item/templates/item_edit.html MODIFIED
 * Update panel display according to `item.item_status` values.
 * Replace `active` form elements with `item_status` elements.
-```
+```html
 -<div id="item_edit_panel" class="panel {% if form.active.data %}panel-info{% else %}panel-warning{% endif %}">
 +<div id="item_edit_panel" class="panel {%
 +        if form.item_status.data == config['ITEM_STATUS_APPROVED'] %}panel-success{%
@@ -252,7 +252,7 @@
 * Replace `All` | `Active` | `Inactive` links with `All` | `Draft` | `Completed` | `Approved` | `Hidden` dropdown menu.
 * Translate `item_status` integer to proper display values.
 * Replace `active` | `inactive` actions with `approved` | `completed` | `draft` | `hidden`.
-```
+```html
  <tr>
  <td>
 -    [ <a href="{{ url_for('.item_create') }}">Create Item</a> ]
@@ -324,7 +324,7 @@
 ### File web/app/item/templates/item_view.html MODIFIED
 * Update panel display according to `item.item_status` values.
 * Translate `item_status` integer to proper display value.
-```
+```html
 -<div id="item_list_panel" class="panel {% if item.active %}panel-info{% else %}panel-warning{% endif %}">
 +<div id="item_list_panel" class="panel {%
 +        if item.item_status == config['ITEM_STATUS_APPROVED'] %}panel-success{%
@@ -358,7 +358,7 @@
 ### File web/app/item/views.py MODIFIED
 * Update `item_action()` function for `approved`, `completed`, `draft` and `hidden` actions.
 * Update `rows.filter()` within `item_list()` function to use `item_status` value.
-```
+```python
 -from flask import abort, flash, redirect, render_template, request, session, url_for
 +from flask import abort, current_app, flash, redirect, render_template, request, session, url_for
 
@@ -418,7 +418,7 @@
 
 ### File web/app/user/forms.py MODIFIED
 * Force `user_role` form values to be integers, so they are integers everywhere.
-```
+```python
  class EditUserForm(FlaskForm):
      id         = HiddenField('id')
      keyname    = StringField('Username', validators=[InputRequired(),Length(2,63),validate_username], filters=[filter_username])
@@ -444,7 +444,7 @@
 ```
 
 ### File web/app/user/templates/user_edit.html MODIFIED
-```
+```html
 -<div id="item_edit_panel" class="panel {%
 -        if form.user_role.data == config['USER_ROLE_ADMIN']|string %}panel-success{%
 -        elif form.user_role.data == config['USER_ROLE_NONE']|string %}panel-danger{%
@@ -457,7 +457,7 @@
 
 ### File web/app/user/templates/user_list.html MODIFIED
 * Update `action` menu for `admin`, `edit`, `view` and `none` actions.
-```
+```html
 -<div id="item_list_panel" class="panel panel-info">
 +<div id="user_list_panel" class="panel panel-info">
 
@@ -476,14 +476,14 @@
 ```
 
 ### File web/app/user/templates/user_view.html MODIFIED
-```
+```html
 -<div id="item_list_panel" class="panel {%
 +<div id="user_list_panel" class="panel {%
 ```
 
 ### File web/app/user/views.py MODIFIED
 * Update `user_action()` for `admin`, `edit`, `view` and `none` actions.
-```
+```python
 -        flash('Invalid username or password','warning')
 +        flash('Invalid username or password','danger')
 
@@ -541,7 +541,7 @@
 
 ### File web/config.py MODIFIED
 * Create constants for `item_status` values and display strings.
-```
+```python
 +    # item.item_status
 +    ITEM_STATUS_HIDDEN = 0
 +    ITEM_STATUS_DRAFT = 1
@@ -554,3 +554,8 @@
 +        ITEM_STATUS_APPROVED: 'Approved',
 +    }
 ```
+
+***
+[Commit-v0.32](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.32)
+&lt; Commit-v0.33 &gt;
+[Commit-v0.34](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.34)
