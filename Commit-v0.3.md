@@ -48,5 +48,5 @@
 
 ***
 [Commit-v0.2](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.2)
-&lt; Commit-v0.3 &gt;
+| Commit-v0.3 |
 [Commit-v0.4](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.4)
