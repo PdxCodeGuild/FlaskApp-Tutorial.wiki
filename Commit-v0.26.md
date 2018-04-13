@@ -22,7 +22,7 @@
 * Create table `user` prior to table `item`.
 * Add column `owner_id` to table `item`.
 * Add `FOREIGN KEY ('owner_id') REFERENCES user('id')` to table `item`.
-```
+```sql
  -- -------------------------------------------- --
 --- item
 --- -------------------------------------------- --
@@ -83,7 +83,7 @@
 * Add `owner_id` element to `EditItemForm`.
 * `choices` is populated by the view `/admin/item/edit/`.
 * `coerce=int` converts id values to integers prior to the update.
-```
+```python
      mod_update = DateTimeField('Item Updated')
 +    owner_id   = SelectField('Item Owner', choices=[], coerce=int)
      submit     = SubmitField('Update Item')
@@ -93,7 +93,7 @@
 * Add utility function `get_owner_id_choices()` to populate `choices` for `EditItemForm.owner_id`.
 * Add column `ItemModel.owner_id`, specified as a `ForeignKey`.
 * Add `relationship` for `ItemModel.owner` to join the `UserModel` on `item.owner_id = user.id`.
-```
+```python
  from flask import url_for
  from datetime import datetime
  from .. import db
@@ -133,7 +133,7 @@
 ### File web/app/item/templates/item_edit.html MODIFIED
 * Place `EditItemForm.owner_id` within the template `item_edit.html`.
 * Switch panel style per `item.active` status.
-```
+```html
 -<div id="item_edit_panel" class="panel panel-info">
 +<div id="item_edit_panel" class="panel {% if form.active.data %}panel-info{% else %}panel-warning{% endif %}">
 
@@ -148,7 +148,7 @@
 
 ### File web/app/item/templates/item_list.html MODIFIED
 * Replace display of `item.owner_id` with `item.owner.keyname`.
-```
+```html
 -    {{ col }}
 +    {% if col == 'owner_id' %}Owner{% else %}{{ col }}{% endif %}
 
@@ -170,7 +170,7 @@
 * Use `item.owner_id` to link associated `user.id`.
 * Use `item.owner` to display associated `user.keyname` and `user.user_email`.
 * Switch panel style per `item.active` status.
-```
+```html
 -<div id="item_list_panel" class="panel panel-info">
 +<div id="item_list_panel" class="panel {% if item.active %}panel-info{% else %}panel-warning{% endif %}">
 
@@ -195,7 +195,7 @@
 * Populate owner `choices` for `EditItemForm` via `form.owner_id.choices = get_owner_id_choices()`.
 * Update sorting options in `item_list()` to accommodate `owner` relationship column.
 * Update test function `hello_orm()` to reflect possible `join(UserModel)`.
-```
+```python
 -from flask_login import login_required
 +from flask_login import current_user, login_required
 
@@ -298,7 +298,7 @@
 * Add `db.relationship()` notes.
 * Insure proper init of `UserModel.cnt_login`.
 * Add `items_count` to JSON representation, using the `items` relationship.
-```
+```python
  from .. import db, login_manager
 +#from ..item.models import ItemModel
  
@@ -338,14 +338,14 @@
 
 ### File web/app/user/templates/user_edit.html MODIFIED
 * Switch panel style per `user.active` status.
-```
+```html
 -<div id="item_edit_panel" class="panel panel-info">
 +<div id="item_edit_panel" class="panel {% if form.active.data %}panel-info{% else %}panel-warning{% endif %}">
 ```
 
 ### File web/app/user/templates/user_profile.html MODIFIED
 * Switch panel style per `user.active` status.
-```
+```html
 -<div id="item_list_panel" class="panel panel-info">
 +<div id="item_list_panel" class="panel {% if user.active %}panel-info{% else %}panel-warning{% endif %}">
 ```
@@ -353,7 +353,7 @@
 ### File web/app/user/templates/user_view.html MODIFIED
 * Display list of Items owned by this user.
 * Switch panel style per `user.active` status.
-```
+```html
 -<div id="item_list_panel" class="panel panel-info">
 +<div id="item_list_panel" class="panel {% if user.active %}panel-info{% else %}panel-warning{% endif %}">
 
@@ -373,13 +373,18 @@
 
 ### File web/app/user/views.py MODIFIED
 * Add `cnt_login` and `mod_login` to list of fields not updated in `user_edit()`.
-```
+```python
 -    del form.mod_create, form.mod_update
 +    del form.cnt_login, form.mod_login, form.mod_create, form.mod_update
 ```
 
 ### File web/flaskapp.py MODIFIED
 * Add testing note to `hello_db()` re possible `item-to-user` join.
-```
+```python
 +    #stmt = "select * from user join item on user.id=item.owner_id"
 ```
+
+***
+[Commit-v0.25](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.25)
+&lt; Commit-v0.26 &gt;
+[Commit-v0.27](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.27)
