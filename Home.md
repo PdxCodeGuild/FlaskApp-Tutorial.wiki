@@ -1,6 +1,6 @@
 ## Getting Started
 
-To begin the FlaskApp Tutorial you will need to install [Docker](https://www.docker.com/community-edition).  Then create a new project folder, and add the four files described in [Commit-v0.1](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.1).  Finally, from the root of your new project issue the following shell command:
+To begin the FlaskApp Tutorial you will need to install [Docker](https://www.docker.com/community-edition).  Then create a new project folder, and add the four files described in [Commit-v0.1](/PdxCodeGuild/FlaskApp-Tutorial/wiki/Commit-v0.1).  Finally, from the root of your new project issue the following shell command:
 
 ```
 docker-compose up --build
@@ -10,14 +10,14 @@ When it's working, pointing your browser at [http://localhost:5000](http://local
 
 You can browse the code files on [github.com](/PdxCodeGuild/20180406-FlaskApp), of course, but you can also download the source code, for instance to more easily compare your version of the application with the original.
 ```
-git clone https://github.com/PdxCodeGuild/20180406-FlaskApp.git flaskapp_orig
+git clone https://github.com/PdxCodeGuild/FlaskApp-Tutorial.git flaskapp_orig
 cd flaskapp_orig
 git checkout v0.1
 cd ..
 diff -rq flaskapp_new flaskapp_orig
 ```
 
-Tutorial Sections and Branches are listed with brief descriptions in the [Table of Contents](/PdxCodeGuild/20180406-FlaskApp/wiki/TOC).  They are also listed at the right for quick access as you move between versions.
+Tutorial Sections and Branches are listed with brief descriptions in the [Table of Contents](/PdxCodeGuild/FlaskApp-Tutorial/wiki/TOC).  They are also listed at the right for quick access as you move between versions.
 
 
 ## References
@@ -46,4 +46,4 @@ Tutorial Sections and Branches are listed with brief descriptions in the [Table 
 
 ***
 FlaskApp Tutorial | 
-[Table of Contents](/PdxCodeGuild/20180406-FlaskApp/wiki/TOC)
+[Table of Contents](/PdxCodeGuild/FlaskApp-Tutorial/wiki/TOC)
