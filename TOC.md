@@ -88,4 +88,6 @@ Refactor item.active as item.item_status
 * [Commit-v0.34](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.34) -
 Colors per user_role or item_status added to /list routes
 
-### API Module, AJAX and HTML
+### TODO
+* API Module, AJAX and HTML
+* Public Search
