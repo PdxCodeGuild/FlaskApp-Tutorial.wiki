@@ -13,7 +13,7 @@
 ### File web/app/api/authentication.py MODIFIED
 * Extend `verify_password()` to call `UserModel.verify_auth_token(login)` if `password` is empty.
 * Create route `/token` to return 1-hour authorization tokens.
-```
+```python
 -from flask import g
 +from flask import g, jsonify
 
@@ -50,7 +50,7 @@
 * Base route `/api/item/` returns items owned by the `current_user`.
 * New route `/api/item/list/` returns all items, regardless of `owner`.
 * New routes `/api/item/<int:id>/owner/` and `/api/item/<int:id>/editor/` return the item's related users.
-```
+```python
 -from flask import jsonify
 +from flask import g, jsonify
  from .. import db
@@ -98,7 +98,7 @@
 * New route `/api/user/list/` returns all users.
 * New route `/api/user/<int:id>/item/owner/` returns items owned by this user.
 * New route `/api/user/<int:id>/item/editor/` returns items editable by this user.
-```
+```python
 -from flask import jsonify
 +from flask import g, jsonify
  from .. import db
@@ -144,7 +144,7 @@
 
 ### File web/app/item/models.py MODIFIED
 * Return absolute paths in JSON urls via the `_external=True` option to `url_for()`.
-```
+```python
      def to_json(self):
          json_item = {
 -            'url': url_for('api.get_item', id=self.id),
@@ -167,7 +167,7 @@
 * Create method `generate_auth_token()` using `TimedJSONWebSignatureSerializer`.
 * Create reciprocal method `verify_auth_token()`.
 * Return absolute paths in JSON urls via the `_external=True` option to `url_for()`.
-```
+```python
  import logging
 -from flask import url_for
 +from flask import current_app, url_for
@@ -209,3 +209,8 @@
          }
          return json_user
 ```
+
+***
+[Commit-v0.29](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.29)
+&lt; Commit-v0.30 &gt;
+[Commit-v0.31](/PdxCodeGuild/20180406-FlaskApp/wiki/Commit-v0.31)
