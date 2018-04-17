@@ -1,5 +1,5 @@
 
-**[v0.32](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.31...v0.32) -
+**[v0.32](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.31...v0.32?diff=split) -
 Refactor user.user_role value/display constants**
 
 ***
