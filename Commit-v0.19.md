@@ -1,5 +1,5 @@
 
-**[v0.19](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.18...v0.19) -
+**[v0.19](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.18...v0.19?diff=split) -
 Move item_list() options to session**
 
 ***
