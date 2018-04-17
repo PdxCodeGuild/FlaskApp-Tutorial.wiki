@@ -1,5 +1,6 @@
 
-**Link ItemModel to UserMode with item.owner_id**
+**[v0.26](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.25...v0.26) -
+Link ItemModel to UserMode with item.owner_id**
 
 ***
 
