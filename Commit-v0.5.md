@@ -1,5 +1,5 @@
 
-**[v0.5](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.4...v0.5) -
+**[v0.5](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.4...v0.5?diff=split) -
 AppConfig: DevelopmentConfig, TestingConfig, ProductionConfig, ENV FLASK_CONFIG**
 
 ***
