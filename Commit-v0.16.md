@@ -1,5 +1,5 @@
 
-**[v0.16](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.15...v0.16) -
+**[v0.16](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.15...v0.16?diff=split) -
 Item fields (active,item_title,item_text,mod_update), Delete Item confirmation**
 
 ***
