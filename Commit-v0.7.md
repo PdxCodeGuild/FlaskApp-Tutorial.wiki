@@ -1,5 +1,5 @@
 
-**[v0.7](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.6...v0.7) -
+**[v0.7](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.6...v0.7?diff=split) -
 Blueprint modules: main, item**
 
 ***
