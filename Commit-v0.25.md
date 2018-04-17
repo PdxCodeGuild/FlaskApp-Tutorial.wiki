@@ -1,5 +1,5 @@
 
-**[v0.25](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.24...v0.25) -
+**[v0.25](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.24...v0.25?diff=split) -
 Add User columns: cnt_login, mod_login, mod_create, mod_update**
 
 ***
