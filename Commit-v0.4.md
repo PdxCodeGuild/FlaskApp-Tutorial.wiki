@@ -1,5 +1,5 @@
 
-**[v0.4](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.3...v0.4) -
+**[v0.4](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.3...v0.4?diff=split) -
 app.create_app(), AppConfig, RUN apk add tzdata**
 
 ***
