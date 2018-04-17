@@ -1,5 +1,6 @@
 
-**API Module: Token-Based Auth, upgrade /api/item and /api/user**
+**[v0.30](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.29...v0.30) -
+API Module: Token-Based Auth, upgrade /api/item and /api/user**
 
 ***
 
