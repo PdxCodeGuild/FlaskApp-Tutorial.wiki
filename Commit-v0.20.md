@@ -1,5 +1,5 @@
 
-**[v0.20](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.19...v0.20) -
+**[v0.20](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.19...v0.20?diff=split) -
 Create decorator for item_list() options**
 
 ***
