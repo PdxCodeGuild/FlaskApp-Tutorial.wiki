@@ -1,5 +1,6 @@
 
-**Colors per user_role or item_status added to /list routes**
+**[v0.34](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.33...v0.34) -
+Colors per user_role or item_status added to /list routes**
 
 ***
 
