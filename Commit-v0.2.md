@@ -1,5 +1,6 @@
 
-**start.sh, stop.sh, entrypoint.sh, gunicorn-access.log, gunicorn-errors.log, volumes, .gitignore**
+**[v0.2](/PdxCodeGuild/FlaskApp-Tutorial/tree/v0.2) -
+start.sh, stop.sh, entrypoint.sh, gunicorn-access.log, gunicorn-errors.log, volumes, .gitignore**
 
 ***
 
