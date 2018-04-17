@@ -6,9 +6,9 @@ Refine decorator login_required() as role_required(role)**
 
 ### Files changed (4)
 * +1 -0 **[M]** [**web/app/__init__.py**](#file-webappinitpy-modified)
-* +21 -1 **[M]** [**web/app/decorators.py**](#file-webappdecoratorspy-modified)
-* +20 -18 **[M]** [**web/app/item/views.py**](#file-webappitemviewspy-modified)
-* +15 -17 **[M]** [**web/app/user/views.py**](#file-webappuserviewspy-modified)
+* +22 -1 **[M]** [**web/app/decorators.py**](#file-webappdecoratorspy-modified)
+* +19 -18 **[M]** [**web/app/item/views.py**](#file-webappitemviewspy-modified)
+* +14 -16 **[M]** [**web/app/user/views.py**](#file-webappuserviewspy-modified)
 
 ### File web/app/__init__.py MODIFIED
 * Because `decorators.role_required(role)` uses config values as argument defaults, but `current_app.config` doesn't exist...
