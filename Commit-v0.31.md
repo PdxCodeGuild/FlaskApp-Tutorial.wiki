@@ -1,5 +1,6 @@
 
-**Convert user.active to user.user_role**
+**[v0.31](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.30...v0.31) -
+Convert user.active to user.user_role**
 
 ***
 
