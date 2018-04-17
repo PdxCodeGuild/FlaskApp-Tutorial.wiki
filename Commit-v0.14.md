@@ -1,5 +1,5 @@
 
-**[v0.14](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.13...v0.14) -
+**[v0.14](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.13...v0.14?diff=split) -
 List Items (/admin/item/list) and View Item (/admin/item/view/<int:id>)**
 
 ***
