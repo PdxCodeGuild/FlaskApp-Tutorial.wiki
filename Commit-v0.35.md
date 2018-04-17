@@ -10,8 +10,8 @@
 * +15 -17 **[M]** [**web/app/user/views.py**](#file-webappuserviewspy-added)
 
 ### File web/app/__init__.py MODIFIED
-* Because decorators.role_required() uses config values as argument defaults, but current_app.config doesn't exist...
-* Expose AppConfig values outside of request context.
+* Because `decorators.role_required(role)` uses config values as argument defaults, but `current_app.config` doesn't exist...
+* Expose `AppConfig` values outside of request context.
 ```
  bootstrap = Bootstrap()
  db = SQLAlchemy()
@@ -20,22 +20,23 @@
 ```
 
 ### File web/app/decorators.py MODIFIED
-* New decorator @role_required() created to refine standard @login_required(role).
-* role parameter is one of USER_ROLE_NONE, USER_ROLE_VIEW, USER_ROLE_EDIT or USER_ROLE_ADMIN.
-* Call login_manager.unauthorized() if no user.
-* Call login_manager.needs_refresh() if user's current role is too low. (FIX THIS: redirect to 'Contact Your Admin' page)
+* New decorator `@role_required(role)` created to refine standard `@login_required()`.
+* `role` parameter is one of `USER_ROLE_NONE`, `USER_ROLE_VIEW`, `USER_ROLE_EDIT` or `USER_ROLE_ADMIN`.
+* Call `login_manager.unauthorized()` if no user.
+* Call `login_manager.needs_refresh()` if user's current role is too low. (FIX THIS: redirect to 'Contact Your Admin' page)
 * Otherwise, let the function continue.
 ```
  from flask import request, session
 -from . import db
 +from flask_login import current_user
-+from . import config_default, db, login_manager
++from . import config_default as CONFIG
++from . import db, login_manager
 
 ...
  
 +# check current user_role >= requested role
 +# if not logged in return unauthorized() ; if not allowed: return needs_refresh()
-+def role_required( role=getattr(config_default,'USER_ROLE_VIEW') ):
++def role_required( role=CONFIG.USER_ROLE_VIEW ):
 +    def _decorator(f):
 +        @wraps(f)
 +        def _decorated(*args, **kwargs):
@@ -45,15 +46,15 @@
 +            if current_user.user_role < role:
 +                logging.info('role_required( %s < %s ) - needs_refresh' % (current_user.user_role,role))
 +                return login_manager.needs_refresh()
-+            logging.debug('role_required( %s >= %s )' % (config_default.USER_ROLE[current_user.user_role],config_default.USER_ROLE[role]))
++            logging.debug('role_required( %s >= %s )' % (CONFIG.USER_ROLE[current_user.user_role],CONFIG.USER_ROLE[role]))
 +            return f(*args, **kwargs)
 +        return _decorated
 +    return _decorator
 ```
 
 ### File web/app/item/views.py MODIFIED
-* Import role_required decorator and CONFIG object.
-* Replace @login_required with @role_required(CONFIG.USER_ROLE_EDIT).
+* Import `role_required` decorator and `CONFIG` object.
+* Replace `@login_required` with `@role_required(CONFIG.USER_ROLE_EDIT)`.
 ```
 +from .. import config_default as CONFIG
  from .. import db, flash_errors
@@ -140,9 +141,9 @@
 ```
 
 ### File web/app/user/views.py MODIFIED
-* Import role_required decorator and CONFIG object.
-* Replace @login_required with @role_required(CONFIG.USER_ROLE_EDIT).
-* For /admin/user/delete/<int:id> restrict to @role_required(CONFIG.USER_ROLE_ADMIN)
+* Import `role_required` decorator and `CONFIG` object.
+* Replace `@login_required` with `@role_required(CONFIG.USER_ROLE_EDIT)`.
+* For `/admin/user/delete/<int:id>` restrict access to `@role_required(CONFIG.USER_ROLE_ADMIN)`.
 ```
 +from .. import config_default as CONFIG
  from .. import db, flash_errors
@@ -232,4 +233,4 @@
 ***
 [Commit-v0.34](/PdxCodeGuild/FlaskApp-Tutorial/wiki/Commit-v0.34)
 | Commit-v0.35 |
-[Commit-v0.36](/PdxCodeGuild/FlaskApp-Tutorial/wiki/Commit-v0.36)
+[Commit-v0.36]
