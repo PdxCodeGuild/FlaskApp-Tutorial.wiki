@@ -1,5 +1,5 @@
 
-**[v0.35](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.34...v0.35) -
+**[v0.35](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.34...v0.35?diff=split) -
 Refine decorator login_required() as role_required(role)**
 
 ***
