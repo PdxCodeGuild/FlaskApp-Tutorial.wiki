@@ -1,5 +1,6 @@
 
-**app.init_logging(), LOG_FILE, LOG_LEVEL, logging.info()**
+**[v0.6](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.5...v0.6) -
+app.init_logging(), LOG_FILE, LOG_LEVEL, logging.info()**
 
 ***
 
