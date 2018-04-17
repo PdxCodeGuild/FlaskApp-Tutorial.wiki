@@ -1,5 +1,5 @@
 
-**[v0.23](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.22...v0.23) -
+**[v0.23](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.22...v0.23?diff=split) -
 Add fields user_email and user_pass**
 
 ***
