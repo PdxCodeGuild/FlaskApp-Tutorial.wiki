@@ -1,5 +1,5 @@
 
-**[v0.34](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.33...v0.34) -
+**[v0.34](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.33...v0.34?diff=split) -
 Colors per user_role or item_status added to /list routes**
 
 ***
