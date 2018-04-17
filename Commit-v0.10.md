@@ -1,5 +1,5 @@
 
-**[v0.10](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.9...v0.10) -
+**[v0.10](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.9...v0.10?diff=split) -
 Flask-Bootstrap, base.html, navbar_main.html**
 
 ***
