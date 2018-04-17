@@ -1,5 +1,5 @@
 
-**[v0.11](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.10...v0.11) -
+**[v0.11](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.10...v0.11?diff=split) -
 utils.flashed_messages() added to base.html, 403.html, 404.html, 410.html**
 
 ***
