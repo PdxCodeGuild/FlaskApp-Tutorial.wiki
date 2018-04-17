@@ -1,5 +1,6 @@
 
-**Move item_list() options to session**
+**[v0.19](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.18...v0.19) -
+Move item_list() options to session**
 
 ***
 
