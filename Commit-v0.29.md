@@ -1,5 +1,5 @@
 
-**[v0.29](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.28...v0.29) -
+**[v0.29](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.28...v0.29?diff=split) -
 API module, Flask-HTTPAuth**
 
 ***
