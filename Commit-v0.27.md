@@ -1,5 +1,6 @@
 
-**@app.context_processor: current_datetime(), debug_queries()**
+**[v0.27](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.26...v0.27) -
+@app.context_processor: current_datetime(), debug_queries()**
 
 ***
 
