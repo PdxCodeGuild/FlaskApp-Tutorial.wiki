@@ -87,6 +87,8 @@ Refactor user.user_role value/display constants
 Refactor item.active as item.item_status
 * [Commit-v0.34](/PdxCodeGuild/FlaskApp-Tutorial/wiki/Commit-v0.34) -
 Colors per user_role or item_status added to /list routes
+* [Commit-v0.35](/PdxCodeGuild/FlaskApp-Tutorial/wiki/Commit-v0.35) -
+Refine decorator login_required() as role_required(role)
 
 ### TODO
 * API Module, AJAX and HTML
