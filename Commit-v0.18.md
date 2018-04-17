@@ -1,5 +1,5 @@
 
-**[v0.18](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.17...v0.18) -
+**[v0.18](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.17...v0.18?diff=split) -
 Init item_list() options for ItemModel filter,sort,paginate**
 
 ***
