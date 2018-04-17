@@ -1,5 +1,6 @@
 
-**Many-to-many link through ItemUserModel and new item_user table**
+**[v0.28](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.27...v0.28) -
+Many-to-many link through ItemUserModel and new item_user table**
 
 ***
 
