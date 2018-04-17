@@ -1,5 +1,6 @@
 
-**utils.flashed_messages() added to base.html, 403.html, 404.html, 410.html**
+**[v0.11](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.10...v0.11) -
+utils.flashed_messages() added to base.html, 403.html, 404.html, 410.html**
 
 ***
 
