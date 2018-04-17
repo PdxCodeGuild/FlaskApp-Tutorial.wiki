@@ -1,5 +1,6 @@
 
-**Hello DB: MySQL service, Flask-SQLAlchemy, MySQL-Connector-Python**
+**[v0.12](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.11...v0.12) -
+Hello DB: MySQL service, Flask-SQLAlchemy, MySQL-Connector-Python**
 
 ***
 
