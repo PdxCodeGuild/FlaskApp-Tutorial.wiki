@@ -1,5 +1,5 @@
 
-**[v0.24](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.23...v0.24) -
+**[v0.24](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.23...v0.24?diff=split) -
 Flask-Login: update UserModel, add /login and /profile, decorate routes with @login_required**
 
 ***
