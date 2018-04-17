@@ -1,5 +1,6 @@
 
-**Blueprint modules: main, item**
+**[v0.7](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.6...v0.7) -
+Blueprint modules: main, item**
 
 ***
 
