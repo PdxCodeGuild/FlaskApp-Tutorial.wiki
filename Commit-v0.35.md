@@ -1,5 +1,6 @@
 
-**Refine decorator login_required() as role_required(role)**
+**[v0.35](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.34...v0.35) -
+Refine decorator login_required() as role_required(role)**
 
 ***
 
