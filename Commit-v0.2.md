@@ -1,5 +1,5 @@
 
-**[v0.2](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.1...v0.2) -
+**[v0.2](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.1...v0.2?diff=split) -
 start.sh, stop.sh, entrypoint.sh, gunicorn-access.log, gunicorn-errors.log, volumes, .gitignore**
 
 ***
