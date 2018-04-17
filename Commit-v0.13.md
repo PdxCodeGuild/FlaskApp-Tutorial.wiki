@@ -1,5 +1,5 @@
 
-**[v0.13](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.12...v0.13) -
+**[v0.13](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.12...v0.13?diff=split) -
 ItemModel, hello_orm()**
 
 ***
