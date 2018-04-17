@@ -1,5 +1,5 @@
 
-**[v0.8](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.7...v0.8) -
+**[v0.8](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.7...v0.8?diff=split) -
 render_template("hello.html", message=message)**
 
 ***
