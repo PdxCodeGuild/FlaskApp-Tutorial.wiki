@@ -1,5 +1,5 @@
 
-**[v0.21](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.20...v0.21) -
+**[v0.21](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.20...v0.21?diff=split) -
 Update get_list_opts() decorator and item_list.html page for pagination**
 
 ***
