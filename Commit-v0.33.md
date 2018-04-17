@@ -1,5 +1,5 @@
 
-**[v0.33](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.32...v0.33) -
+**[v0.33](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.32...v0.33?diff=split) -
 Refactor item.active as item.item_status**
 
 ***
