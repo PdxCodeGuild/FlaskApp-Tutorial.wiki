@@ -1,5 +1,5 @@
 
-**[v0.15](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.14...v0.15) -
+**[v0.15](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.14...v0.15?diff=split) -
 Flask-WTF: item_create, item_edit, item_delete**
 
 ***
