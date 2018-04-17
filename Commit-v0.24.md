@@ -1,5 +1,6 @@
 
-**Flask-Login: update UserModel, add /login and /profile, decorate routes with @login_required**
+**[v0.24](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.23...v0.24) -
+Flask-Login: update UserModel, add /login and /profile, decorate routes with @login_required**
 
 ***
 
