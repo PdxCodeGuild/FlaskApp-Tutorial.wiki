@@ -4,7 +4,7 @@ layout_2col, getItemBrowser(), getItemDetail(), xhr_required()
 
 ***
 
-### Files changed (10)
+### Files changed (9)
 * +19 -4 **[M]** [**web/app/decorators.py**](#file-webappdecoratorspy-modified)
 * +53 -0 **[A]** [**web/app/item/templates/item_browse.html**](#file-webappitemtemplatesitem_browsehtml-added)
 * +21 -0 **[A]** [**web/app/item/templates/item_detail.html**](#file-webappitemtemplatesitem_detailhtml-added)
@@ -14,7 +14,6 @@ layout_2col, getItemBrowser(), getItemDetail(), xhr_required()
 * +20 -0 **[A]** [**web/app/main/templates/layout_2col.html**](#file-webappmaintemplateslayout_2colhtml-added)
 * +23 -0 **[A]** [**web/app/main/templates/layout_3col.html**](#file-webappmaintemplateslayout_3colhtml-added)
 * +53 -0 **[M]** [**web/app/static/js/flaskapp.js**](#file-webappstaticjsflaskappjs-modified)
-* +1 -1 **[M]** [**web/app/user/views.py**](#file-webappuserviewspy-modified)
 
 ### File web/app/decorators.py MODIFIED
 * Add decorator `xhr_required()` - used by `item.item_browse()` and `item.item_detail()`.
@@ -379,14 +378,4 @@ layout_2col, getItemBrowser(), getItemDetail(), xhr_required()
 +        }
 +    });
 +}
-```
-
-### File web/app/user/views.py MODIFIED
-* Bug fix, typo.
-```
-     if action and user_ids:
-         if action == 'delete':
--            for id in item_ids:
-+            for id in user_ids:
-                 user_delete( id )
 ```
