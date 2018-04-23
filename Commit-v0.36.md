@@ -1,5 +1,5 @@
 
-**[v0.36](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.35...v0.36?diff=split) -
+**[v0.36](/PdxCodeGuild/FlaskApp-Tutorial/compare/v0.35...v0.36?diff=split)** -
 layout_2col, getItemBrowser(), getItemDetail(), xhr_required()
 
 ***
