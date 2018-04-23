@@ -5,11 +5,11 @@ layout_2col, getItemBrowser(), getItemDetail(), xhr_required()
 ***
 
 ### Files changed (9)
-* +19 -4 **[M]** [**web/app/decorators.py**](#file-webappdecoratorspy-modified)
+* +16 -2 **[M]** [**web/app/decorators.py**](#file-webappdecoratorspy-modified)
 * +53 -0 **[A]** [**web/app/item/templates/item_browse.html**](#file-webappitemtemplatesitem_browsehtml-added)
 * +21 -0 **[A]** [**web/app/item/templates/item_detail.html**](#file-webappitemtemplatesitem_detailhtml-added)
 * +15 -1 **[M]** [**web/app/item/templates/item_index.html**](#file-webappitemtemplatesitem_indexhtml-modified)
-* +62 -3 **[M]** [**web/app/item/views.py**](#file-webappitemviewspy-modified)
+* +63 -2 **[M]** [**web/app/item/views.py**](#file-webappitemviewspy-modified)
 * +17 -0 **[A]** [**web/app/main/templates/layout_1col.html**](#file-webappmaintemplateslayout_1colhtml-added)
 * +20 -0 **[A]** [**web/app/main/templates/layout_2col.html**](#file-webappmaintemplateslayout_2colhtml-added)
 * +23 -0 **[A]** [**web/app/main/templates/layout_3col.html**](#file-webappmaintemplateslayout_3colhtml-added)
