@@ -90,8 +90,11 @@ Colors per user_role or item_status added to /list routes
 * [Commit-v0.35](/PdxCodeGuild/FlaskApp-Tutorial/wiki/Commit-v0.35) -
 Refine decorator login_required() as role_required(role)
 
+### AJAX and Public Pages
+* [Commit-v0.36](/PdxCodeGuild/FlaskApp-Tutorial/wiki/Commit-v0.36) -
+layout_2col, getItemBrowser(), getItemDetail(), xhr_required()
+
 ### TODO
-* API Module, AJAX and HTML
 * Public Search
 * GOOGLE_ANALYTICS_ID
 
