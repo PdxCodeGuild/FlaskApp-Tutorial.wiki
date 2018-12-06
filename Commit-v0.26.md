@@ -320,7 +320,9 @@ Link ItemModel to UserMode with item.owner_id**
 +
      @property
      def password(self):
-         raise AttributeError('password is not readable')
+
+...
+
              'mod_login' : self.mod_login,
              'mod_create': self.mod_create,
              'mod_update': self.mod_update,
